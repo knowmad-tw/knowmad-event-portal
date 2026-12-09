@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>後台 · 知識遊牧｜活動報名中心</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="bingbot" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <script>window.KNOWMAD_SITE_NAME = '活動報名中心'; window.KNOWMAD_LOGO_URL = '../assets/logo/square-logo.png';</script>
+  <style>
+    /* 應用程式介面那一套字級：標題 14px、內文 13px（數字卡例外放大） */
+    :root {
+      --text: #202220; --text-secondary: #5a5a5a; --bg-alt: rgba(0,0,0,.05); --line: #dcdfe3;
+      --primary: #233363; --primary-link: #146C94; --blue-3: #52618E; --blue-4: #6A9BB7; --error: #C63F31;
+      --font: Roboto, "Noto Sans TC", sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --radius: 4px; --ease: cubic-bezier(.22,1,.36,1);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 13px/1.6 var(--font); color: var(--text); background: #f2f2f2; -webkit-font-smoothing: antialiased; }
+    a { color: var(--primary-link); }
+    :focus-visible { outline: 2px solid var(--primary-link); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    .top { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+    .top-inner { max-width: 1280px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 16px; }
+    .top img { height: 26px; display: block; }
+    .top .crumb { font-size: 14px; font-weight: 700; color: var(--primary); padding-left: 16px; border-left: 1px solid var(--line); }
+    .top .sp { flex: 1; }
+    .top .who { color: var(--text-secondary); }
+    .linkbtn { background: none; border: 0; color: var(--primary-link); font: inherit; cursor: pointer; padding: 6px; }
+
+    main { max-width: 1280px; margin: 0 auto; padding: 24px; }
+    .top .crumb, .top .who { white-space: nowrap; }
+    @media (max-width: 640px) {
+      main, .top-inner { padding-inline: 14px; }
+      .top .who { display: none; }
+      .head .btn { flex: 1 1 auto; justify-content: center; }
+    }
+    .head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .head h1 { margin: 0; font-size: 24px; color: var(--primary); line-height: 1.3; }
+    .head p { margin: 2px 0 0; color: var(--text-secondary); }
+    .head .sp { flex: 1; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--radius);
+      border: 1px solid var(--line); background: #fff; color: var(--text); font: 500 13px var(--font); cursor: pointer; text-decoration: none;
+      transition: background .15s, border-color .15s, transform .15s var(--ease); }
+    .btn:hover { border-color: var(--blue-4); }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1a274a; }
+    .btn-danger { color: var(--error); }
+
+    /* 漏斗：每個狀態一格，點了就篩選 */
+    .funnel { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 900px) { .funnel { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    @media (max-width: 520px) { .funnel { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    .stage { position: relative; text-align: left; padding: 12px 14px 10px; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+      cursor: pointer; font: inherit; color: inherit; overflow: hidden; transition: border-color .15s, box-shadow .2s, transform .2s var(--ease); }
+    .stage:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(35,51,99,.10); }
+    .stage.on { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+    .stage .lb { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 12px; }
+    .stage .lb i { width: 8px; height: 8px; border-radius: 9999px; }
+    .stage .num { display: block; margin-top: 2px; font: 500 28px/1.2 var(--font-mono); color: var(--primary); }
+    .stage .bar { position: absolute; left: 0; bottom: 0; height: 3px; transition: width .6s var(--ease); }
+
+    .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 900px) { .panels { grid-template-columns: 1fr; } }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+    .panel h2 { margin: 0 0 8px; font-size: 14px; color: var(--primary); }
+    .cities { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 9999px;
+      border: 1px solid var(--line); background: #fff; font: inherit; cursor: pointer; transition: all .15s; }
+    .chip b { font: 500 12px var(--font-mono); color: var(--primary-link); }
+    .chip:hover { border-color: var(--blue-4); }
+    .chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip.on b { color: #fff; }
+    .lvbars { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; align-items: end; height: 70px; }
+    .lvbars div { position: relative; background: var(--bg-alt); border-radius: 3px 3px 0 0; min-height: 3px; transition: height .6s var(--ease); }
+    .lvbars div.has { background: var(--blue-4); }
+    .lvbars div span { position: absolute; top: -16px; left: 0; right: 0; text-align: center; font: 500 11px var(--font-mono); color: var(--primary); }
+    .lvlabels { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 4px; text-align: center; font: 500 11px var(--font-mono); color: #8a8f98; }
+
+    .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .search { flex: 1; min-width: 220px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius); font: inherit; }
+    .search:focus, .field input:focus, .field textarea:focus, .field select:focus, td select:focus { outline: none; border-color: var(--primary-link); box-shadow: 0 0 0 3px rgba(20,108,148,.15); }
+    .count { color: var(--text-secondary); }
+
+    .table-wrap { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    th { position: sticky; top: 0; background: #fafafa; text-align: left; font-weight: 500; color: var(--text-secondary); font-size: 12px;
+      padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr { transition: background .15s; }
+    tbody tr:hover { background: rgba(106,155,183,.07); }
+    tr.flash { animation: flash 1.2s var(--ease); }
+    @keyframes flash { from { background: rgba(106,155,183,.35); } to { background: transparent; } }
+    .nm { font-weight: 700; font-size: 14px; }
+    .em { color: var(--text-secondary); word-break: break-all; }
+    .origin { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 9999px; font-size: 11px; background: var(--bg-alt); color: var(--text-secondary); font-weight: 400; }
+    .lvtag { font: 500 12px var(--font-mono); color: var(--primary); }
+    .reason { max-width: 340px; color: var(--text); white-space: pre-wrap; }
+    .reason.clip { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+    td select { height: 30px; padding: 0 6px; border: 1px solid var(--line); border-radius: var(--radius); font: inherit; background: #fff; }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 9999px; margin-right: 6px; vertical-align: middle; }
+    .note { width: 100%; min-width: 160px; min-height: 30px; padding: 5px 8px; border: 1px solid transparent; border-radius: var(--radius);
+      font: inherit; resize: vertical; background: transparent; }
+    .note:hover { border-color: var(--line); }
+    .note:focus { outline: none; border-color: var(--primary-link); background: #fff; }
+    .tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+    .tags span { padding: 0 6px; border-radius: 9999px; background: rgba(106,155,183,.18); color: var(--primary); font-size: 11px; }
+    .dup { color: var(--error); font-size: 11px; }
+    .row-act { white-space: nowrap; }
+    .empty { padding: 48px 16px; text-align: center; color: var(--text-secondary); }
+    .empty svg { width: 120px; height: auto; display: block; margin: 0 auto 10px; }
+
+    dialog { border: 0; border-radius: 8px; padding: 0; width: min(520px, 94vw); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+    dialog::backdrop { background: rgba(26,39,74,.45); }
+    dialog[open] { animation: dlg .25s var(--ease); }
+    @keyframes dlg { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+    .dlg-h { padding: 16px 20px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--primary); }
+    .dlg-b { padding: 16px 20px; display: grid; gap: 12px; }
+    .dlg-f { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; }
+    .field label { display: block; margin-bottom: 4px; color: var(--text-secondary); font-size: 12px; }
+    .field input, .field textarea, .field select { width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius); font: inherit; background: #fff; }
+    .field textarea { height: auto; min-height: 72px; padding: 8px 10px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .drop { padding: 22px; border: 2px dashed var(--line); border-radius: 8px; text-align: center; color: var(--text-secondary); cursor: pointer; transition: all .2s; }
+    .drop.over { border-color: var(--primary-link); background: rgba(20,108,148,.06); color: var(--primary); }
+    .preview { max-height: 220px; overflow: auto; font-size: 12px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .preview table { min-width: 0; }
+    .preview td, .preview th { padding: 4px 8px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--primary); color: #fff;
+      padding: 10px 16px; border-radius: 9999px; font-size: 13px; transition: all .3s var(--ease); pointer-events: none; z-index: 99; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .tabs { display: flex; gap: 2px; margin-left: 8px; }
+    .tab { height: 34px; padding: 0 14px; border: 0; border-radius: var(--radius); background: none; font: 500 14px var(--font); color: var(--text-secondary); cursor: pointer; transition: all .15s; }
+    .tab:hover { color: var(--primary); background: var(--bg-alt); }
+    .tab.on { color: #fff; background: var(--primary); }
+    @media (max-width: 640px) { .top-inner { flex-wrap: wrap; } .tabs { order: 9; width: 100%; margin: 0; } .tab { flex: 1; } }
+    .ev-pick { display: inline-flex; align-items: center; gap: 10px; }
+    .ev-pick span { font-size: 12px; color: var(--text-secondary); }
+    .ev-pick select { height: 40px; padding: 0 10px; font: 700 18px var(--font); color: var(--primary); border: 1px solid var(--line); border-radius: var(--radius); background: #fff; max-width: 78vw; }
+    .seed { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: space-between; padding: 14px 16px; margin-bottom: 14px;
+      background: #fff8e6; border: 1px solid #f0d58a; border-radius: 8px; }
+    .ev-list { display: grid; gap: 10px; }
+    .ev { display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; align-items: center; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+      transition: box-shadow .2s, transform .2s var(--ease); }
+    .ev:hover { box-shadow: 0 6px 18px rgba(35,51,99,.08); }
+    .ev.is-hidden { opacity: .6; }
+    .ev h3 { margin: 0; font-size: 16px; color: var(--primary); }
+    .ev .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; color: var(--text-secondary); }
+    .pilltag { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 9999px; font-size: 12px; background: var(--bg-alt); }
+    .pilltag.open { background: rgba(46,125,79,.12); color: #2e7d4f; }
+    .ev .acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .ev .big { font: 500 24px/1 var(--font-mono); color: var(--primary); text-align: right; }
+    .ev .big small { display: block; font: 400 11px var(--font); color: var(--text-secondary); margin-top: 4px; }
+    @media (max-width: 640px) { .ev { grid-template-columns: 1fr; } .ev .acts { justify-content: flex-start; } }
+    /* 開關 */
+    .switch { position: relative; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+    .switch input { position: absolute; opacity: 0; }
+    .switch i { width: 40px; height: 22px; border-radius: 9999px; background: #c9ced6; position: relative; transition: background .2s; }
+    .switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .25s var(--ease); }
+    .switch input:checked + i { background: #2e9e62; }
+    .switch input:checked + i::after { transform: translateX(18px); }
+    .switch input:focus-visible + i { outline: 2px solid var(--primary-link); outline-offset: 2px; }
+    .check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    /* 名額板：一格一個位子，錄取的人名字放進去 */
+    .board { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+    .board-h { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .board-h h2 { margin: 0; font-size: 14px; color: var(--primary); }
+    .board-h .kpi { display: flex; gap: 14px; flex-wrap: wrap; color: var(--text-secondary); }
+    .board-h .kpi b { font: 500 16px var(--font-mono); color: var(--primary); margin-right: 2px; }
+    .board-h .sp { flex: 1; }
+    .seatgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 640px) { .seatgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .seat { position: relative; height: 58px; padding: 8px 10px; border-radius: 6px; border: 1.5px dashed var(--line); color: #8a8f98; font-size: 12px; display: flex; flex-direction: column; justify-content: center; }
+    .seat .sn { font: 500 10px var(--font-mono); position: absolute; top: 5px; right: 7px; color: #b0b5bd; }
+    .seat.on { border: 1.5px solid var(--primary); background: rgba(35,51,99,.06); color: var(--text); animation: seatIn .4s var(--ease); }
+    .seat.on b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .seat.paid { background: rgba(46,125,79,.10); border-color: #2e7d4f; }
+    .seat .pd { font-size: 11px; color: #b7791f; } .seat.paid .pd { color: #2e7d4f; }
+    .seat.over { border-color: var(--error); }
+    @keyframes seatIn { from { transform: scale(.94); opacity: .4; } }
+    .waitrow { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; color: var(--text-secondary); }
+    .waitrow span.w { padding: 2px 8px; border-radius: 9999px; background: rgba(183,121,31,.12); color: #8a5a12; }
+    .paidbox { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
+    .paidbox input { width: 16px; height: 16px; accent-color: #2e7d4f; }
+    .paidbox.on { color: #2e7d4f; font-weight: 500; }
+    .quick { display: flex; gap: 4px; margin-top: 6px; }
+    .quick button { height: 24px; padding: 0 8px; font-size: 12px; border-radius: 9999px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+    .quick button:hover { border-color: var(--primary); color: var(--primary); }
+    .evseats { display: flex; gap: 3px; margin-top: 6px; justify-content: flex-end; }
+    .evseats i { width: 10px; height: 10px; border-radius: 2px; border: 1px solid #b0b5bd; }
+    .evseats i.c { background: var(--primary); border-color: var(--primary); } .evseats i.p { background: #2e7d4f; border-color: #2e7d4f; }
+    #tplText { width: 100%; min-height: 220px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); font: 13px/1.7 var(--font); }
+    .denied { max-width: 480px; margin: 80px auto; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 32px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a href="../"><img src="../assets/logo/wordmark-full.svg" alt="知識遊牧工作室" width="160" height="26"></a>
+      <span class="crumb">後台</span>
+      <nav class="tabs" role="tablist" aria-label="後台分頁">
+        <button class="tab on" role="tab" data-view="events" aria-selected="true">活動</button>
+        <button class="tab" role="tab" data-view="signups" aria-selected="false">報名名單</button>
+      </nav>
+      <a class="linkbtn" href="../" target="_blank" rel="noopener">看前台 ↗</a>
+      <span class="sp"></span>
+      <span class="who" id="who"></span>
+      <button class="linkbtn" id="logoutBtn" hidden>登出</button>
+    </div>
+  </header>
+
+  <main id="viewEvents" class="view" hidden>
+    <div class="head">
+      <div>
+        <h1>活動</h1>
+        <p>這裡改的內容會直接出現在前台首頁；關掉「開放報名」，報名表就收單、送不進來。</p>
+      </div>
+      <span class="sp"></span>
+      <button class="btn btn-primary" id="newEvBtn">＋ 新增活動</button>
+    </div>
+    <div class="seed" id="seedBox" hidden>
+      <div id="seedMsg"></div>
+      <button class="btn btn-primary" id="seedBtn">建立預設活動</button>
+    </div>
+    <div class="ev-list" id="evList"></div>
+  </main>
+
+  <main id="viewSignups" class="view" hidden>
+    <div class="head">
+      <div>
+        <label class="ev-pick"><span>活動</span><select id="evSel"></select></label>
+        <p id="listHint">表單送進來的、手動加的潛在參加者、從 Google 表單搬過來的，都在這一張表。</p>
+      </div>
+      <span class="sp"></span>
+      <a class="btn" id="formLink" href="../forms/audience-survey.html" target="_blank" rel="noopener">看報名表</a>
+      <button class="btn" id="importBtn">匯入 Google 表單 CSV</button>
+      <button class="btn" id="exportBtn">匯出 CSV</button>
+      <button class="btn btn-primary" id="addBtn">＋ 加潛在參加者</button>
+    </div>
+
+    <section class="board" id="board" hidden>
+      <div class="board-h">
+        <h2>名額</h2>
+        <div class="kpi" id="kpi"></div>
+        <span class="sp"></span>
+        <button class="btn" id="copyConfirmed">複製錄取者 Email</button>
+        <button class="btn" id="tplBtn">確認信範本</button>
+      </div>
+      <div class="seatgrid" id="seatgrid"></div>
+      <div class="waitrow" id="waitrow"></div>
+    </section>
+
+    <div class="funnel" id="funnel"></div>
+
+    <div class="panels" id="panels">
+      <section class="panel"><h2>在哪裡（點縣市篩選）</h2><div class="cities" id="cities"></div></section>
+      <section class="panel"><h2>AI 使用等級分布</h2><div class="lvbars" id="lvbars"></div><div class="lvlabels" id="lvlabels"></div></section>
+    </div>
+
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="搜尋名字、Email、備註、標籤、想學的⋯">
+      <span class="count" id="count"></span>
+      <button class="linkbtn" id="clearBtn" hidden>清除篩選</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>
+        <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M5 60 H115" stroke="#dcdfe3" stroke-width="2"/><path d="M5 66 H115" stroke="#dcdfe3" stroke-width="2" stroke-dasharray="4 6"/><circle cx="60" cy="22" r="6" fill="#6A9BB7"/><path d="M60 30 V46 M60 36 L50 30 M60 36 L70 30 M60 46 L52 58 M60 46 L68 58" stroke="#6A9BB7" stroke-width="4" stroke-linecap="round"/></svg>
+        <span id="emptyText">跑道上還沒有人。</span>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="addDlg">
+    <form method="dialog" id="addForm">
+      <div class="dlg-h" id="addTitle">加一位潛在參加者</div>
+      <div class="dlg-b">
+        <div class="two">
+          <div class="field"><label for="a-name">名字 *</label><input id="a-name" required maxlength="60"></div>
+          <div class="field"><label for="a-city">縣市</label><select id="a-city"><option value="">—</option></select></div>
+        </div>
+        <div class="field"><label for="a-email">Email（之後要寄通知才需要）</label><input id="a-email" type="email" maxlength="254"></div>
+        <div class="two">
+          <div class="field"><label for="a-status">狀態</label><select id="a-status"></select></div>
+          <div class="field"><label for="a-tags">標籤（用逗號分開）</label><input id="a-tags" placeholder="例：摯友, 台南"></div>
+        </div>
+        <div class="field"><label for="a-note">備註</label><textarea id="a-note" placeholder="例：上次聚會說想學 Claude Code"></textarea></div>
+      </div>
+      <div class="dlg-f">
+        <button class="btn" value="cancel" formnovalidate>取消</button>
+        <button class="btn btn-primary" id="addSave" value="save">加進名單</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="importDlg">
+    <div class="dlg-h">匯入 Google 表單的回覆</div>
+    <div class="dlg-b">
+      <p style="margin:0;color:var(--text-secondary)">到 <a href="https://docs.google.com/forms/d/17gPRh_BbOmnTzuIUtkjWrmCdhe-DQrQnVPYCLJDj9aM/edit#responses" target="_blank" rel="noopener">Google 表單的回覆頁</a> → 右上「⋮」→「下載回覆 (.csv)」，解壓縮後把 CSV 拖進來。已經在名單裡的 Email 會跳過，不會蓋掉你改過的狀態。</p>
+      <label class="drop" id="drop">把 CSV 拖到這裡，或點一下選檔案<input type="file" id="csvFile" accept=".csv,text/csv" hidden></label>
+      <div class="preview" id="preview" hidden></div>
+    </div>
+    <div class="dlg-f">
+      <button class="btn" id="importCancel">取消</button>
+      <button class="btn btn-primary" id="importGo" disabled>匯入</button>
+    </div>
+  </dialog>
+
+  <dialog id="evDlg">
+    <form method="dialog">
+      <div class="dlg-h" id="evDlgTitle">編輯活動</div>
+      <div class="dlg-b">
+        <div class="field"><label for="e-title">活動名稱 *</label><input id="e-title" required maxlength="80"></div>
+        <div class="two">
+          <div class="field"><label for="e-id">代號（網址用，英文小寫與 -）</label><input id="e-id" pattern="[a-z0-9-]{3,40}" maxlength="40" placeholder="例：claude-code-2027"></div>
+          <div class="field"><label for="e-tag">類型</label><select id="e-tag"></select></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="e-status">前台狀態</label><select id="e-status"></select></div>
+          <div class="field"><label for="e-sort">排序（小的在前）</label><input id="e-sort" type="number" min="0" max="999"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="e-cap">名額（不限就留空）</label><input id="e-cap" type="number" min="1" max="999" placeholder="例：10"></div>
+          <div class="field"><label for="e-fee">報名費（元，免費留空）</label><input id="e-fee" type="number" min="0" max="999999" placeholder="例：2000"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="e-open"> 開放報名（報名表收得到資料）</label>
+        <div class="two">
+          <div class="field"><label for="e-date">日期</label><input id="e-date" maxlength="60" placeholder="例：2027/1/17（六）全天"></div>
+          <div class="field"><label for="e-place">地點</label><input id="e-place" maxlength="60" placeholder="例：台北（實體）"></div>
+        </div>
+        <div class="field"><label for="e-summary">簡介（卡片上那段）</label><textarea id="e-summary" maxlength="300"></textarea></div>
+        <div class="two">
+          <div class="field"><label for="e-link">按鈕連到</label><input id="e-link" maxlength="300" placeholder="events/xxx.html、forms/xxx.html 或 https://⋯"></div>
+          <div class="field"><label for="e-linkLabel">按鈕文字</label><input id="e-linkLabel" maxlength="20" placeholder="例：留下資料"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="e-hidden"> 先不要在前台顯示（草稿）</label>
+      </div>
+      <div class="dlg-f">
+        <button class="btn btn-danger" type="button" id="evDel">刪除活動</button>
+        <span class="sp" style="flex:1"></span>
+        <button class="btn" value="cancel" formnovalidate>取消</button>
+        <button class="btn btn-primary" value="save">存檔</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="tplDlg">
+    <form method="dialog">
+      <div class="dlg-h">確認信範本</div>
+      <div class="dlg-b">
+        <p style="margin:0;color:var(--text-secondary)">每一列的「複製確認信」會用這份，把 {名字}、{活動}、{日期}、{報名費} 換成那個人的資料。轉帳帳號寫在這裡就好：<b>範本只存在這台電腦的瀏覽器</b>，不會上傳到資料庫或網站原始碼。</p>
+        <textarea id="tplText"></textarea>
+      </div>
+      <div class="dlg-f">
+        <button class="btn" value="reset" formnovalidate>還原預設</button>
+        <span style="flex:1"></span>
+        <button class="btn" value="cancel" formnovalidate>取消</button>
+        <button class="btn btn-primary" value="save">存檔</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { requireAuth, logout } from '../knowmad-auth.js';
+    import { LEVELS, CITIES, STATUSES, EVENT_STATUS, EVENT_TAGS, DEFAULT_EVENTS, CAMP, safeLink, signupId, listSignups, newManualId, putSignup, patchSignup, removeSignup,
+      listEvents, saveEvent, removeEvent } from '../assets/portal-core.js';
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const ST = Object.fromEntries(STATUSES.map((s) => [s.k, s]));
+    const statusOf = (r) => r.status || (r.origin === 'manual' ? 'prospect' : 'interested');
+    const ORIGIN = { form: '表單', google: 'Google 表單', manual: '手動' };
+    const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); };
+    const ts = (v) => v?.toDate ? v.toDate() : (v?.seconds ? new Date(v.seconds * 1000) : (v ? new Date(v) : null));
+    const fmt = (d) => d ? `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}` : '';
+
+    /* 公司帳號（staff）才進得來；朋友帳號 requireAuth 會停在「沒有權限」。資料庫那邊 rules 也是 staff() 在擋 */
+    const user = await requireAuth({ siteName: '活動報名中心 · 後台' });
+    $('#who').textContent = user.email; $('#logoutBtn').hidden = false;
+    $('#logoutBtn').onclick = async () => { await logout(); location.reload(); };
+
+    let rows = [];
+    let curEv = null;
+    let events = [];
+    let EVENT = { id: new URLSearchParams(location.search).get('e') || 'claude-code-coaching' };
+    const filt = { status: '', city: '', q: '' };
+    const EST = Object.fromEntries(EVENT_STATUS.map((x) => [x.k, x]));
+    const PRESETS = [...DEFAULT_EVENTS, CAMP];
+    const TAKEN = ['confirmed', 'attended'];          // 佔名額的狀態
+
+    /* ── 分頁 */
+    function show(view) {
+      document.querySelectorAll('.tab').forEach((t) => { const on = t.dataset.view === view; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+      $('#viewEvents').hidden = view !== 'events';
+      $('#viewSignups').hidden = view !== 'signups';
+      history.replaceState(null, '', `?v=${view}${view === 'signups' ? '&e=' + EVENT.id : ''}`);
+      if (view === 'signups') load();
+    }
+    document.querySelectorAll('.tab').forEach((t) => t.onclick = () => show(t.dataset.view));
+
+    /* ── 活動 */
+    let counts = {}, seatsOf = {};
+    async function loadEvents() {
+      try { events = await listEvents(); } catch (e) { console.error(e); toast('讀不到活動：' + (e.code || e.message)); events = []; }
+      try {
+        counts = {}; seatsOf = {};
+        (await listSignups()).forEach((r) => {
+          counts[r.eventId] = (counts[r.eventId] || 0) + 1;
+          const s = seatsOf[r.eventId] ||= { c: 0, p: 0, w: 0 };
+          if (TAKEN.includes(statusOf(r))) { s.c++; if (r.paid) s.p++; }
+          if (statusOf(r) === 'waitlist') s.w++;
+        });
+      } catch (e) { console.warn(e); }
+      renderEvents();
+      const opts = (events.length ? events : DEFAULT_EVENTS).map((e) => `<option value="${e.id}">${esc(e.title)}</option>`).join('');
+      $('#evSel').innerHTML = opts; $('#evSel').value = EVENT.id;
+      if (!$('#evSel').value && $('#evSel').options.length) { EVENT.id = $('#evSel').options[0].value; $('#evSel').value = EVENT.id; }
+    }
+    function renderEvents() {
+      const missing = PRESETS.filter((p) => !events.some((e) => e.id === p.id));
+      $('#seedBox').hidden = !missing.length;
+      $('#seedMsg').innerHTML = events.length ? `<b>還有預設活動沒建：</b>${missing.map((m) => esc(m.title)).join('、')}。建了之後報名表才收得到資料。`
+        : '<b>資料庫裡還沒有活動。</b>前台現在顯示的是寫在程式裡的預設內容，報名表也還不能送出。';
+      $('#seedBtn').textContent = `建立 ${missing.length} 個預設活動`;
+      $('#evList').innerHTML = events.map((e) => {
+        const st = EST[e.status] || EST.upcoming;
+        return `<article class="ev ${e.hidden ? 'is-hidden' : ''}" data-id="${e.id}">
+          <div>
+            <h3>${esc(e.title)}</h3>
+            <div class="meta">
+              <span class="pilltag">${esc(e.tag || '活動')}</span>
+              <span class="pilltag ${e.signupOpen ? 'open' : ''}">${esc(st.label)}</span>
+              ${e.hidden ? '<span class="pilltag">草稿・前台不顯示</span>' : ''}
+              ${e.dateText ? `<span>📅 ${esc(e.dateText)}</span>` : ''}${e.placeText ? `<span>📍 ${esc(e.placeText)}</span>` : ''}
+            </div>
+          </div>
+          <div class="acts">
+            <div class="big">${counts[e.id] || 0}<small>人在名單上${e.capacity ? `・錄取 ${seatsOf[e.id]?.c || 0}／${e.capacity}` : ''}</small>
+              ${e.capacity ? `<div class="evseats" title="深藍＝錄取、綠＝已繳費">${Array.from({ length: e.capacity }, (_, i) => `<i class="${i < (seatsOf[e.id]?.p || 0) ? 'p' : i < (seatsOf[e.id]?.c || 0) ? 'c' : ''}"></i>`).join('')}</div>` : ''}</div>
+            <label class="switch" title="開放報名"><input type="checkbox" data-act="open" ${e.signupOpen ? 'checked' : ''}><i></i><span>${e.signupOpen ? '開放報名' : '已收單'}</span></label>
+            <button class="btn" data-act="list">看名單</button>
+            <button class="btn" data-act="edit">編輯</button>
+          </div>
+        </article>`;
+      }).join('');
+    }
+    $('#evList').addEventListener('change', async (e) => {
+      if (e.target.dataset.act !== 'open') return;
+      const ev = events.find((x) => x.id === e.target.closest('.ev').dataset.id);
+      ev.signupOpen = e.target.checked;
+      try { await saveEvent(ev.id, { signupOpen: ev.signupOpen }); toast(ev.signupOpen ? `「${ev.title}」開放報名` : `「${ev.title}」已收單，報名表不再收資料`); }
+      catch (err) { ev.signupOpen = !ev.signupOpen; toast('沒存到：' + (err.code || err.message)); }
+      renderEvents();
+    });
+    $('#evList').addEventListener('click', (e) => {
+      const act = e.target.closest('[data-act]')?.dataset.act; if (!act || act === 'open') return;
+      const ev = events.find((x) => x.id === e.target.closest('.ev').dataset.id);
+      if (act === 'list') { EVENT.id = ev.id; $('#evSel').value = ev.id; show('signups'); }
+      if (act === 'edit') openEv(ev);
+    });
+    $('#seedBtn').onclick = async () => {
+      try { for (const e of PRESETS.filter((p) => !events.some((x) => x.id === p.id))) { const { id, ...d } = e; await saveEvent(id, d); } toast('已建立預設活動'); await loadEvents(); }
+      catch (err) { toast('沒建成：' + (err.code || err.message)); }
+    };
+    $('#e-tag').innerHTML = EVENT_TAGS.map((t) => `<option>${t}</option>`).join('');
+    $('#e-status').innerHTML = EVENT_STATUS.map((x) => `<option value="${x.k}">${x.label}</option>`).join('');
+    let evEditing = null;
+    function openEv(ev = null) {
+      evEditing = ev;
+      $('#evDlgTitle').textContent = ev ? '編輯活動' : '新增活動';
+      $('#e-id').value = ev?.id || ''; $('#e-id').disabled = !!ev;
+      $('#e-title').value = ev?.title || ''; $('#e-tag').value = ev?.tag || EVENT_TAGS[1]; $('#e-status').value = ev?.status || 'upcoming';
+      $('#e-sort').value = ev?.sort ?? (events.length + 1) * 10; $('#e-open').checked = !!ev?.signupOpen; $('#e-hidden').checked = !!ev?.hidden;
+      $('#e-date').value = ev?.dateText || ''; $('#e-place').value = ev?.placeText || ''; $('#e-summary').value = ev?.summary || '';
+      $('#e-link').value = ev?.link || ''; $('#e-linkLabel').value = ev?.linkLabel || '';
+      $('#e-cap').value = ev?.capacity || ''; $('#e-fee').value = ev?.fee || '';
+      $('#evDel').hidden = !ev;
+      $('#evDlg').showModal();
+    }
+    $('#newEvBtn').onclick = () => openEv();
+    $('#evDel').onclick = async (e) => {
+      if (!confirmDel(e.target)) return;
+      if (counts[evEditing.id]) { toast('這場還有人在名單上，先把名單清空才能刪；或改成「已結束」就好'); return; }
+      try { await removeEvent(evEditing.id); $('#evDlg').close(); toast('已刪除活動'); loadEvents(); }
+      catch (err) { toast('刪除失敗：' + (err.code || err.message)); }
+    };
+    $('#evDlg').addEventListener('close', async () => {
+      if ($('#evDlg').returnValue !== 'save') return;
+      const id = evEditing ? evEditing.id : $('#e-id').value.trim();
+      if (!/^[a-z0-9-]{3,40}$/.test(id)) { toast('代號只能用英文小寫、數字和 -，3～40 字'); return; }
+      if (!evEditing && events.some((x) => x.id === id)) { toast('這個代號已經有活動了'); return; }
+      const link = $('#e-link').value.trim();
+      if (link && !safeLink(link)) { toast('按鈕連結要用 https://、events/ 或 forms/ 開頭'); return; }
+      const d = {
+        title: $('#e-title').value.trim(), tag: $('#e-tag').value, status: $('#e-status').value, sort: Number($('#e-sort').value) || 0,
+        signupOpen: $('#e-open').checked, hidden: $('#e-hidden').checked, dateText: $('#e-date').value.trim(), placeText: $('#e-place').value.trim(),
+        summary: $('#e-summary').value.trim(), link, linkLabel: $('#e-linkLabel').value.trim(),
+        capacity: Number($('#e-cap').value) || 0, fee: Number($('#e-fee').value) || 0,
+      };
+      if (!d.title) return;
+      try { await saveEvent(id, d); toast('已存檔，前台重新整理就看得到'); loadEvents(); }
+      catch (err) { toast('沒存到：' + (err.code || err.message)); }
+    });
+    $('#evSel').onchange = () => { EVENT.id = $('#evSel').value; history.replaceState(null, '', `?v=signups&e=${EVENT.id}`); filt.status = filt.city = ''; load(); };
+
+    async function load() {
+      const ev = events.find((x) => x.id === EVENT.id);
+      curEv = ev || null;
+      $('#importBtn').hidden = !!ev?.capacity;
+      $('#listHint').textContent = ev?.capacity ? '報名的人會出現在這裡：先按「錄取」或「候補」，寄確認信，收到轉帳後勾「已繳」。' : '表單送進來的、手動加的潛在參加者、從 Google 表單搬過來的，都在這一張表。';          // 營隊不用 Google 表單
+      $('#addBtn').textContent = ev?.capacity ? '＋ 手動加一位' : '＋ 加潛在參加者';
+      $('#formLink').hidden = !(ev?.link || EVENT.id === 'claude-code-coaching');
+      if (ev?.link) $('#formLink').href = /^https/.test(ev.link) ? ev.link : '../' + ev.link;
+      try { rows = await listSignups(EVENT.id); }
+      catch (e) { console.error(e); toast('讀不到名單：' + (e.code || e.message)); rows = []; }
+      render();
+      syncSeats();
+    }
+
+    function render() {
+      /* 漏斗 */
+      const total = rows.length || 1;
+      const cnt = (k) => rows.filter((r) => statusOf(r) === k).length;
+      $('#funnel').innerHTML =
+        `<button class="stage ${filt.status === '' ? 'on' : ''}" data-s=""><span class="lb"><i style="background:var(--primary)"></i>全部</span><span class="num">${rows.length}</span><span class="bar" style="width:100%;background:var(--primary)"></span></button>` +
+        STATUSES.map((s) => { const n = cnt(s.k); return `<button class="stage ${filt.status === s.k ? 'on' : ''}" data-s="${s.k}"><span class="lb"><i style="background:${s.color}"></i>${s.label}</span><span class="num">${n}</span><span class="bar" style="width:${n / total * 100}%;background:${s.color}"></span></button>`; }).join('');
+
+      /* 縣市 */
+      const byCity = {};
+      rows.forEach((r) => { const c = r.city || '未填'; byCity[c] = (byCity[c] || 0) + 1; });
+      $('#cities').innerHTML = Object.entries(byCity).sort((a, b) => b[1] - a[1])
+        .map(([c, n]) => `<button class="chip ${filt.city === c ? 'on' : ''}" data-c="${esc(c)}">${esc(c)} <b>${n}</b></button>`).join('') || '<span class="count">還沒有資料</span>';
+
+      /* 等級 */
+      const lv = Array(10).fill(0); rows.forEach((r) => { if (r.level >= 1 && r.level <= 10) lv[r.level - 1]++; });
+      const mx = Math.max(1, ...lv);
+      $('#lvbars').innerHTML = lv.map((n, i) => `<div class="${n ? 'has' : ''}" style="height:${n / mx * 100}%" title="L${i + 1}：${LEVELS[i]}">${n ? `<span>${n}</span>` : ''}</div>`).join('');
+      $('#lvlabels').innerHTML = lv.map((_, i) => `<span>L${i + 1}</span>`).join('');
+
+      /* 縣市、等級都沒人填（例如營隊只收名字＋Email）就整塊收起來 */
+      const has = (k) => rows.some((r) => r[k] !== undefined && r[k] !== '' && r[k] !== null);
+      $('#panels').hidden = !has('city') && !has('level');
+
+      renderBoard();
+
+      /* 表格：沒資料的欄位不顯示；有報名費的活動多一欄「繳費」 */
+      const fee = !!curEv?.fee;
+      const COLS = [
+        ['who', '誰', true], ['city', '縣市', has('city')], ['level', '等級', has('level')], ['reason', '為什麼想報名', has('reason')],
+        ['source', '從哪裡來', has('source') || has('newsletter')], ['status', '狀態', true], ['paid', '繳費', fee],
+        ['note', '備註', true], ['time', '報名時間', true], ['act', '', true],
+      ].filter((c) => c[2]);
+      $('#thead').innerHTML = COLS.map((c) => `<th>${c[1]}</th>`).join('');
+      document.querySelector('.table-wrap table').style.minWidth = COLS.length > 7 ? '900px' : '640px';
+
+      const emails = {}; rows.forEach((r) => { const e = (r.email || '').toLowerCase(); if (e) emails[e] = (emails[e] || 0) + 1; });
+      const q = filt.q.toLowerCase();
+      const list = rows.filter((r) =>
+        (!filt.status || statusOf(r) === filt.status) &&
+        (!filt.city || (r.city || '未填') === filt.city) &&
+        (!q || [r.name, r.email, r.note, r.reason, r.city, r.source, ...(r.tags || [])].join(' ').toLowerCase().includes(q)))
+        .sort((a, b) => (ts(b.createdAt)?.getTime() || 0) - (ts(a.createdAt)?.getTime() || 0));
+      $('#count').textContent = `顯示 ${list.length} / ${rows.length} 人`;
+      $('#clearBtn').hidden = !(filt.status || filt.city || filt.q);
+      $('#empty').hidden = list.length > 0;
+      $('#emptyText').textContent = rows.length ? '這個篩選條件下沒有人。' : (curEv?.capacity ? '還沒有人報名。把活動介紹頁的網址傳出去，報名的人會出現在這裡。' : '跑道上還沒有人。先加幾位潛在參加者，或匯入 Google 表單的回覆。');
+      const when = (d) => d ? `${fmt(d)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '';
+      const cell = {
+        who: (r) => { const dup = r.email && emails[r.email.toLowerCase()] > 1; return `<div class="nm">${esc(r.name)}<span class="origin">${ORIGIN[r.origin] || ''}</span></div>
+              <div class="em">${esc(r.email || '—')}${dup ? ' <span class="dup">Email 重複</span>' : ''}</div>
+              ${r.tags?.length ? `<div class="tags">${r.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}`; },
+        city: (r) => esc(r.city || ''),
+        level: (r) => r.level ? `<span class="lvtag" title="${esc(LEVELS[r.level - 1])}">L${r.level}</span>` : '',
+        reason: (r) => `<div class="reason clip" title="點一下看全文">${esc(r.reason || '')}</div>`,
+        source: (r) => `${esc(r.source || '')}${r.newsletter === true ? '<div class="count">願意收電子報</div>' : r.newsletter === false ? '<div class="count">不收電子報</div>' : ''}`,
+        status: (r) => { const s = statusOf(r); return `<span class="status-dot" style="background:${ST[s].color}"></span><select data-f="status">${STATUSES.map((x) => `<option value="${x.k}" ${x.k === s ? 'selected' : ''}>${x.label}</option>`).join('')}</select>
+              ${curEv?.capacity && s === 'interested' ? '<div class="quick"><button data-act="ok">錄取</button><button data-act="wait">候補</button></div>' : ''}`; },
+        paid: (r) => `<label class="paidbox ${r.paid ? 'on' : ''}"><input type="checkbox" data-f="paid" ${r.paid ? 'checked' : ''}>${r.paid ? `已繳 <span class="count">${fmt(ts(r.paidAt))}</span>` : '未繳'}</label>`,
+        note: (r) => `<textarea class="note" data-f="note" rows="1" placeholder="例：轉帳末五碼 12345">${esc(r.note || '')}</textarea>`,
+        time: (r) => `<span class="count">${when(ts(r.createdAt))}</span>`,
+        act: (r) => `${fee ? '<button class="linkbtn" data-act="mail">複製確認信</button>' : ''}<button class="linkbtn" data-act="edit">編輯</button><button class="linkbtn btn-danger" data-act="del">刪除</button>`,
+      };
+      $('#rows').innerHTML = list.map((r) => `<tr data-id="${r.id}">${COLS.map((c) => `<td${c[0] === 'act' ? ' class="row-act"' : ''}>${cell[c[0]](r)}</td>`).join('')}</tr>`).join('');
+    }
+
+    /* 名額板：錄取（確定參加＋已出席）的人照錄取順序排進位子；候補排在下面 */
+    function renderBoard() {
+      const cap = curEv?.capacity || 0;
+      $('#board').hidden = !cap;
+      if (!cap) return;
+      const by = (a, b) => (ts(a.confirmedAt || a.createdAt)?.getTime() || 0) - (ts(b.confirmedAt || b.createdAt)?.getTime() || 0);
+      const inSeat = rows.filter((r) => TAKEN.includes(statusOf(r))).sort(by);
+      const waiting = rows.filter((r) => statusOf(r) === 'waitlist').sort((a, b) => (ts(a.createdAt)?.getTime() || 0) - (ts(b.createdAt)?.getTime() || 0));
+      const todo = rows.filter((r) => statusOf(r) === 'interested').length;
+      const paid = inSeat.filter((r) => r.paid).length;
+      $('#kpi').innerHTML = `<span><b>${inSeat.length}</b>/ ${cap} 錄取</span><span><b>${paid}</b>已繳費</span><span><b>${todo}</b>待處理</span><span><b>${waiting.length}</b>候補</span>`
+        + (curEv.fee ? `<span>已收 <b>${(paid * curEv.fee).toLocaleString()}</b>元</span>` : '');
+      const n = Math.max(cap, inSeat.length);
+      $('#seatgrid').innerHTML = Array.from({ length: n }, (_, i) => {
+        const r = inSeat[i];
+        if (!r) return `<div class="seat"><span class="sn">${String(i + 1).padStart(2, '0')}</span>空位</div>`;
+        return `<div class="seat on ${r.paid ? 'paid' : ''} ${i >= cap ? 'over' : ''}" title="${esc(r.email || '')}"><span class="sn">${String(i + 1).padStart(2, '0')}</span><b>${esc(r.name)}</b><span class="pd">${i >= cap ? '超過名額' : r.paid ? '✓ 已繳費' : '待繳費'}</span></div>`;
+      }).join('');
+      $('#waitrow').innerHTML = waiting.length ? `候補順序：${waiting.map((r, i) => `<span class="w">${i + 1}. ${esc(r.name)}</span>`).join('')}` : '';
+    }
+
+    /* 後台改了錄取狀態，就把「錄取人數」寫回活動文件，前台名額跟著變（只有數字，沒有名字） */
+    async function syncSeats() {
+      if (!curEv?.capacity) return;
+      const n = rows.filter((r) => TAKEN.includes(statusOf(r))).length;
+      if (curEv.seatsTaken === n) return;
+      try { await saveEvent(curEv.id, { seatsTaken: n }); curEv.seatsTaken = n; }
+      catch (e) { console.warn('名額沒同步到前台', e); }
+    }
+
+    /* 篩選 */
+    $('#funnel').addEventListener('click', (e) => { const b = e.target.closest('.stage'); if (!b) return; filt.status = b.dataset.s; render(); });
+    $('#cities').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; filt.city = filt.city === b.dataset.c ? '' : b.dataset.c; render(); });
+    $('#q').addEventListener('input', (e) => { filt.q = e.target.value.trim(); render(); });
+    $('#clearBtn').onclick = () => { filt.status = filt.city = filt.q = ''; $('#q').value = ''; render(); };
+
+    /* 列上的操作：改狀態、備註（離開欄位就存）、展開全文、編輯、刪除 */
+    const rowOf = (el) => rows.find((r) => r.id === el.closest('tr').dataset.id);
+    async function setStatus(r, status) {
+      const patch = { status };
+      if (TAKEN.includes(status) && !r.confirmedAt) patch.confirmedAt = new Date();   // 名額板照錄取先後排
+      const cap = curEv?.capacity, used = rows.filter((x) => x !== r && TAKEN.includes(statusOf(x))).length;
+      Object.assign(r, patch);
+      const over = cap && TAKEN.includes(status) && used >= cap;
+      await save(r, patch, over ? `${r.name} 錄取了，但已經超過 ${cap} 個名額` : `${r.name} → ${ST[status].label}`);
+      render(); syncSeats();
+      document.querySelector(`tr[data-id="${r.id}"]`)?.classList.add('flash');
+    }
+    $('#rows').addEventListener('change', async (e) => {
+      const r = rowOf(e.target);
+      if (e.target.dataset.f === 'status') return setStatus(r, e.target.value);
+      if (e.target.dataset.f === 'paid') {
+        const paid = e.target.checked;
+        const patch = { paid, paidAt: paid ? new Date() : null };
+        if (paid && !TAKEN.includes(statusOf(r))) { patch.status = 'confirmed'; if (!r.confirmedAt) patch.confirmedAt = new Date(); }  // 繳了費就算錄取
+        Object.assign(r, patch);
+        await save(r, patch, paid ? `${r.name} 已繳費` : `${r.name} 改回未繳`);
+        render(); syncSeats();
+      }
+    });
+    $('#rows').addEventListener('focusout', async (e) => {
+      if (e.target.dataset.f !== 'note') return;
+      const r = rowOf(e.target); const v = e.target.value.trim();
+      if ((r.note || '') === v) return;
+      r.note = v; await save(r, { note: v }, '備註已存');
+    });
+    $('#rows').addEventListener('click', async (e) => {
+      if (e.target.classList.contains('reason')) { e.target.classList.toggle('clip'); return; }
+      const act = e.target.dataset.act; if (!act) return;
+      const r = rowOf(e.target);
+      if (act === 'ok') return setStatus(r, 'confirmed');
+      if (act === 'wait') return setStatus(r, 'waitlist');
+      if (act === 'mail') return copyMail(r);
+      if (act === 'edit') openAdd(r);
+      if (act === 'del') {
+        if (!confirmDel(e.target)) return;
+        try { await removeSignup(r.id); rows = rows.filter((x) => x !== r); render(); toast(`已刪除 ${r.name}`); }
+        catch (err) { toast('刪除失敗：' + (err.code || err.message)); }
+      }
+    });
+    /* 刪除不用 confirm 視窗：第一次點變「再點一次刪除」，3 秒內再點才刪 */
+    function confirmDel(btn) {
+      if (btn.dataset.armed) return true;
+      btn.dataset.armed = '1'; btn.textContent = '再點一次刪除';
+      setTimeout(() => { delete btn.dataset.armed; btn.textContent = '刪除'; }, 3000);
+      return false;
+    }
+    async function save(r, patch, msg) {
+      try { await patchSignup(r.id, patch); toast(msg); }
+      catch (err) { console.error(err); toast('沒存到：' + (err.code || err.message)); }
+    }
+
+    /* 確認信：範本只存在這台電腦（localStorage），轉帳帳號不進資料庫、不進原始碼 */
+    const TPL_KEY = 'event-portal-mail-tpl';
+    const TPL_DEFAULT = `{名字} 你好：
+
+謝謝你報名「{活動}」！幫你保留了一個位子。
+
+日期：{日期}
+報名費：NT\${報名費}
+
+請轉帳到：
+【銀行／分行】
+【戶名】知識遊牧有限公司
+【帳號】
+
+轉帳後回這封信，告訴我們帳號末五碼，就完成報名。
+上課前一週會再寄行前準備（算力設定、地點、時間）。
+
+知識遊牧工作室`;
+    const tpl = () => localStorage.getItem(TPL_KEY) || TPL_DEFAULT;
+    async function copyMail(r) {
+      const text = tpl().replaceAll('{名字}', r.name || '').replaceAll('{活動}', curEv?.title || '').replaceAll('{日期}', curEv?.dateText || '')
+        .replaceAll('{報名費}', (curEv?.fee || 0).toLocaleString());
+      try { await navigator.clipboard.writeText(text); toast(`已複製給 ${r.name} 的確認信，收件人：${r.email || '（沒有 Email）'}`); }
+      catch { toast('瀏覽器不讓複製，請改用確認信範本手動複製'); }
+      if (!localStorage.getItem(TPL_KEY)) setTimeout(() => toast('範本裡的轉帳帳號還沒填，按「確認信範本」補上'), 2400);
+    }
+    $('#tplBtn').onclick = () => { $('#tplText').value = tpl(); $('#tplDlg').showModal(); };
+    $('#tplDlg').addEventListener('close', () => {
+      const v = $('#tplDlg').returnValue;
+      if (v === 'save') { localStorage.setItem(TPL_KEY, $('#tplText').value); toast('範本已存在這台電腦'); }
+      if (v === 'reset') { localStorage.removeItem(TPL_KEY); toast('已還原預設範本'); }
+    });
+    $('#copyConfirmed').onclick = async () => {
+      const list = rows.filter((r) => TAKEN.includes(statusOf(r)) && r.email).map((r) => r.email);
+      if (!list.length) { toast('還沒有錄取的人'); return; }
+      try { await navigator.clipboard.writeText(list.join(', ')); toast(`已複製 ${list.length} 個 Email，貼到收件人（建議放密件副本）`); }
+      catch { toast('瀏覽器不讓複製'); }
+    };
+
+    /* 手動加／編輯 */
+    $('#a-city').insertAdjacentHTML('beforeend', CITIES.map((c) => `<option>${c}</option>`).join(''));
+    $('#a-status').innerHTML = STATUSES.map((s) => `<option value="${s.k}">${s.label}</option>`).join('');
+    let editing = null;
+    function openAdd(r = null) {
+      editing = r;
+      $('#addTitle').textContent = r ? `編輯 ${r.name}` : '加一位潛在參加者';
+      $('#addSave').textContent = r ? '存檔' : '加進名單';
+      $('#a-name').value = r?.name || ''; $('#a-email').value = r?.email || ''; $('#a-city').value = r?.city || '';
+      $('#a-status').value = r ? statusOf(r) : 'prospect'; $('#a-tags').value = (r?.tags || []).join(', '); $('#a-note').value = r?.note || '';
+      $('#addDlg').showModal(); $('#a-name').focus();
+    }
+    $('#addBtn').onclick = () => openAdd();
+    $('#addDlg').addEventListener('close', async () => {
+      if ($('#addDlg').returnValue !== 'save') return;
+      const name = $('#a-name').value.trim(); if (!name) return;
+      const data = {
+        eventId: EVENT.id, name, email: $('#a-email').value.trim(), city: $('#a-city').value, status: $('#a-status').value,
+        tags: $('#a-tags').value.split(/[,，、]/).map((t) => t.trim()).filter(Boolean), note: $('#a-note').value.trim(),
+      };
+      try {
+        if (editing) { await patchSignup(editing.id, data); Object.assign(editing, data); toast('已存檔'); }
+        else {
+          const id = newManualId();
+          await putSignup(id, { ...data, origin: 'manual', createdAt: new Date() });
+          rows.push({ id, ...data, origin: 'manual', createdAt: new Date() }); toast(`已加入 ${name}`);
+        }
+        render(); syncSeats();
+      } catch (err) { console.error(err); toast('沒存到：' + (err.code || err.message)); }
+    });
+
+    /* 匯出 CSV（Excel 開也不會亂碼：前面加 BOM） */
+    $('#exportBtn').onclick = () => {
+      const head = ['名字', 'Email', '縣市', 'AI 等級', '為什麼想報名', '從哪裡來', '電子報', '狀態', '繳費', '標籤', '備註', '來源', '時間'];
+      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const lines = rows.map((r) => [r.name, r.email, r.city, r.level ? `L${r.level}` : '', r.reason, r.source,
+        r.newsletter === true ? '願意' : r.newsletter === false ? '不要' : '', ST[statusOf(r)].label, r.paid ? `已繳 ${fmt(ts(r.paidAt))}` : '', (r.tags || []).join('、'), r.note, ORIGIN[r.origin] || '', fmt(ts(r.createdAt))].map(q).join(','));
+      const blob = new Blob(['﻿' + [head.map(q).join(','), ...lines].join('\r\n')], { type: 'text/csv' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = `報名名單-${EVENT.id}-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+    };
+
+    /* 匯入 Google 表單 CSV：欄位用題號（Q1、Q2⋯）認，不怕題目字有改 */
+    function parseCSV(text) {
+      const out = []; let row = [], cur = '', q = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+        else if (c === '"') q = true;
+        else if (c === ',') { row.push(cur); cur = ''; }
+        else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); out.push(row); row = []; cur = ''; }
+        else cur += c;
+      }
+      if (cur || row.length) { row.push(cur); out.push(row); }
+      return out.filter((r) => r.some((x) => x.trim()));
+    }
+    /* Google 表單的時間戳記長這樣：2026/5/12 下午 3:04:05（中文介面）或 5/12/2026 15:04:05 */
+    function gTime(s) {
+      let m = String(s).match(/(\d{4})\/(\d{1,2})\/(\d{1,2})\s*(上午|下午)?\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+      if (m) {
+        let h = Number(m[5]);
+        if (m[4] === '下午' && h < 12) h += 12;
+        if (m[4] === '上午' && h === 12) h = 0;
+        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), h, Number(m[6]), Number(m[7] || 0));
+      }
+      m = String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+      if (m) return new Date(Number(m[3]), Number(m[1]) - 1, Number(m[2]), Number(m[4]), Number(m[5]), Number(m[6] || 0));
+      return new Date(NaN);
+    }
+    let pending = [];
+    async function readFile(f) {
+      const text = (await f.text()).replace(/^﻿/, '');
+      const [head, ...body] = parseCSV(text);
+      const col = (re) => head.findIndex((h) => re.test(h));
+      const iT = col(/時間戳記|Timestamp/i), iN = col(/Q1/), iE = col(/Q2/), iR = col(/Q3/), iNl = col(/Q4/), iS = col(/Q5/);
+      if (iN < 0 || iE < 0) { toast('看不懂這個 CSV：找不到 Q1、Q2 欄'); return; }
+      const have = new Set(rows.map((r) => (r.email || '').toLowerCase()));
+      pending = body.map((r) => {
+        const email = (r[iE] || '').trim();
+        const src = (r[iS] || '').trim();
+        return {
+          name: (r[iN] || '').trim().slice(0, 60), email, reason: iR >= 0 ? (r[iR] || '').trim() : '',
+          newsletter: iNl >= 0 && r[iNl] ? /yes/i.test(r[iNl]) : null,
+          source: src.replace(/（https?:[^）]*）/g, '').slice(0, 120),
+          when: iT >= 0 ? r[iT] : '', skip: !email || have.has(email.toLowerCase()),
+        };
+      }).filter((p) => p.name || p.email);
+      const n = pending.filter((p) => !p.skip).length;
+      $('#preview').hidden = false;
+      $('#preview').innerHTML = `<table><tr><th>名字</th><th>Email</th><th></th></tr>${pending.map((p) =>
+        `<tr><td>${esc(p.name)}</td><td>${esc(p.email)}</td><td>${p.skip ? '<span class="count">已在名單，跳過</span>' : '新'}</td></tr>`).join('')}</table>`;
+      $('#importGo').disabled = !n; $('#importGo').textContent = `匯入 ${n} 位`;
+    }
+    $('#importBtn').onclick = () => { pending = []; $('#preview').hidden = true; $('#importGo').disabled = true; $('#importGo').textContent = '匯入'; $('#importDlg').showModal(); };
+    $('#importCancel').onclick = () => $('#importDlg').close();
+    $('#csvFile').onchange = (e) => e.target.files[0] && readFile(e.target.files[0]);
+    const drop = $('#drop');
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+    drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); e.dataTransfer.files[0] && readFile(e.dataTransfer.files[0]); });
+    $('#importGo').onclick = async () => {
+      const todo = pending.filter((p) => !p.skip);
+      $('#importGo').disabled = true;
+      let ok = 0;
+      for (const p of todo) {
+        const id = await signupId(EVENT.id, p.email);
+        const d = gTime(p.when);
+        const data = { eventId: EVENT.id, name: p.name || p.email, email: p.email, origin: 'google', status: 'interested',
+          createdAt: isNaN(d) ? new Date() : d };
+        if (p.reason) data.reason = p.reason;
+        if (p.source) data.source = p.source;
+        if (p.newsletter !== null) data.newsletter = p.newsletter;
+        try { await putSignup(id, data); ok++; } catch (err) { console.error(err); }
+      }
+      $('#importDlg').close();
+      toast(`匯入 ${ok} 位`);
+      await load();
+    };
+
+    await loadEvents();
+    show(new URLSearchParams(location.search).get('v') === 'signups' ? 'signups' : 'events');
+  </script>
+</body>
+</html>

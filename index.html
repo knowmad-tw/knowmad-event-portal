@@ -362,6 +362,8 @@
     }
     .event-status.is-pending { color: var(--text-secondary); }
     .event-status.is-pending::before { color: var(--gray-500); }
+    .event-status.is-open { color: #2e7d4f; }
+    .event-status.is-open::before { color: #2e9e62; }
     .event-status.is-ended { color: var(--text-secondary); }
     .event-status.is-ended::before { color: var(--gray-500); }
     .event-card h3 {
@@ -479,6 +481,7 @@
         <a href="#past" class="nav-secondary">過去的活動</a>
         <a href="#about" class="nav-secondary">關於</a>
         <a href="https://knowmad.tw/" target="_blank" rel="noopener">官網 ↗</a>
+        <a href="admin/" class="nav-secondary" title="後台（公司帳號登入）">後台</a>
       </nav>
     </div>
   </header>
@@ -516,29 +519,32 @@
         <p class="section-desc">點選卡片即可前往該活動的報名表單，每場活動的截止時間請以表單內公告為準。</p>
       </div>
 
-      <div class="events-grid">
+      <div class="events-grid" id="upcomingGrid">
 
-        <!-- 預告卡：目前沒有開放中的場次 -->
-        <article class="event-card event-card--upcoming">
+        <!-- 2026-12-09 重新開放：改用自己的報名表（Firestore event_signups），不再嵌 Google 表單 -->
+        <article class="event-card">
           <div class="event-meta">
-            <span class="event-tag event-tag--workshop">工作坊</span>
-            <span class="event-status is-pending">即將公告</span>
+            <span class="event-tag event-tag--survey">意願調查</span>
+            <span class="event-status is-open">收集意願中</span>
           </div>
-          <h3>下一場活動</h3>
+          <h3>意願調查：Claude Code AI 陪跑課</h3>
           <p>
-            正在規劃中 — 持續追蹤這頁，新場次開放報名時會第一時間放上來。
+            帶一小群人直接升級進入「高階 AI 工作流程」，全日實體手把手。先留下資料，開課時第一個通知你。
           </p>
           <ul class="event-info">
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              日期：待公告
+              日期：依大家的回覆安排
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              地點：待公告
+              地點：台北（實體）
             </li>
           </ul>
-          <button class="btn is-disabled" type="button" disabled>敬請期待</button>
+          <a href="forms/audience-survey.html" class="btn">
+            留下資料
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
         </article>
 
       </div>
@@ -554,37 +560,10 @@
         <p class="section-desc">已經結束的活動與調查留在這裡備查。</p>
       </div>
 
-      <div class="events-grid">
+      <div class="events-grid" id="pastGrid">
 
-        <!-- 2026-11-10 移到這裡：問卷是原訂 2026 年 7–8 月課程的事前意願調查，時間已過 -->
-        <article class="event-card event-card--ended">
-          <div class="event-meta">
-            <span class="event-tag event-tag--survey">問卷調查</span>
-            <span class="event-status is-ended">已結束</span>
-          </div>
-          <h3>意願調查：Claude Code AI 陪跑課</h3>
-          <p>
-            為原訂 2026 年 7–8 月在台北辦理的全日實體手把手課程，事先調查參加意願。
-          </p>
-          <ul class="event-info">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              課程時間：原訂 2026 年 7–8 月
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              地點：台北（實體）
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              形式：Google Forms
-            </li>
-          </ul>
-          <a href="forms/audience-survey.html" class="btn btn--secondary">
-            查看問卷
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-        </article>
+        <!-- 目前沒有已結束的活動（Claude Code 意願調查 2026-12-09 重新開放，移回近期活動） -->
+        <p class="section-desc">目前沒有已結束的活動。</p>
 
       </div>
     </div>
@@ -645,6 +624,54 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- 活動卡片從資料庫讀（後台 admin/ 編輯）；讀不到時保留上面寫死的那份 -->
+  <script type="module">
+    import { listEvents, EVENT_STATUS, safeLink } from './assets/portal-core.js';
+    const ST = Object.fromEntries(EVENT_STATUS.map((s) => [s.k, s]));
+    const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const ICON = {
+      date: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+      place: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+      arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
+    };
+    ICON.seat = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+    /* 名額只有數字（後台算好寫回活動文件），看不到是誰 */
+    const seatText = (e) => { const left = Math.max(0, e.capacity - (e.seatsTaken || 0)); return left ? `名額：${e.capacity} 人，還有 ${left} 位` : `名額：${e.capacity} 人已滿，可報名候補`; };
+    const statusClass = { upcoming: 'is-pending', ended: 'is-ended', full: 'is-ended' };
+    function card(e) {
+      const st = ST[e.status] || ST.upcoming;
+      const past = st.where === 'past';
+      const link = safeLink(e.link);
+      const btn = link
+        ? `<a href="${esc(link)}" class="btn${past ? ' btn--secondary' : ''}"${link.startsWith('https') ? ' target="_blank" rel="noopener"' : ''}>${esc(e.linkLabel || (past ? '查看' : '前往報名'))} ${ICON.arrow}</a>`
+        : '<button class="btn is-disabled" type="button" disabled>敬請期待</button>';
+      return `<article class="event-card${past ? ' event-card--ended' : e.status === 'upcoming' ? ' event-card--upcoming' : ''}">
+        <div class="event-meta">
+          <span class="event-tag ${e.tag === '意願調查' ? 'event-tag--survey' : 'event-tag--workshop'}">${esc(e.tag || '活動')}</span>
+          <span class="event-status ${statusClass[e.status] || 'is-open'}">${esc(st.label)}</span>
+        </div>
+        <h3>${esc(e.title)}</h3>
+        <p>${esc(e.summary || '')}</p>
+        <ul class="event-info">
+          ${e.dateText ? `<li>${ICON.date}日期：${esc(e.dateText)}</li>` : ''}
+          ${e.placeText ? `<li>${ICON.place}地點：${esc(e.placeText)}</li>` : ''}
+          ${e.capacity && !past ? `<li>${ICON.seat}${seatText(e)}</li>` : ''}
+        </ul>
+        ${btn}
+      </article>`;
+    }
+    listEvents().then((list) => {
+      const shown = list.filter((e) => !e.hidden);
+      if (!shown.length) return;
+      const up = shown.filter((e) => (ST[e.status] || ST.upcoming).where !== 'past');
+      const past = shown.filter((e) => (ST[e.status] || ST.upcoming).where === 'past');
+      document.getElementById('upcomingGrid').innerHTML = up.length ? up.map(card).join('')
+        : '<p class="section-desc">目前沒有開放中的活動，新場次會第一時間放上來。</p>';
+      document.getElementById('pastGrid').innerHTML = past.length ? past.map(card).join('')
+        : '<p class="section-desc">目前沒有已結束的活動。</p>';
+    }).catch((e) => console.warn('讀不到活動資料，顯示預設內容', e));
   </script>
 
 </body>

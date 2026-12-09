@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>報名：AI Agent 營隊・體驗班（第一梯） · 知識遊牧｜活動報名中心</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1a274a">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* 跟活動介紹頁同一套：深色網路背景、玻璃卡；表單本身白底，好讀好填 */
+    :root {
+      --ink: #1a274a; --ink-2: #233363; --b3: #52618E; --b4: #6A9BB7; --link: #146C94; --mint: #7fd1a6;
+      --text: #202220; --muted: #5a5a5a; --line: #dcdfe3; --error: #C63F31;
+      --font: Roboto, "Noto Sans TC", sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(.22,1,.36,1); --radius: 4px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100vh; font: 16px/1.7 var(--font); color: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      background: radial-gradient(1000px 600px at 80% 10%, rgba(20,108,148,.35), transparent 60%), radial-gradient(800px 600px at 0% 100%, rgba(82,97,142,.45), transparent 60%), #1a274a; }
+    a { color: #cfe0ea; }
+    :focus-visible { outline: 2px solid var(--b4); outline-offset: 3px; }
+    #net, #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #confetti { z-index: 50; }
+
+    .nav { position: relative; z-index: 5; display: flex; align-items: center; gap: 16px; max-width: 1160px; margin: 0 auto; padding: 16px 24px; }
+    .nav img { height: 28px; display: block; filter: brightness(0) invert(1); }
+    .nav .back { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px; color: rgba(255,255,255,.78); text-decoration: none; transition: color .2s, gap .3s var(--ease); }
+    .nav .back:hover { color: #fff; gap: 10px; }
+    @media (max-width: 480px) { .nav { padding: 12px 18px; } .nav img { height: 24px; } }
+
+    main { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1.08fr; gap: 48px; max-width: 1160px; margin: 0 auto; padding: clamp(16px, 4vw, 48px) 24px 64px; align-items: center; min-height: calc(100vh - 76px); }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; gap: 24px; padding-inline: 18px; min-height: 0; } }
+
+    /* 左：這場的摘要 */
+    .sum { animation: in 1s var(--ease) both; }
+    @keyframes in { from { opacity: 0; transform: translateY(24px); } }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border-radius: 9999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+      font: 500 12px var(--mono); letter-spacing: 2px; color: rgba(255,255,255,.82); }
+    .live { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); animation: ping 1.8s var(--ease) infinite; }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(127,209,166,.7); } 70%, 100% { box-shadow: 0 0 0 10px rgba(127,209,166,0); } }
+    .sum h1 { margin: 18px 0 0; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.15; font-weight: 900; letter-spacing: -1px; }
+    .shine { background: linear-gradient(100deg, #fff 20%, #9cc3d8 40%, #fff 55%, #6A9BB7 75%, #fff 90%); background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 5s linear infinite; }
+    @keyframes sheen { to { background-position: -250% 0; } }
+    .info { margin: 28px 0 0; display: grid; gap: 10px; }
+    .info > div { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 12px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); transition: background .3s, transform .3s var(--ease); animation: in .9s var(--ease) both; }
+    .info > div:hover { background: rgba(255,255,255,.09); transform: translateX(4px); }
+    .info > div:nth-child(2) { animation-delay: .08s; } .info > div:nth-child(3) { animation-delay: .16s; } .info > div:nth-child(4) { animation-delay: .24s; }
+    .info i { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(106,155,183,.2); color: #cfe0ea; }
+    .info small { display: block; font: 500 11px var(--mono); letter-spacing: 2px; color: rgba(255,255,255,.55); }
+    .info b { font-weight: 500; }
+    .seatbox { margin-top: 24px; }
+    @media (max-width: 900px) { .info { display: none; } .sum h1 { font-size: 34px; } .seatbox { margin-top: 16px; } }
+    .seatbox small { font: 500 11px var(--mono); letter-spacing: 2px; color: rgba(255,255,255,.55); }
+    .orbs { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .orbs i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.45); position: relative; transition: all .5s var(--ease); }
+    .orbs i.on { background: var(--b4); border-color: var(--b4); box-shadow: 0 0 12px rgba(106,155,183,.9); }
+    .orbs i.nx::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid rgba(127,209,166,.8); animation: ring 1.6s var(--ease) infinite; }
+    .orbs i.mine { background: #fff; border-color: #fff; box-shadow: 0 0 20px rgba(255,255,255,.9); animation: mine .8s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+    @keyframes mine { from { transform: scale(0); } }
+    .seat-t { margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.8); }
+
+    /* 右：表單卡 */
+    .card { position: relative; color: var(--text); border: 2px solid transparent; border-radius: 18px;
+      background: linear-gradient(#fff, #fff) padding-box, conic-gradient(from var(--ang, 0deg), rgba(255,255,255,.2) 0 55%, #6A9BB7 70%, #7fd1a6 82%, rgba(255,255,255,.2) 95%) border-box; padding: clamp(24px, 4vw, 40px); box-shadow: 0 40px 90px rgba(0,0,0,.35);
+      animation: in 1s .15s var(--ease) both, spin 5s linear infinite; }
+    @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+    @keyframes spin { to { --ang: 360deg; } }
+    .card h2 { margin: 0; font-size: 28px; line-height: 1.35; color: var(--ink-2); font-weight: 900; }
+    .card .intro { margin: 6px 0 24px; color: var(--muted); }
+    .steps-dots { display: flex; gap: 6px; margin-bottom: 18px; }
+    .steps-dots i { flex: 1; height: 4px; border-radius: 2px; background: #eef1f5; overflow: hidden; }
+    .steps-dots i b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ink-2), var(--b4)); transition: width .5s var(--ease); }
+    .steps-dots i.done b { width: 100%; }
+
+    /* 浮動標籤輸入框 */
+    .field { position: relative; margin-bottom: 18px; }
+    .field input { width: 100%; height: 58px; padding: 22px 16px 6px; font: 400 16px var(--font); color: var(--text); background: #fafbfc;
+      border: 1.5px solid var(--line); border-radius: 10px; transition: border-color .2s, box-shadow .3s, background .2s; }
+    .field label { position: absolute; left: 17px; top: 18px; font-size: 16px; color: #8a8f98; pointer-events: none; transform-origin: left top; transition: transform .25s var(--ease), color .2s; }
+    .field input:focus { outline: none; border-color: var(--link); background: #fff; box-shadow: 0 0 0 4px rgba(20,108,148,.12); }
+    .field input:focus + label, .field input:not(:placeholder-shown) + label { transform: translateY(-11px) scale(.76); color: var(--link); }
+    .field .ok { position: absolute; right: 14px; top: 17px; width: 24px; height: 24px; border-radius: 50%; background: #2e7d4f; color: #fff; display: grid; place-items: center;
+      font-size: 13px; transform: scale(0); transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
+    .field.good .ok { transform: scale(1); }
+    .req { color: var(--error); }
+    .err { display: none; margin-top: 6px; font-size: 14px; color: var(--error); }
+    .is-invalid input, .is-invalid .ack { border-color: var(--error); animation: shake .4s; }
+    .is-invalid .err { display: block; }
+    @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+    .ack { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 10px; background: #fafbfc;
+      cursor: pointer; font-size: 15px; transition: border-color .2s, background .2s; }
+    .ack:hover { border-color: var(--b4); }
+    .ack input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; }
+    .ack .box { width: 24px; height: 24px; margin-top: 1px; border-radius: 6px; border: 2px solid #b0b5bd; display: grid; place-items: center; transition: all .25s var(--ease); }
+    .ack .box svg { width: 16px; height: 16px; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .35s var(--ease) .05s; }
+    .ack input:checked ~ .box { background: var(--ink-2); border-color: var(--ink-2); transform: scale(1.08); }
+    .ack input:checked ~ .box svg { stroke-dashoffset: 0; }
+    .ack input:focus-visible ~ .box { outline: 2px solid var(--link); outline-offset: 2px; }
+    .ack b { color: var(--ink-2); }
+    .ack:has(input:checked) { border-color: var(--ink-2); background: rgba(35,51,99,.04); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .privacy { margin: 18px 0 20px; font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+    .privacy svg { flex: none; margin-top: 3px; }
+    .privacy a { color: var(--link); }
+
+    .wait-note { display: none; margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; background: #fff8e6; border: 1px solid #f0d58a; font-size: 14px; }
+    .wait-note.show { display: block; }
+
+    .btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 56px; border: 0; border-radius: 10px; overflow: hidden;
+      background: var(--ink-2); color: #fff; font: 700 17px var(--font); cursor: pointer; transition: transform .2s var(--ease), box-shadow .3s, background .3s; }
+    .btn::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); animation: sweep 3s ease-in-out infinite; }
+    @keyframes sweep { 60%, 100% { left: 130%; } }
+    .btn:hover { background: var(--ink); box-shadow: 0 14px 30px rgba(35,51,99,.35); transform: translateY(-2px); }
+    .btn:active { transform: scale(.98); }
+    .btn[disabled] { cursor: wait; }
+    .btn svg { transition: transform .3s var(--ease); } .btn:hover svg { transform: translateX(4px); }
+    .spin { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #fff; animation: rot .8s linear infinite; }
+    @keyframes rot { to { transform: rotate(360deg); } }
+    .form-msg { margin-top: 10px; font-size: 14px; color: var(--error); min-height: 1.5em; }
+
+    /* 成功 */
+    .done { text-align: center; }
+    .done .badge { width: 132px; height: 132px; margin: 6px auto 0; position: relative; }
+    .done .badge::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(127,209,166,.35), transparent 70%); animation: glow 2.4s ease-in-out infinite; }
+    @keyframes glow { 50% { transform: scale(1.18); opacity: .6; } }
+    .done svg { position: relative; width: 132px; height: 132px; }
+    .done .c1 { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 1s var(--ease) forwards; }
+    .done .ck { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw .6s .7s var(--ease) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .done h2 { margin-top: 14px; animation: in .7s .4s var(--ease) both; }
+    .done p { color: var(--muted); margin: 8px auto 0; max-width: 28em; animation: in .7s .5s var(--ease) both; }
+    .next { margin: 26px 0 0; padding: 0; list-style: none; text-align: left; display: grid; gap: 10px; }
+    .next li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: center; padding: 14px 16px; background: #f3f5f8; border-radius: 12px; font-size: 15px; animation: in .7s var(--ease) both; }
+    .next li:nth-child(1) { animation-delay: .7s; } .next li:nth-child(2) { animation-delay: .85s; } .next li:nth-child(3) { animation-delay: 1s; }
+    .next li span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--ink-2); color: #fff; font: 500 14px var(--mono); }
+    .closed { text-align: center; padding: 28px 0; }
+    .closed h2 { margin-bottom: 8px; }
+    .closed p { color: var(--muted); margin: 0; } .closed a { color: var(--link); }
+
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .done .c1, .done .ck { stroke-dashoffset: 0; } }
+  </style>
+</head>
+<body>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a href="../"><img src="../assets/logo/wordmark-full.svg" alt="知識遊牧工作室" width="172" height="28"></a>
+    <a class="back" href="../events/ai-agent-camp.html">← 活動介紹</a>
+  </header>
+
+  <main>
+    <aside class="sum">
+      <span class="eyebrow"><span class="live"></span>小班陪跑・第一梯報名中</span>
+      <h1>報名<br><span class="shine">AI Agent</span> 營隊</h1>
+      <div class="info">
+        <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><div><small>日期</small><b id="sumDate">2027/1/16（六）</b></div></div>
+        <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div><small>地點</small><b>台北（實體，錄取後通知）</b></div></div>
+        <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i><div><small>報名費</small><b>NT$2,000，轉帳繳費</b></div></div>
+        <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></i><div><small>自備</small><b>筆電＋Codex 帳號（約 NT$3,000 算力）</b></div></div>
+      </div>
+      <div class="seatbox">
+        <small>名額</small>
+        <div class="orbs" id="orbs" aria-hidden="true"></div>
+        <div class="seat-t" id="seatText" aria-live="polite">10 人小班</div>
+      </div>
+    </aside>
+
+    <div class="card">
+      <form id="form" novalidate>
+        <div class="steps-dots" id="dots" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <h2>留下名字和 Email</h2>
+        <p class="intro">只要名字和 Email。送出後，我們會寄確認信和轉帳資訊給你。</p>
+        <p class="wait-note" id="waitNote">10 個位子已經滿了。現在送出會列入<b>候補</b>，有人釋出名額時依順序通知。</p>
+
+        <div class="field" data-f="name">
+          <input id="f-name" maxlength="60" autocomplete="name" placeholder=" " required>
+          <label for="f-name">名字 <span class="req">*</span></label>
+          <span class="ok" aria-hidden="true">✓</span>
+          <div class="err">請留一個名字，我們寄信時會這樣稱呼你。</div>
+        </div>
+        <div class="field" data-f="email">
+          <input id="f-email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder=" " required>
+          <label for="f-email">Email <span class="req">*</span></label>
+          <span class="ok" aria-hidden="true">✓</span>
+          <div class="err">Email 格式看起來不太對，再確認一下。</div>
+        </div>
+        <div class="field" data-f="ack">
+          <label class="ack" style="position:static;transform:none;color:inherit;pointer-events:auto"><input type="checkbox" id="f-ack"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+            <span>我知道要<b>自備筆電和約 NT$3,000 的算力</b>（Codex 或 Claude Code 帳號），報名費 NT$2,000 收到確認信後轉帳。</span></label>
+          <div class="err">確認一下這兩件事再送出喔。</div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>網站 <input id="f-website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="privacy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2e7d4f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span>只收名字和 Email，只用在這次營隊的聯絡，只有知識遊牧工作人員看得到，不會提供給第三方。想刪除資料，寫信到 <a href="https://knowmad.tw/contact-us/" target="_blank" rel="noopener">聯絡我們</a>。</span></p>
+        <button class="btn" id="submitBtn" type="submit"><span id="btnText">送出報名</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+        <div class="form-msg" id="formMsg" role="alert"></div>
+      </form>
+
+      <div class="closed" id="closed" hidden>
+        <h2 id="closedTitle">第一梯報名已經截止</h2>
+        <p>謝謝大家！第二梯確定會公告在 <a href="../">活動報名中心</a>。</p>
+      </div>
+
+      <div class="done" id="done" hidden aria-live="polite">
+        <div class="badge"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="c1" cx="66" cy="66" r="46" fill="#233363" stroke="#7fd1a6" stroke-width="4"/><path class="ck" d="M46 67l14 14 27-30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2 id="doneTitle">報名收到了！</h2>
+        <p id="doneText"></p>
+        <ol class="next" id="next">
+          <li><span>1</span>幾天內會收到確認信，信裡有轉帳資訊</li>
+          <li><span>2</span>轉帳完成，位子就幫你保留</li>
+          <li><span>3</span>上課前一週寄行前準備：Codex 安裝與帳號設定、地點、時間</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { CAMP, getEvent, signupId, saveSignup } from '../assets/portal-core.js';
+    const $ = (s) => document.querySelector(s);
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const form = $('#form');
+    let cap = CAMP.capacity, taken = 0;
+
+    /* ── 背景網路（比介紹頁淡、少一點） */
+    (function net() {
+      const c = $('#net'), ctx = c.getContext('2d'), DPR = Math.min(devicePixelRatio || 1, 2);
+      let W, H, P = [];
+      const size = () => { W = innerWidth; H = innerHeight; c.width = W * DPR; c.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        P = Array.from({ length: Math.min(70, (W * H) / 20000 | 0) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 })); };
+      const draw = () => {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of P) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+        for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y); if (d < 140) { ctx.strokeStyle = `rgba(156,195,216,${(1 - d / 140) * .25})`; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke(); } }
+        ctx.fillStyle = 'rgba(255,255,255,.55)'; for (const p of P) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.3, 0, 7); ctx.fill(); }
+        if (!RM && !document.hidden) requestAnimationFrame(draw);
+      };
+      size(); addEventListener('resize', size); draw();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && !RM) draw(); });
+    })();
+
+    /* ── 名額 */
+    function seats(mine = false) {
+      $('#orbs').innerHTML = Array.from({ length: cap }, (_, i) => `<i class="${i < taken ? 'on' : ''}${mine && i === taken ? ' mine' : (!mine && i === taken ? ' nx' : '')}"></i>`).join('');
+      const left = Math.max(0, cap - taken);
+      $('#seatText').textContent = left ? `${cap} 人小班，還有 ${left} 個位子` : `${cap} 個位子已滿，可以報名候補`;
+      $('#waitNote').classList.toggle('show', !left);
+    }
+    seats();
+    getEvent(CAMP.id).then((ev) => {
+      if (!ev || !ev.signupOpen) {
+        form.hidden = true; $('#closed').hidden = false;
+        if (!ev) $('#closedTitle').textContent = '報名還沒開放';
+        return;
+      }
+      cap = ev.capacity || cap; taken = ev.seatsTaken || 0;
+      if (ev.dateText) $('#sumDate').textContent = ev.dateText;
+      seats();
+    }).catch((e) => console.warn('讀不到活動設定', e));
+
+    /* ── 即時檢查：填對了打勾、上方三格進度跟著亮 */
+    const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    function live() {
+      const ok = { name: !!$('#f-name').value.trim(), email: EMAIL_RE.test($('#f-email').value.trim()), ack: $('#f-ack').checked };
+      document.querySelector('[data-f="name"]').classList.toggle('good', ok.name);
+      document.querySelector('[data-f="email"]').classList.toggle('good', ok.email);
+      [...document.querySelectorAll('#dots i')].forEach((d, i) => d.classList.toggle('done', [ok.name, ok.email, ok.ack][i]));
+    }
+    form.addEventListener('input', (e) => { e.target.closest('.field')?.classList.remove('is-invalid'); live(); });
+    form.addEventListener('change', (e) => { e.target.closest('.field')?.classList.remove('is-invalid'); live(); });
+
+    /* ── 彩帶（品牌四色＋白＋薄荷綠） */
+    function confetti() {
+      if (RM) return;
+      const c = $('#confetti'), ctx = c.getContext('2d'), DPR = Math.min(devicePixelRatio || 1, 2);
+      c.width = innerWidth * DPR; c.height = innerHeight * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const COLORS = ['#233363', '#146C94', '#52618E', '#6A9BB7', '#7fd1a6', '#ffffff'];
+      const r = $('.card').getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + 120;
+      const P = Array.from({ length: 160 }, () => { const a = Math.random() * Math.PI * 2, v = 6 + Math.random() * 9;
+        return { x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, w: 6 + Math.random() * 6, h: 3 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: COLORS[Math.random() * COLORS.length | 0], life: 0 }; });
+      (function step() {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        let alive = 0;
+        for (const p of P) {
+          p.vy += .28; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+          if (p.y < innerHeight + 20) alive++;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, 1 - p.life / 160);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        }
+        if (alive && P[0].life < 170) requestAnimationFrame(step); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+      })();
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('#formMsg').textContent = '';
+      if ($('#f-website').value) return;                       // 機器人填了隱藏欄位
+      const name = $('#f-name').value.trim(), email = $('#f-email').value.trim();
+      const bad = [];
+      if (!name) bad.push('name');
+      if (!EMAIL_RE.test(email)) bad.push('email');
+      if (!$('#f-ack').checked) bad.push('ack');
+      document.querySelectorAll('.field').forEach((f) => { f.classList.remove('is-invalid'); void f.offsetWidth; f.classList.toggle('is-invalid', bad.includes(f.dataset.f)); });
+      if (bad.length) { $(`#f-${bad[0]}`).focus(); return; }
+
+      const btn = $('#submitBtn'); btn.disabled = true; $('#btnText').innerHTML = '<span class="spin"></span>';
+      let result;
+      try {
+        /* 只存名字、Email；「我了解」那格只在畫面上確認，不進資料庫 */
+        result = await saveSignup(await signupId(CAMP.id, email), { eventId: CAMP.id, name, email, origin: 'form' });
+      } catch (err) {
+        console.error(err);
+        btn.disabled = false; $('#btnText').textContent = '送出報名';
+        $('#formMsg').textContent = '沒送出去，可能是網路不穩，等一下再按一次。';
+        return;
+      }
+      form.hidden = true; $('#done').hidden = false;
+      const full = taken >= cap;
+      if (result === 'exists') {
+        $('#doneTitle').textContent = '這個 Email 已經報名過了';
+        $('#doneText').textContent = '我們有收到，不用再填一次。要改資料或取消，寫信到聯絡我們就可以。';
+        $('#next').hidden = true;
+      } else if (full) {
+        $('#doneTitle').textContent = '已列入候補';
+        $('#doneText').textContent = `${name}，謝謝你！有人釋出名額時，會照報名順序寄信到 ${email}。`;
+        $('#next').hidden = true;
+      } else {
+        $('#doneText').textContent = `${name}，謝謝你！確認信會寄到 ${email}。`;
+        seats(true);
+        $('#seatText').textContent = '白色那顆先幫你標起來，轉帳完成就正式保留';
+        confetti();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
