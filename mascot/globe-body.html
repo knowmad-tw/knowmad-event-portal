@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地球小旅人：人體感版本 · 知識遊牧工作室</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700;900&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #233363; --b3: #52618E; --b4: #6A9BB7; --text: #202220; --muted: #5a5a5a; --line: #dcdfe3; --paper: #F7F5F0; --font: Roboto, "Noto Sans TC", sans-serif; --mono: "DM Mono", monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.7 var(--font); color: var(--text); background: var(--paper); -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 24px 72px; }
+    .eyebrow { font: 500 12px var(--mono); letter-spacing: 2.5px; color: var(--b3); }
+    h1 { margin: 8px 0 0; font-size: 42px; font-weight: 900; color: var(--primary); line-height: 1.25; }
+    .lede { margin: 10px 0 0; color: var(--muted); font-size: 17px; max-width: 760px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 12px 12px 16px; transition: transform .3s cubic-bezier(.2,0,0,1), box-shadow .3s cubic-bezier(.2,0,0,1); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(35,51,99,.1); }
+    .card .no { position: absolute; top: 12px; left: 14px; font: 500 13px var(--mono); color: var(--b4); }
+    .card svg { display: block; width: 100%; height: auto; }
+    .card h2 { margin: 6px 4px 0; font-size: 18px; font-weight: 900; color: var(--primary); }
+    .card p { margin: 4px 4px 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .card dl { margin: 10px 4px 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font-size: 13px; }
+    .card dt { color: var(--b4); font-weight: 700; } .card dd { margin: 0; color: var(--text); }
+    .mode { margin-top: 28px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+    .mode span { color: var(--muted); margin-right: 4px; }
+    .mode button { font: inherit; font-weight: 700; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--text); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+    .mode button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .mode button:focus-visible { outline: 3px solid var(--b4); outline-offset: 2px; }
+    .note { margin-top: 28px; font-size: 14px; color: var(--muted); }
+    /* 會動的小地方：螺旋槳轉、眨眼、星光 */
+    .spin { transform-box: fill-box; transform-origin: center; animation: spin 0.5s linear infinite; }
+    @keyframes spin { 0% { transform: scaleX(1); } 50% { transform: scaleX(.15); } 100% { transform: scaleX(1); } }
+    .spinY { transform-box: fill-box; transform-origin: center; animation: spinY 0.5s linear infinite; }
+    @keyframes spinY { 0% { transform: scaleY(1); } 50% { transform: scaleY(.15); } 100% { transform: scaleY(1); } }
+    .blink { transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite; }
+    @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.08); } }
+    .tw { transform-box: fill-box; transform-origin: center; animation: tw 2.6s ease-in-out infinite; }
+    @keyframes tw { 50% { transform: scale(1.3) rotate(14deg); opacity: .7; } }
+    .bob { animation: bob 4.5s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-5px); } }
+    @media (prefers-reduced-motion: reduce) { .spin, .spinY, .blink, .tw, .bob { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="eyebrow">KNOWMAD MASCOT · 09 地球小旅人 · 人體感版本 · 2026-12-10</span>
+    <h1>地球小旅人：圓滾滾、但有人的樣子</h1>
+    <p class="lede">頭和身體變成同一個膠囊形，臉是嵌在上面的一塊臉窗，手沿著身體長出來、腿短短兩截，比較像一個人站著。外表還是那顆地球：大陸、台灣、AI 節點和圓框眼鏡都留著。先出八個姿勢，覺得方向對再把其他造型換過來。</p>
+    <div class="mode" role="group" aria-label="地球的畫法"><span>地球畫法</span><button type="button" data-solid="0">線稿（白底淡大陸）</button><button type="button" data-solid="1">實心（藍海綠地）</button></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">每張先出一張圖；選定後補表情、配件、三視角。<a href="globe.html">← 回原本的二十五種</a></p>
+  </div>
+
+  <script type="module">
+    const INK = '#2A3C48', BLUE = '#4A9CBF', GREEN = '#30BA9A', LENS = '#EAF3F7', BLUSH = '#F6AF9E', CREAM = '#F7F3E8', NAVY = '#1F2E38';
+    const SHADOW = '<ellipse cx="132" cy="203" rx="66" ry="7" fill="#2A3C48" opacity="0.08"/>';
+    const S = (w) => `stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+    const star = (cx, cy, s, fill = GREEN) => `<path class="tw" d="M${cx} ${cy - s}Q${cx} ${cy} ${cx + s} ${cy}Q${cx} ${cy} ${cx} ${cy + s}Q${cx} ${cy} ${cx - s} ${cy}Q${cx} ${cy} ${cx} ${cy - s}Z" fill="${fill}"/>`;
+    const eye = (x, y, k = 1) => `<ellipse cx="${x}" cy="${y}" rx="${5.6 * k}" ry="${6.6 * k}" fill="${INK}"/><circle cx="${x + 2 * k}" cy="${y - 2.4 * k}" r="${2.2 * k}" fill="#fff"/><circle cx="${x - 1.8 * k}" cy="${y + 2.3 * k}" r="${k}" fill="#fff"/>`;
+    const eyes = (a, b, y, k = 1, y2 = y) => `<g class="blink">${eye(a, y, k)}${eye(b, y2, k)}</g>`;
+    const blush = (x, y, r = 7) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${BLUSH}" opacity="0.78"/>`;
+    const smile = (x, y, w = 9) => `<path d="M${x - w} ${y}Q${x} ${y + w * .9} ${x + w} ${y}" fill="none" ${S(3.5)}/>`;
+    const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="9.5" fill="#fff" ${S(4.5)}/><path d="M${x - 4.5} ${y - 2.5}Q${x - 1} ${y - 7} ${x + 3.5} ${y - 5.5}" fill="none" ${S(3)}/>`;
+    const book = (x, y) => `<g transform="translate(${x - 24} ${y - 14})"><path d="M0 6Q12 0 24 6V26Q12 20 0 26Z" fill="#fff" ${S(4)}/><path d="M24 6Q36 0 48 6V26Q36 20 24 26Z" fill="#fff" ${S(4)}/><g stroke="${BLUE}" stroke-width="2.2" stroke-linecap="round"><path d="M6 12L18 9.5"/><path d="M6 17L18 14.5"/><path d="M30 9.5L42 12"/><path d="M30 14.5L38 16"/></g></g>`;
+    const paperPlane = (x, y, k = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><path d="M-18 4L18 -10L2 14L-2 6Z" fill="#fff" ${S(3.5 / k)}/><path d="M-2 6L18 -10" ${S(2.5 / k)}/></g>`;
+    const prop = (x, y, w = 17) => `<path d="M${x} ${y + 16}V${y}" ${S(4)}/><g class="spin"><ellipse cx="${x - w}" cy="${y}" rx="${w}" ry="5" fill="#fff" ${S(4)}/><ellipse cx="${x + w}" cy="${y}" rx="${w}" ry="5" fill="${LENS}" ${S(4)}/></g><circle cx="${x}" cy="${y}" r="4.5" fill="${INK}"/>`;
+    const badge = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-9 0Q-22 -10 -36 -8Q-29 -4 -27 -1Q-33 1 -35 6Q-22 7 -9 4Z" fill="#fff" ${S(3.5 / k)}/><path d="M9 0Q22 -10 36 -8Q29 -4 27 -1Q33 1 35 6Q22 7 9 4Z" fill="#fff" ${S(3.5 / k)}/><circle r="9" fill="${BLUE}" ${S(3.5 / k)}/><path d="M-5.5 2.5L6 -4.5L1.5 5L-0.5 1.5Z" fill="#fff"/></g>`;
+    const goggles = (a, b, y, r = 14, band = 'M66 0') => `<circle cx="${a}" cy="${y}" r="${r}" fill="${LENS}" ${S(5)}/><circle cx="${b}" cy="${y}" r="${r}" fill="${LENS}" ${S(5)}/><path d="M${a + r} ${y}Q${(a + b) / 2} ${y - 4} ${b - r} ${y}" fill="none" ${S(4)}/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M${a + 2} ${y - r + 5}Q${a + 8} ${y - r + 6} ${a + 10} ${y - 3}"/><path d="M${b + 2} ${y - r + 5}Q${b + 8} ${y - r + 6} ${b + 10} ${y - 3}"/></g>`;
+    const glasses = (a, b, y, r = 13) => `<circle cx="${a}" cy="${y}" r="${r}" fill="${LENS}" ${S(4.5)}/><circle cx="${b}" cy="${y}" r="${r}" fill="${LENS}" ${S(4.5)}/><path d="M${a + r} ${y}Q${(a + b) / 2} ${y - 3.5} ${b - r} ${y}" fill="none" ${S(3.5)}/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M${a + 2} ${y - r + 4}Q${a + 7} ${y - r + 5} ${a + 9} ${y - 3}"/><path d="M${b + 2} ${y - r + 4}Q${b + 7} ${y - r + 5} ${b + 9} ${y - 3}"/></g>`;
+    const svg = (inner) => `<svg viewBox="0 0 260 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">${SHADOW}<g class="bob">${inner}</g></svg>`;
+
+    // 台灣：32×60 的輪廓（照經緯度描，北端在上），tw(x, y, 縮放, 樣式)
+    const TW_D = 'M24.7 0.0C25.6 0.1 27.0 1.8 28.2 2.6C29.5 3.5 32.0 4.1 32.3 5.3C32.5 6.5 30.3 8.4 29.9 9.7C29.5 11.0 30.5 11.0 29.9 13.2C29.2 15.4 27.1 19.8 26.1 22.9C25.2 26.0 24.6 29.0 23.9 31.7C23.2 34.3 22.7 36.5 21.8 38.7C20.9 40.9 19.7 42.8 18.6 44.9C17.4 47.0 15.7 49.0 14.8 51.4C14.0 53.8 14.3 58.2 13.7 59.5C13.2 60.7 12.2 60.2 11.6 59.0C11.0 57.7 11.1 53.8 10.0 51.9C8.9 50.1 6.2 49.8 4.8 47.9C3.5 46.0 2.3 43.0 1.9 40.5C1.5 37.9 1.9 35.6 2.4 32.6C3.0 29.5 4.2 24.6 5.3 22.0C6.4 19.4 7.3 19.0 8.9 16.7C10.4 14.5 13.2 10.5 14.5 8.4C15.9 6.4 15.6 5.5 16.9 4.4C18.3 3.3 21.3 2.5 22.6 1.8C23.9 1.0 23.8 -0.1 24.7 0.0Z';
+    const tw = (x, y, k, { fill = BLUE, op = 1, line = 0, lc = INK, ridge = false, dot = false } = {}) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="${TW_D}" fill="${fill}" opacity="${op}"${line ? ` stroke="${lc}" stroke-width="${line / k}" stroke-linejoin="round"` : ''}/>${ridge ? `<path d="M25.8 9.7Q20.4 20.4 19.4 26.4T13.7 52.8" fill="none" stroke="#fff" stroke-width="${1.6 / k}" stroke-linecap="round" opacity="0.7"/>` : ''}${dot ? `<circle cx="24.2" cy="4.4" r="${2.2 / k}" fill="#fff"/><circle cx="24.2" cy="4.4" r="${1.2 / k}" fill="${BLUE}"/>` : ''}</g>`;
+    // ── 地球小旅人的共用身體：先畫在 (130,122) r66，再用 at() 縮放搬位置
+    // 實心版：海是藍、陸地是綠、台灣綠色白邊（網址加 ?solid=1 或按上方切換）
+    let SOLID = new URLSearchParams(location.search).get('solid') === '1';
+    const OCEAN = '#7DBBD8', LAND = '#5CC7A8';
+    const GLOBE = (face = 'smile') => `
+      <circle cx="130" cy="122" r="66" fill="${SOLID ? OCEAN : '#fff'}" ${S(6)}/>
+      <g fill="${SOLID ? LAND : BLUE}" opacity="${SOLID ? 1 : 0.22}"><path d="M80 92Q96 74 118 82Q124 98 106 106Q88 112 80 100Z"/><path d="M150 152Q172 140 186 154Q180 174 160 172Z"/><path d="M70 140Q84 130 94 144Q88 158 76 154Z"/><path d="M112 64Q126 58 136 64Q128 72 114 70Z"/></g>
+      ${SOLID ? tw(161, 83, 0.68, { fill: LAND, line: 2.2, lc: '#fff', ridge: false, dot: true }) : `<g opacity="0.9">${tw(161, 83, 0.68, { fill: '#BFDDEA', line: 1.8, lc: BLUE, ridge: true, dot: true })}</g>`}
+      <g fill="none" stroke="${SOLID ? '#fff' : INK}" stroke-width="2" opacity="${SOLID ? 0.3 : 0.13}"><ellipse cx="130" cy="122" rx="66" ry="18"/><ellipse cx="130" cy="122" rx="28" ry="66"/></g>
+      <path d="M156 66Q186 84 192 118Q188 156 156 180Q184 150 180 118Q176 86 156 66Z" fill="${INK}" opacity="${SOLID ? 0.12 : 0.06}"/>
+      <path d="M72 106L84 150L110 171L150 172L176 150M84 150L150 172M110 171L176 150" fill="none" stroke="${SOLID ? '#fff' : BLUE}" stroke-width="2" stroke-linecap="round" opacity="${SOLID ? 0.7 : 0.45}"/>
+      <g fill="${SOLID ? '#fff' : BLUE}" stroke="${SOLID ? INK : '#fff'}" stroke-width="1.6">${[[72, 106], [84, 150], [110, 171], [150, 172], [176, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4"/>`).join('')}</g>
+      ${glasses(112, 150, 112, 14)}
+      ${face === 'happy'
+        ? `<path d="M105 115Q112 107 119 115" fill="none" ${S(3.8)}/><path d="M143 115Q150 107 157 115" fill="none" ${S(3.8)}/>`
+        : eyes(112, 150, 113, 0.9)}
+      ${blush(94, 134, 7)}${blush(168, 134, 7)}
+      ${face === 'happy'
+        ? `<path d="M119 131Q131 147 143 131" fill="#fff" ${S(3.5)}/><path d="M125 138Q131 141 137 138.5" fill="none" stroke="${BLUSH}" stroke-width="3" stroke-linecap="round"/>`
+        : face === 'o' ? `<ellipse cx="131" cy="137" rx="4.5" ry="5.5" fill="#fff" ${S(3.5)}/>` : smile(131, 134, 9)}`;
+    const at = (x, y, k, inner) => `<g transform="translate(${x} ${y}) scale(${k}) translate(-130 -122)">${inner}</g>`;
+    // 腳：參考公仔的粗短圓柱腿，從身體底下長出來（先畫，讓身體蓋住接縫）
+    const leg = (x, y, fill) => `<path d="M${x - 13} ${y - 34}V${y - 4}Q${x - 13} ${y + 5} ${x - 3} ${y + 5}H${x + 3}Q${x + 13} ${y + 5} ${x + 13} ${y - 4}V${y - 34}Z" fill="${fill}" ${S(5)}/>`;
+    const feetAt = (a, b, y = 193, fill = '#fff') => leg(a, y, fill) + leg(b, y + 1, fill);
+    // 手：圓圓的連指手套形，從身體側邊長出來，沒有另外的手掌（先畫）
+    const mitt = (x0, y0, x1, y1, fill = '#fff', w0 = 13, w1 = 10.5) => {
+      const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, nx = -uy, ny = ux;
+      const p = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+      return `<path d="M${p(x0 + nx * w0, y0 + ny * w0)}Q${p((x0 + x1) / 2 + nx * (w0 + 2), (y0 + y1) / 2 + ny * (w0 + 2))} ${p(x1 + nx * w1, y1 + ny * w1)}A${w1} ${w1} 0 0 0 ${p(x1 - nx * w1, y1 - ny * w1)}Q${p((x0 + x1) / 2 - nx * (w0 + 2), (y0 + y1) / 2 - ny * (w0 + 2))} ${p(x0 - nx * w0, y0 - ny * w0)}Z" fill="${fill}" ${S(5)}/>`;
+    };
+    const arm = (d, fill = '#fff') => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="13" stroke-linecap="round"/>`;
+    const dash = (d, c = BLUE) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 8"/>`;
+
+    // ── 人體感版本：頭和身體是同一個膠囊，臉窗嵌在上面（參考圓滾滾公仔的比例，外表用地球）
+    const burst = (cx, cy, r, c) => `<g stroke="${c}" stroke-width="3" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const t = a * Math.PI / 180; return `<path d="M${(cx + Math.cos(t) * r * .45).toFixed(1)} ${(cy + Math.sin(t) * r * .45).toFixed(1)}L${(cx + Math.cos(t) * r).toFixed(1)} ${(cy + Math.sin(t) * r).toFixed(1)}"/>`; }).join('')}</g>`;
+    let CID = 0;
+    const FACE = '#FCEBDF';
+    const BODY_D = 'M72 104C72 54 98 26 130 26C162 26 188 54 188 104L192 166Q194 198 160 200H100Q66 198 68 166Z';
+    const FILL = () => SOLID ? OCEAN : '#fff';
+    const BODY = ({ face = 'smile', lean = 0, headset = false } = {}) => {
+      const id = 'b' + (++CID);
+      const eyesSvg = face === 'happy'
+        ? `<path d="M107 88Q114 80 121 88" fill="none" ${S(3.6)}/><path d="M139 88Q146 80 153 88" fill="none" ${S(3.6)}/>`
+        : eyes(114, 146, 85, 0.78);
+      const mouth = face === 'happy'
+        ? `<path d="M120 102Q130 115 140 102" fill="#fff" ${S(3.4)}/>`
+        : face === 'o' ? `<ellipse cx="130" cy="106" rx="4" ry="5" fill="#fff" ${S(3.2)}/>` : smile(130, 103, 7);
+      return `<g transform="rotate(${lean} 130 205)">
+        <clipPath id="${id}"><path d="${BODY_D}"/></clipPath>
+        <path d="${BODY_D}" fill="${FILL()}"/>
+        <g clip-path="url(#${id})">
+          <g fill="${SOLID ? LAND : BLUE}" opacity="${SOLID ? 1 : 0.22}">
+            <path d="M62 126Q84 114 100 128Q104 146 86 154Q68 156 62 140Z"/><path d="M110 150Q134 138 148 156Q142 178 120 178Q104 170 110 150Z"/>
+            <path d="M148 30Q172 34 184 54Q168 60 152 50Z"/><path d="M76 46Q90 32 106 36Q100 50 82 54Z"/><path d="M162 178Q184 172 196 186Q188 202 166 198Z"/>
+          </g>
+          ${SOLID ? tw(159, 120, 0.6, { fill: LAND, line: 2.2, lc: '#fff', dot: true }) : `<g opacity="0.9">${tw(159, 120, 0.6, { fill: '#BFDDEA', line: 1.8, lc: BLUE, ridge: true, dot: true })}</g>`}
+          <g fill="none" stroke="${SOLID ? '#fff' : INK}" stroke-width="2" opacity="${SOLID ? 0.3 : 0.13}"><ellipse cx="130" cy="146" rx="72" ry="16"/><ellipse cx="130" cy="112" rx="34" ry="104"/></g>
+          <path d="M168 38Q198 84 196 168Q194 196 160 204Q186 160 182 100Q178 60 168 38Z" fill="${INK}" opacity="${SOLID ? 0.12 : 0.06}"/>
+          <path d="M76 168L102 186L130 170L158 186L184 168M102 186L158 186" fill="none" stroke="${SOLID ? '#fff' : BLUE}" stroke-width="2" stroke-linecap="round" opacity="${SOLID ? 0.7 : 0.45}"/>
+          <g fill="${SOLID ? '#fff' : BLUE}" stroke="${SOLID ? INK : '#fff'}" stroke-width="1.6">${[[76, 168], [102, 186], [130, 170], [158, 186], [184, 168]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.3"/>`).join('')}</g>
+        </g>
+        <path d="${BODY_D}" fill="none" ${S(6)}/>
+        <path d="M88 86Q88 52 130 50Q172 52 172 86Q172 118 130 120Q88 118 88 86Z" fill="${FACE}" ${S(4.5)}/>
+        ${glasses(114, 146, 85, 12)}${eyesSvg}${blush(100, 103, 6)}${blush(160, 103, 6)}${mouth}
+        ${headset ? `<path d="M70 96Q66 20 130 18Q194 20 190 96" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M70 96Q66 20 130 18Q194 20 190 96" fill="none" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/><rect x="58" y="80" width="22" height="38" rx="10" fill="${NAVY}" ${S(4.5)}/><rect x="180" y="80" width="22" height="38" rx="10" fill="${NAVY}" ${S(4.5)}/>` : ''}
+      </g>`;
+    };
+    // 腿：兩截短短的；arm：從肩膀長出、跟身體同色
+    const legs = (a = 104, b = 156, ya = 216, yb = 216) => leg(a, ya, FILL()) + leg(b, yb, FILL());
+    // 彎手：肩膀往外、手肘、再往身體前面收
+    const bent = (d) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${FILL()}" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const limb = (x0, y0, x1, y1) => mitt(x0, y0, x1, y1, FILL(), 16, 12.5);
+    // 把整隻（腳底在 130,221）搬到 (x, y)、縮放 k
+    const place = (x, y, k, inner) => `<g transform="translate(${x} ${y}) scale(${k}) translate(-130 -221)">${inner}</g>`;
+    const SH = (cx = 130, rx = 70) => `<ellipse cx="${cx}" cy="224" rx="${rx}" ry="7" fill="${INK}" opacity="0.08"/>`;
+    const card = (inner, shadow = SH()) => `<svg viewBox="0 0 260 236" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">${shadow}<g class="bob">${inner}</g></svg>`;
+    const confetti = () => [[30, 30, GREEN, 20], [62, 60, BLUE, -30], [210, 36, BLUSH, 40], [236, 74, GREEN, -10], [46, 100, BLUSH, 60], [222, 120, BLUE, 25], [100, 18, '#F7C46C', -45], [176, 14, BLUE, 70], [20, 150, '#F7C46C', 15], [244, 160, BLUSH, -20]]
+      .map(([x, y, c, r]) => `<rect class="tw" x="${x - 5}" y="${y - 3}" width="10" height="6" rx="1.5" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`).join('');
+
+    function build() {
+      CID = 0;
+      const V = [];
+
+      V.push({ name: '打招呼', spirit: '先打招呼，再開始上課', desc: '頭和身體是同一顆圓滾滾的地球，臉嵌在上面；一手垂著、一手舉高揮手。這是基本站姿。', svg: card(`
+        ${legs()}${limb(88, 112, 56, 172)}${limb(172, 108, 214, 60)}${BODY({ face: 'smile' })}
+        ${star(36, 52)}${star(232, 150, 5, BLUE)}`) });
+
+      V.push({ name: '往前走', spirit: '一步一步往前走，走到就撒彩帶', desc: '身體往前傾，一腳在前一腳在後，兩手彎在身前跟著擺。學習是走出來的，走到了就慶祝一下。', svg: card(`
+        ${confetti()}
+        ${leg(110, 210, FILL())}${leg(158, 220, FILL())}
+        ${BODY({ face: 'happy', lean: 5 })}
+        ${bent('M80 120Q66 152 100 162')}${bent('M186 126Q196 158 166 168')}`) });
+
+      V.push({ name: '數位遊牧', spirit: '有網路的地方就是辦公室', desc: '戴上耳機坐在桌前打筆電，螢幕背面是公司的紙飛機。桌上一杯咖啡、一盆小植物。', svg: card(`
+        ${legs()}${BODY({ face: 'smile', headset: true })}
+        ${bent('M80 124Q70 160 112 168')}${bent('M180 124Q190 160 150 168')}
+        <path d="M150 128L226 120L230 176L156 182Z" fill="#C9D3DA" ${S(5)}/>${paperPlane(192, 150, 0.7, -8)}
+        <rect x="8" y="180" width="244" height="14" rx="4" fill="${CREAM}" ${S(5)}/><path d="M24 194V232M236 194V232" ${S(5)}/>
+        <path d="M24 152H50V172Q50 180 42 180H32Q24 180 24 172Z" fill="#fff" ${S(4.5)}/><path d="M50 158Q60 160 56 170Q54 174 50 174" fill="none" ${S(4)}/>
+        <path d="M206 180L212 158H234L240 180Z" fill="${GREEN}" opacity="0.85" ${S(4)}/><path d="M223 158Q214 140 206 132M223 158Q226 136 236 126M223 158Q232 146 244 146" fill="none" stroke="${GREEN}" stroke-width="4" stroke-linecap="round"/>`, SH(130, 110)) });
+
+      V.push({ name: '上課中', spirit: '站上講台，把會的教出去', desc: '站在黑板旁拿指示棒講課，黑板上是 Agent 的三步：你交代、它做、你拿到。', svg: card(`
+        <rect x="8" y="30" width="118" height="92" rx="8" fill="${NAVY}" ${S(5)}/>
+        <text x="20" y="54" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#fff">AI Agent</text>
+        <g fill="none" stroke="${LENS}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="84" r="10"/><rect x="56" y="74" width="22" height="20" rx="5"/><path d="M95 76L105 84L95 92Z"/><path d="M42 84H54M80 84H92" stroke-dasharray="2 4"/></g>
+        <g stroke="${INK}" stroke-width="5" stroke-linecap="round"><path d="M30 122L24 200"/><path d="M104 122L110 200"/></g>
+        ${place(180, 221, 0.78, `${legs()}${limb(172, 112, 204, 172)}${limb(92, 110, 40, 80)}${BODY({ face: 'happy' })}<path d="M46 80L-30 40" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="-30" cy="40" r="5" fill="${GREEN}"/>`)}`, SH(176, 56)) });
+
+      V.push({ name: '環島', spirit: '從台灣出發，走遍每個角落', desc: '舉著一張台灣地圖，虛線繞著島走一圈。到各縣市上課，就像環島一站一站走。', svg: card(`
+        ${place(112, 221, 0.86, `${legs()}${limb(88, 112, 56, 172)}${limb(170, 116, 220, 104)}${BODY({ face: 'smile' })}`)}
+        <rect x="182" y="40" width="66" height="132" rx="10" fill="#fff" ${S(5)}/>
+        ${tw(190, 58, 1.58, { fill: BLUE, op: 0.55, ridge: true })}
+        <path d="M227 50Q245 56 244 82Q241 120 221 162Q207 168 199 148Q187 116 191 86Q197 54 227 50Z" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2 6"/>
+        <g fill="${GREEN}" stroke="#fff" stroke-width="1.6"><circle cx="227" cy="50" r="4"/><circle cx="191" cy="104" r="4"/><circle cx="215" cy="164" r="4"/><circle cx="241" cy="112" r="4"/></g>
+        ${star(36, 50)}`, SH(112, 60)) });
+
+      V.push({ name: '珍奶讀書', spirit: '學習也可以很享受', desc: '一手珍珠奶茶、一手書，台灣人讀書的標準配備，喝完一杯剛好讀完一章。', svg: card(`
+        ${legs()}${limb(90, 116, 58, 162)}${limb(170, 116, 206, 150)}${BODY({ face: 'happy' })}
+        ${book(48, 166)}
+        <path d="M214 128L224 96" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M214 128L224 96" stroke="${BLUE}" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M192 134H230L225 182Q224 188 218 188H204Q198 188 197 182Z" fill="#fff" ${S(4.5)}/>
+        <path d="M195 152H227L225 182Q224 186 218 186H204Q198 186 197 182Z" fill="${LENS}"/>
+        <g fill="${INK}"><circle cx="204" cy="178" r="3.4"/><circle cx="212" cy="180" r="3.4"/><circle cx="220" cy="177" r="3.4"/><circle cx="208" cy="172" r="3.4"/><circle cx="217" cy="170" r="3.4"/></g>
+        <path d="M190 134Q211 122 232 134Z" fill="${LENS}" ${S(4)}/>`) });
+
+      V.push({ name: 'AI 夥伴', spirit: '跟 AI 一起把事做完', desc: '旁邊跟著一台小機器人，兩個擊掌。你想清楚要什麼，它負責跑腿。', svg: card(`
+        ${place(100, 221, 0.82, `${legs()}${limb(88, 112, 56, 172)}${limb(172, 108, 220, 80)}${BODY({ face: 'happy' })}`)}
+        <path d="M206 222V206M226 222V206" ${S(6)}/>
+        <rect x="194" y="150" width="44" height="58" rx="14" fill="#fff" ${S(5)}/>
+        <rect x="204" y="166" width="24" height="14" rx="4" fill="${LENS}" ${S(3)}/><path d="M210 173H222" stroke="${GREEN}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M198 164Q184 140 184 118" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><path d="M198 164Q184 140 184 118" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+        <rect x="186" y="96" width="60" height="50" rx="16" fill="#fff" ${S(5)}/><rect x="194" y="104" width="44" height="34" rx="10" fill="${NAVY}"/>
+        <g class="blink"><rect x="203" y="114" width="7" height="12" rx="3.5" fill="${GREEN}"/><rect x="222" y="114" width="7" height="12" rx="3.5" fill="${GREEN}"/></g>
+        <path d="M216 96V84" ${S(4)}/>${prop(216, 78, 12)}
+        ${burst(178, 104, 16, GREEN)}`, SH(150, 100)) });
+
+      V.push({ name: '背包客', spirit: '知識帶著走', desc: '背著登山包、手上一張摺起來的地圖。家當不多，該學的都在身上。', svg: card(`
+        <rect x="160" y="62" width="60" height="110" rx="20" fill="${BLUE}" ${S(5.5)}/><rect x="166" y="48" width="48" height="20" rx="10" fill="${LENS}" ${S(5)}/>
+        <path d="M174 104H212V140Q212 148 204 148H182Q174 148 174 140Z" fill="${BLUE}" ${S(4)}/><path d="M174 116H212" ${S(3)}/>
+        ${leg(104, 216, INK)}${leg(156, 216, INK)}${limb(88, 116, 50, 166)}${limb(172, 116, 200, 172)}${BODY({ face: 'smile' })}
+        <g stroke="${INK}" stroke-width="12" stroke-linecap="round"><path d="M86 120Q82 150 90 176"/><path d="M174 120Q178 150 170 176"/></g>
+        <g stroke="${BLUE}" stroke-width="5.5" stroke-linecap="round"><path d="M86 120Q82 150 90 176"/><path d="M174 120Q178 150 170 176"/></g>
+        <g transform="translate(20 160)"><path d="M0 4L14 0L28 4L42 0V28L28 32L14 28L0 32Z" fill="#fff" ${S(4)}/><path d="M5 24Q14 12 22 18T38 8" fill="none" stroke="${BLUE}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 4"/></g>
+        ${star(40, 56)}`) });
+
+      return V;
+    }
+
+    const render = () => {
+      const V = build();
+      document.querySelectorAll('.mode button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.solid === '1') === SOLID)));
+      document.getElementById('grid').innerHTML = V.map((c, i) => `
+      <article class="card"><span class="no">${String(i + 1).padStart(2, '0')}</span>${c.svg}
+        <h2>${c.name}</h2><p>${c.desc}</p>
+        <dl><dt>精神</dt><dd>${c.spirit}</dd></dl></article>`).join('');
+    };
+    document.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => {
+      SOLID = b.dataset.solid === '1';
+      const u = new URL(location.href); SOLID ? u.searchParams.set('solid', '1') : u.searchParams.delete('solid'); history.replaceState(null, '', u);
+      render();
+    }));
+    render();
+  </script>
+</body>
+</html>

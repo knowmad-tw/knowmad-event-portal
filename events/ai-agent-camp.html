@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Agent 營隊・體驗班（第一梯） · 知識遊牧｜活動報名中心</title>
-  <meta name="description" content="一天做出一個會自己動手的 AI Agent。2027/1/16（六）台北，10 人小班。">
+  <meta name="description" content="一天做出一個會自己動手的 AI Agent。2027/1/16（六）台北，小班制，名額有限。">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#1a274a">
+  <meta name="theme-color" content="#1F1E1D">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/mascot/globe.css">
   <style>
     /* L5：深色沉浸、會動的 Agent 網路。色票只用 logo 四色＋白；字級行銷頁那套（42／32／28／24／16，首屏主標例外放大） */
     :root {
@@ -109,14 +110,14 @@
     .toc { margin-top: 22px; max-width: 540px; opacity: 0; animation: fade .9s 1s var(--ease) forwards; }
     .toc small { display: block; margin-bottom: 8px; font: 500 11px var(--mono); letter-spacing: 2px; color: rgba(255,255,255,.55); }
     .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-    .toc a { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; color: #fff; text-decoration: none;
+    .toc a { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 10px; color: #fff; text-decoration: none;
       background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(6px); transition: transform .3s var(--ease), background .3s, border-color .3s; }
-    .toc a b { font: 500 13px var(--mono); color: var(--mint); }
+    .toc a b { font: 700 13px var(--font); color: var(--mint); white-space: nowrap; }
     .toc a span { font-size: 14px; color: rgba(255,255,255,.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .toc a em { font-style: normal; font-weight: 700; color: #fff; margin-right: 10px; }
     .toc a i { font-style: normal; color: rgba(255,255,255,.4); transition: transform .3s var(--ease), color .3s; }
     .toc a:hover { transform: translateX(4px); background: rgba(255,255,255,.12); border-color: rgba(127,209,166,.5); }
-    @media (max-width: 420px) { .toc a { padding: 8px 10px; gap: 6px; grid-template-columns: 46px 1fr; } .toc a span { font-size: 13px; } }
+    @media (max-width: 420px) { .toc a { padding: 8px 10px; gap: 6px; grid-template-columns: 70px 1fr; } .toc a span { font-size: 13px; } }
     .toc a:hover i { color: var(--mint); transform: translateX(3px); }
     .cta { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; animation: fade .9s 1.1s var(--ease) forwards; }
 
@@ -206,7 +207,7 @@
     .stage { position: sticky; top: 110px; height: 460px; border-radius: 18px; overflow: hidden; background: var(--ink); color: #fff;
       box-shadow: 0 30px 60px rgba(26,39,74,.25); }
     .stage .big { position: absolute; left: 28px; top: 18px; font: 500 120px/1 var(--mono); color: rgba(255,255,255,.07); transition: opacity .4s; }
-    .stage .scene { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(.94); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+    .stage .scene { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity .3s ease; }
     .stage .scene.on { opacity: 1; transform: none; }
     .stage .scene svg { width: 78%; height: auto; }
     .stage .cap { position: absolute; left: 28px; right: 28px; bottom: 22px; display: flex; gap: 6px; }
@@ -247,6 +248,16 @@
     @keyframes rot { to { transform: rotate(360deg); } }
     .pulse { animation: pls 2s var(--ease) infinite; transform-box: fill-box; transform-origin: center; }
     @keyframes pls { 50% { transform: scale(1.12); opacity: .7; } }
+    .seq1, .seq2, .seq3 { animation: seq 3.6s var(--ease) infinite; }
+    .seq2 { animation-delay: .9s; } .seq3 { animation-delay: 1.8s; }
+    @keyframes seq { 0% { opacity: .12; } 15%, 80% { opacity: 1; } 100% { opacity: .12; } }
+    .scanl { animation: scanl 2.6s ease-in-out infinite; }
+    @keyframes scanl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(78px); } }
+    .grow { animation: grow 2.8s var(--ease) infinite; transform-box: fill-box; transform-origin: bottom; }
+    @keyframes grow { 0% { transform: scaleY(.08); } 45%, 100% { transform: scaleY(1); } }
+    .mvx { animation: mvx 3.6s var(--ease) infinite; }
+    @keyframes mvx { 0% { transform: translateX(0); } 85%, 100% { transform: translateX(240px); } }
+    .blinkc { animation: blink 1s steps(1) infinite; }
     .typebar { animation: tb 2.4s var(--ease) infinite; transform-box: fill-box; transform-origin: left; }
     @keyframes tb { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); } }
 
@@ -327,7 +338,7 @@
     .final h2 { color: #fff; font-size: clamp(34px, 5vw, 56px); }
     .final p { margin: 14px auto 30px; max-width: 32em; color: rgba(255,255,255,.78); font-size: 17px; }
     .final .orbs { justify-content: center; margin-bottom: 10px; }
-    .final .cd-t { margin: 0 0 8px; font: 500 11px var(--mono); letter-spacing: 2px; color: rgba(255,255,255,.55); }
+    .final .cd-t { margin: 0 auto 8px; font: 500 11px var(--mono); letter-spacing: 2px; color: rgba(255,255,255,.55); }
     .final .count { justify-content: center; margin-bottom: 30px; }
     .final .orbs i { width: 22px; height: 22px; }
     .final .privacy { margin-top: 26px; font-size: 13px; color: rgba(255,255,255,.55); }
@@ -338,6 +349,26 @@
     .tool-card:hover { box-shadow: 0 20px 50px rgba(35,51,99,.14); }
     .tool-card.main { color: #fff; border: 2px solid transparent;
       background: linear-gradient(#233363, #233363) padding-box, conic-gradient(from var(--ang, 0deg), #6A9BB7, #233363 25%, #7fd1a6 50%, #233363 75%, #6A9BB7) border-box; animation: spin 5s linear infinite; }
+    .level { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 18px 0 0; padding: 12px 16px; border-radius: 12px; background: rgba(242,169,59,.12); border: 1px solid rgba(242,169,59,.35); font-size: 15px; color: var(--text); max-width: 46em; }
+    .level b { padding: 2px 10px; border-radius: 9999px; background: var(--amber, #F2A93B); color: #1a274a; font-size: 13px; }
+    .rng { font: 500 .5em var(--mono); font-style: normal; margin-left: 4px; color: var(--muted); }
+    .term-card.total .rng { color: rgba(255,255,255,.65); }
+    .term-card p b { color: var(--amber-d, #B26A16); }
+    .cplans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+    @media (max-width: 760px) { .cplans { grid-template-columns: 1fr; } }
+    .cplan { position: relative; padding: 20px 20px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+    .cplan.rec { border: 2px solid var(--amber, #F2A93B); box-shadow: 0 14px 34px rgba(242,169,59,.2); }
+    .cplan .pr { position: absolute; top: -12px; left: 18px; padding: 2px 12px; border-radius: 9999px; background: var(--amber, #F2A93B); color: #1a274a; font-size: 12px; font-weight: 700; }
+    .cplan .pn { margin: 0; font: 700 15px var(--font); color: var(--muted); letter-spacing: 1px; }
+    .cplan .pp { margin: 4px 0 2px; font: 500 30px/1.1 var(--mono); color: var(--ink-2); }
+    .cplan .pp small { font-size: 14px; color: var(--muted); }
+    .cplan .pt { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--b4); }
+    .cplan.rec .pt { color: var(--amber-d, #B26A16); }
+    .cplan .pd { margin: 0; font-size: 14px; color: var(--muted); }
+    .plan-note { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+    .plan-note a { color: #146C94; font-weight: 500; }
+    .tool-card .tci { float: right; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #eef3f8; color: var(--ink-2); }
+    .tool-card.main .tci { background: rgba(127,209,166,.18); color: var(--mint); }
     .tool-card .badge { display: inline-block; padding: 4px 12px; border-radius: 9999px; font-size: 13px; font-weight: 700; background: #eef3f8; color: var(--ink-2); }
     .tool-card.main .badge { background: var(--mint); color: var(--ink); }
     .tool-card h3 { margin: 16px 0 2px; font: 700 34px/1.1 Roboto, var(--sans, sans-serif); color: var(--ink-2); }
@@ -354,15 +385,53 @@
     .teacher h3 { margin: 0; font-size: 28px; color: var(--ink-2); } .teacher h3 small { font: 500 15px Roboto, sans-serif; color: var(--muted); margin-left: 8px; }
     .teacher .role { margin: 6px 0 16px; color: var(--b4, #6A9BB7); font-weight: 500; }
     .teacher ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; color: var(--text); font-size: 16px; }
+    .teacher .ta { margin: 18px 0 0; padding: 12px 16px; border-radius: 10px; background: rgba(127,209,166,.14); border-left: 3px solid #7fd1a6; font-size: 15px; color: var(--text); }
+    .teacher .ta b { color: #23663f; }
+    .teacher .sub-h { margin: 20px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--amber-d, #B26A16); }
+    .edu ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-size: 15px; color: var(--text); }
+    .edu li b { color: var(--ink-2); margin-right: 8px; }
+    .aic ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .aic ul { grid-template-columns: 1fr; } }
+    .aic li { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 10px; background: #f6f8fb; border: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--ink-2); line-height: 1.45; }
+    .aic li span { font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .logos { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px 18px; align-items: center; margin-top: 22px; padding: 16px; border-radius: 12px; background: #fff; border: 1px dashed var(--line); }
+    @media (max-width: 700px) { .logos { grid-template-columns: repeat(4, 1fr); } }
+    .logos img { width: 100%; height: 34px; object-fit: contain; filter: grayscale(1) opacity(.7); transition: filter .3s; }
+    .logos img:hover { filter: none; }
     .teacher .more { display: inline-block; margin-top: 18px; color: #146C94; font-weight: 500; }
     .tk { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
     @media (max-width: 1000px) { .tk { grid-template-columns: repeat(2, 1fr); } }
-    .tk li { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 20px 18px; border-radius: 14px; background: #fff; border: 1px solid var(--line);
-      transition: transform .3s var(--ease), box-shadow .3s, border-color .3s, opacity .9s var(--ease); }
-    .tk li:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(35,51,99,.12); border-color: rgba(106,155,183,.6); }
-    .tk b { font: 500 22px var(--mono); color: var(--b4); }
-    .tk span { font-size: 16px; font-weight: 700; color: var(--ink-2); line-height: 1.45; }
-    .tk small { margin-top: auto; font-size: 13px; color: var(--muted); }
+    @media (max-width: 420px) { .tk { gap: 10px; } .tk li { padding: 16px 14px 12px; } .tk-top b { font-size: 26px; } }
+    #takeaways { background: radial-gradient(600px 300px at 85% 10%, rgba(106,155,183,.18), transparent 70%), radial-gradient(500px 300px at 5% 90%, rgba(127,209,166,.14), transparent 70%), #f4f6fa; }
+    #takeaways::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image: radial-gradient(rgba(35,51,99,.12) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); }
+    #takeaways .wrap { position: relative; }
+    .tk li { position: relative; display: flex; flex-direction: column; padding: 22px 20px 16px; border-radius: 18px; background: rgba(255,255,255,.92); border: 1px solid rgba(220,223,227,.7); overflow: hidden;
+      box-shadow: 0 1px 2px rgba(26,39,74,.04), 0 10px 30px rgba(26,39,74,.06); backdrop-filter: blur(6px);
+      transition: transform .35s var(--ease), box-shadow .35s, border-color .35s, opacity .9s var(--ease); }
+    .tk li::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: linear-gradient(90deg, #233363, #6A9BB7, #7fd1a6); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+    .tk li::after { content: ""; position: absolute; width: 160px; height: 160px; right: -60px; top: -60px; border-radius: 50%; background: radial-gradient(rgba(106,155,183,.22), transparent 70%); opacity: 0; transition: opacity .4s; }
+    .tk li:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(26,39,74,.05), 0 24px 50px rgba(26,39,74,.14); border-color: rgba(106,155,183,.45); }
+    .tk li:hover::before { transform: scaleX(1); } .tk li:hover::after { opacity: 1; }
+    .tk-top { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+    .tk .tki { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #233363, #146C94);
+      box-shadow: 0 8px 18px rgba(20,108,148,.32), inset 0 1px 0 rgba(255,255,255,.25); transition: transform .35s var(--ease); }
+    .tk li:nth-child(even) .tki { background: linear-gradient(135deg, #146C94, #6A9BB7); }
+    .tk li:hover .tki { transform: rotate(-8deg) scale(1.1); }
+    .tk-top b { font: 500 34px/1 var(--mono); background: linear-gradient(180deg, rgba(106,155,183,.55), rgba(106,155,183,.05)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .tk h3, .tk p, .tk small { position: relative; z-index: 1; }
+    .tk h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.4; font-weight: 900; color: var(--ink-2); }
+    .tk p { margin: 0 0 14px; font-size: 14px; line-height: 1.65; color: var(--muted); }
+    .tk small { margin-top: auto; display: flex; align-items: center; gap: 6px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+    .tk small .ty { font-size: 11px; padding: 0 7px; }
+    .tk li.last { color: #fff; border: 2px solid transparent; animation: spin 6s linear infinite;
+      background: linear-gradient(160deg, #233363, #1a274a) padding-box, conic-gradient(from var(--ang, 0deg), #6A9BB7, #233363 25%, #7fd1a6 50%, #233363 75%, #6A9BB7) border-box;
+      box-shadow: 0 20px 44px rgba(26,39,74,.3); }
+    .tk li.last h3 { color: #fff; } .tk li.last p { color: rgba(255,255,255,.78); } .tk li.last small { color: rgba(255,255,255,.65); border-color: rgba(255,255,255,.2); }
+    .tk li.last .tki { background: var(--mint); color: var(--ink); box-shadow: 0 0 0 6px rgba(127,209,166,.18), 0 8px 22px rgba(127,209,166,.4); }
+    .tk li.last .tk-top b { background: linear-gradient(180deg, rgba(127,209,166,.7), rgba(127,209,166,.08)); -webkit-background-clip: text; background-clip: text; }
+    .tk li.last .ty.c { background: rgba(127,209,166,.22); color: #bdf0d4; }
+    .tk li.last::after { background: radial-gradient(rgba(127,209,166,.3), transparent 70%); opacity: 1; }
     /* ── 課綱：總覽＋逐堂 */
     .desc .ty { margin: 0 4px; }
     .ty { display: inline-block; padding: 1px 8px; border-radius: 9999px; font: 700 12px/1.6 var(--font); font-style: normal; vertical-align: 1px; }
@@ -373,19 +442,24 @@
     @media (max-width: 1000px) { .ov { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .ov { grid-template-columns: 1fr; } }
     .ov-col { padding: 14px; border-radius: 16px; background: #f5f7fa; border: 1px solid var(--line); }
-    .ov-h { display: flex; align-items: baseline; gap: 8px; margin: 0 0 12px; font-size: 17px; font-weight: 900; color: var(--ink-2); }
+    .ov-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 12px; font-size: 17px; font-weight: 900; color: var(--ink-2); }
     .ov-h b { font: 500 12px var(--mono); color: var(--b4); letter-spacing: 1px; }
-    .ov-h small { margin-left: auto; font: 500 12px var(--mono); color: var(--muted); }
+    .ov-h small { flex-basis: 100%; font: 500 13px var(--font); color: var(--muted); }
     .ov ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-    .ov a { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 6px; padding: 8px 9px; border-radius: 10px; background: #fff;
+    .ov a { display: grid; grid-template-columns: 1fr auto; row-gap: 1px; align-items: center; gap: 6px; padding: 8px 9px; border-radius: 10px; background: #fff;
       border: 1px solid transparent; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; line-height: 1.4; transition: transform .25s var(--ease), border-color .25s, box-shadow .25s; }
-    .ov a b { font: 500 12px var(--mono); color: var(--b4); }
+    .ov a b { grid-column: 1; font: 700 12px var(--font); color: var(--b4); letter-spacing: 1px; }
+    .ov a span { grid-column: 1; }
+    .ov a .ty { grid-column: 2; grid-row: 1 / 3; }
     .ov a:hover { transform: translateX(3px); border-color: rgba(106,155,183,.6); box-shadow: 0 8px 20px rgba(35,51,99,.08); }
     .ov-hint { margin: 22px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
     .pin { position: relative; height: calc(var(--n) * 16vh + 100vh); margin-top: -40px; }
     .pin-in { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding-top: 70px; }
     .pin .stage { position: relative; top: 0; height: min(460px, 62vh); }
-    .lesson { min-height: 420px; }
+    .lesson { height: min(460px, 62vh); display: flex; flex-direction: column; }
+    #lsBody { flex: 1; }
+    .ls-list li[hidden] { display: none; }
+    .ls-list { min-height: 150px; }
     .ls-part { margin: 0 0 14px; font: 500 13px var(--mono); letter-spacing: 2px; color: var(--b4); }
     .ls-body .no { display: flex; align-items: center; gap: 10px; font: 500 14px var(--mono); color: var(--muted); }
     .ls-body h3 { margin: 10px 0 12px; font-size: clamp(28px, 3vw, 38px); line-height: 1.25; color: var(--ink-2); font-weight: 900; }
@@ -393,7 +467,6 @@
     .ls-body .get { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; height: 34px; padding: 0 14px; border-radius: 9999px; font-size: 14px;
       background: #f3f5f8; color: var(--ink-2); border: 1px solid var(--line); }
     .ls-body .get::before { content: "✓"; color: #2e7d4f; font-weight: 700; }
-    .ls-body.swap > * { animation: lsIn .35s var(--ease) both; }
     .ls-body.swap > *:nth-child(2) { animation-delay: .03s; } .ls-body.swap > *:nth-child(3) { animation-delay: .06s; } .ls-body.swap > *:nth-child(4) { animation-delay: .09s; }
     @keyframes lsIn { from { opacity: 0; transform: translateY(14px); } }
     .ls-list { list-style: none; margin: 30px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); display: grid; gap: 4px; }
@@ -403,19 +476,430 @@
     .ls-list li.done { color: var(--muted); }
     .mlist { display: none; list-style: none; margin: 28px 0 0; padding: 0; }
     .mlist li { padding: 20px 0; border-top: 1px solid var(--line); }
+    .mmini { margin-bottom: 12px; border-radius: 12px; background: var(--ink); padding: 8px 20px; }
+    .mmini svg { display: block; width: 100%; max-width: 300px; margin: 0 auto; height: auto; }
     .mlist .no { font: 500 12px var(--mono); color: var(--b4); letter-spacing: 1px; }
     .mlist h3 { margin: 4px 0 6px; font-size: 21px; color: var(--ink-2); font-weight: 900; }
     .mlist p { margin: 0; color: var(--muted); font-size: 15px; }
     .mlist .get { display: inline-block; margin-top: 10px; padding: 3px 12px; border-radius: 9999px; font-size: 13px; background: #f3f5f8; color: var(--ink-2); border: 1px solid var(--line); }
     @media (max-width: 900px) { .pin { display: none; } .mlist { display: block; } .ov-hint { display: none; } }
+    /* ── Q 版講師 */
+    .q { position: absolute; z-index: 4; pointer-events: none; filter: drop-shadow(0 10px 18px rgba(0,0,0,.25)); }
+    .q img { display: block; width: 100%; height: auto; }
+    .bubble { position: absolute; z-index: 5; padding: 10px 14px; border-radius: 14px; background: #fff; color: var(--ink-2); font-size: 14px; font-weight: 700; line-height: 1.45;
+      box-shadow: 0 10px 26px rgba(26,39,74,.22); white-space: nowrap; }
+    .bubble::after { content: ""; position: absolute; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); }
+    .hero-q { width: 150px; left: -70px; bottom: -64px; animation: qIn .9s 1.6s var(--ease) both, qBob 4s 2.5s ease-in-out infinite; }
+    .hero-b { left: 74px; bottom: 58px; animation: qIn .7s 2s var(--ease) both; }
+    .hero-b::after { left: -6px; bottom: 16px; }
+    @keyframes qIn { from { opacity: 0; transform: translateY(24px) scale(.9); } }
+    @keyframes qBob { 50% { transform: translateY(-6px) rotate(-2deg); } }
+    @media (max-width: 960px) { .hero-q { width: 110px; left: auto; right: -6px; bottom: -40px; } .hero-b { left: auto; right: 104px; bottom: 30px; font-size: 13px; } .hero-b::after { left: auto; right: -6px; } }
+    .ov-col { position: relative; }
+    .oi { position: absolute; right: 14px; top: -20px; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff;
+      background: linear-gradient(135deg, #233363, #146C94); box-shadow: 0 10px 22px rgba(20,108,148,.3); }
+    .ov-col:nth-child(2) .oi { background: linear-gradient(135deg, #146C94, #6A9BB7); } .ov-col:nth-child(3) .oi { background: linear-gradient(135deg, #52618E, #6A9BB7); } .ov-col:nth-child(4) .oi { background: linear-gradient(135deg, #2e7d5b, #7fd1a6); }
+    .ov { margin-top: 48px; }
+    .say { display: flex; align-items: flex-start; gap: 12px; margin-top: 22px; padding: 14px 16px; border-radius: 12px; background: #f3f6fa; border-left: 3px solid var(--b4); }
+    .say .si { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--b4); }
+    .say .sb { margin: 0; font-size: 15px; color: var(--ink-2); font-weight: 500; line-height: 1.6; }
+    .say .sb::before { content: "講師提醒　"; color: var(--b4); font-size: 13px; font-weight: 700; }
+    .say.sayin { animation: sqPop .45s var(--ease) both; }
+    @keyframes sqPop { from { opacity: 0; transform: translateY(10px); } }
+    .ls-list { margin-top: 18px !important; }
+    .mmini { position: relative; }
+    .mmini .mq { position: absolute; right: 6px; bottom: 0; width: 78px; pointer-events: none; }
+    .mmini .mb { position: absolute; left: 10px; bottom: 10px; max-width: 80%; padding: 6px 10px; border-radius: 10px; background: #fff; color: var(--ink-2); font-size: 12px; font-weight: 700; line-height: 1.4; }
+    .photos { position: relative; padding-block: 30px; background: var(--ink); overflow: hidden; }
+    .photos::before, .photos::after { content: ""; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2; }
+    .photos::before { left: 0; background: linear-gradient(90deg, var(--ink), transparent); }
+    .photos::after { right: 0; background: linear-gradient(-90deg, var(--ink), transparent); }
+    .ph-row { display: flex; gap: 16px; width: max-content; animation: mq 60s linear infinite; }
+    .photos:hover .ph-row { animation-play-state: paused; }
+    .ph-row figure { margin: 0; position: relative; height: 220px; border-radius: 14px; overflow: hidden; flex: none; }
+    .ph-row img { height: 100%; width: auto; display: block; filter: saturate(.92); transition: transform .6s var(--ease); }
+    .ph-row figure:hover img { transform: scale(1.05); }
+    .ph-cap { margin: 18px 0 0; text-align: center; color: rgba(255,255,255,.65); font-size: 14px; }
+    .ph-cap b { color: #fff; }
+    @media (max-width: 640px) { .ph-row figure { height: 150px; } }
+    .teacher { position: relative; }
+    .teacher .tq { position: absolute; right: 18px; top: -70px; width: 120px; }
+    .t-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+    .t-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+    @media (max-width: 700px) { .teacher .tq { width: 84px; top: -46px; } }
+    .final .fq { display: block; width: 130px; margin: 0 auto 6px; animation: qBob 4s ease-in-out infinite; }
     footer { background: #121c38; color: rgba(255,255,255,.6); font-size: 14px; padding-block: 22px; }
     footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     footer a { color: rgba(255,255,255,.75); }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .title .ch { transform: none; } .lead, .toc, .cta, .meta, .term { opacity: 1; } .rv { opacity: 1; transform: none; }
+      .title .ch { transform: none; } .lead, .kwrow, .toc, .cta, .meta, .term { opacity: 1; } .rv { opacity: 1; transform: none; }
     }
+
+    /* ══ 暖色點綴：藍為底、琥珀與薄荷點綴（技術＝藍、情境＝琥珀） ══ */
+    :root { --amber: #F2A93B; --amber-d: #B26A16; --coral: #E9765B; --cream: #FBF8F3; }
+    ::selection { background: rgba(242,169,59,.3); }
+    .progress { background: linear-gradient(90deg, #6A9BB7, #7fd1a6 50%, var(--amber)) !important; }
+    .kicker { color: var(--amber-d); }
+    .kicker::before { width: 28px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--amber), var(--coral)); }
+    .alt { background: var(--cream); }
+    .shine { background-image: linear-gradient(100deg, #fff 20%, #ffd59a 38%, #fff 52%, #9cc3d8 72%, #fff 90%); }
+    .btn-glow::before { background: conic-gradient(from var(--ang, 0deg), var(--amber), #fff, #6A9BB7, #fff, var(--amber)); }
+    .btn-glow:hover { box-shadow: 0 10px 40px rgba(242,169,59,.45); }
+    .hero::after, .final::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .final .wrap { z-index: 2; }
+    .hero .spot { background: radial-gradient(circle, rgba(242,169,59,.14), rgba(106,155,183,.12) 40%, transparent 70%); }
+    /* 類型標籤：情境改琥珀 */
+    .ty.c { background: rgba(242,169,59,.18); color: #8f5410; }
+    .tk li.last .ty.c { background: rgba(242,169,59,.25); color: #ffd59a; }
+    /* 課綱總覽 */
+    .ov-col:nth-child(2) .oi { background: linear-gradient(135deg, var(--amber), var(--coral)); box-shadow: 0 10px 22px rgba(233,118,91,.3); }
+    .ov-col:nth-child(4) .oi { background: linear-gradient(135deg, #2e7d5b, #7fd1a6); box-shadow: 0 10px 22px rgba(46,125,91,.28); }
+    .ov-col { background: linear-gradient(180deg, #f7f8fb, #f3f5f9); }
+    .ov a:has(.ty.c):hover { border-color: rgba(242,169,59,.6); }
+    /* 逐堂 */
+    .stage .cap i b { background: linear-gradient(90deg, #6A9BB7, var(--amber)); }
+    .ls-part { color: var(--amber-d); }
+    .say { background: var(--cream); border-left-color: var(--amber); }
+    .say .si { color: var(--amber-d); }
+    .say .sb::before { color: var(--amber-d); }
+    /* 帶走十樣：情境卡用暖色 icon */
+    #takeaways { background: radial-gradient(600px 300px at 88% 8%, rgba(242,169,59,.16), transparent 70%), radial-gradient(520px 320px at 4% 92%, rgba(127,209,166,.16), transparent 70%), var(--cream); }
+    .tk li::before { background: linear-gradient(90deg, #233363, #6A9BB7, var(--amber)); }
+    .tk li:has(.ty.c) .tki { background: linear-gradient(135deg, var(--amber), var(--coral)); box-shadow: 0 8px 18px rgba(233,118,91,.32), inset 0 1px 0 rgba(255,255,255,.3); }
+    .tk li:has(.ty.c) .tk-top b { background-image: linear-gradient(180deg, rgba(233,118,91,.5), rgba(242,169,59,.05)); }
+    .tk li:has(.ty.c)::after { background: radial-gradient(rgba(242,169,59,.22), transparent 70%); }
+    .tk li.last .tki { background: linear-gradient(135deg, var(--amber), #ffd59a); color: var(--ink); box-shadow: 0 0 0 6px rgba(242,169,59,.18), 0 8px 22px rgba(242,169,59,.4); }
+    .tk li.last { background: linear-gradient(160deg, #233363, #1a274a) padding-box, conic-gradient(from var(--ang, 0deg), var(--amber), #233363 25%, #7fd1a6 50%, #233363 75%, var(--amber)) border-box; }
+    .tk li.last .tk-top b { background-image: linear-gradient(180deg, rgba(242,169,59,.75), rgba(242,169,59,.08)); }
+    .tk li.last::after { background: radial-gradient(rgba(242,169,59,.28), transparent 70%); }
+    /* 費用總額、名額 */
+    .term-card.total { background: linear-gradient(#233363, #233363) padding-box, conic-gradient(from var(--ang, 0deg), var(--amber), #233363 25%, #7fd1a6 50%, #233363 75%, var(--amber)) border-box !important; }
+    .orbs i.nx::after { border-color: rgba(242,169,59,.9); }
+    .final .cd-t { color: #ffd59a; }
+    .teacher .role { color: var(--amber-d); }
+    .btn-glow { background: linear-gradient(135deg, #ffd59a, var(--amber) 60%, #f0954a); color: #1a274a; font-weight: 700; box-shadow: 0 10px 28px rgba(242,169,59,.35); }
+    .btn-glow::after { background: linear-gradient(135deg, #ffd59a, var(--amber) 60%, #f0954a); }
+    .toc a b { color: #ffd59a; }
+    .op { color: var(--amber) !important; }
+    .count div { border-color: rgba(255,213,154,.22); }
+
+    /* ══ Claude 色系：陶土橘＋奶油底＋暖炭黑（覆蓋前面的琥珀） ══ */
+    :root { --amber: #D97757; --amber-d: #B5532F; --coral: #E39A7B; --cream: #FAF9F5; --ink: #1F1E1D; --clay-soft: #F4E4DA; }
+    ::selection { background: rgba(217,119,87,.3); }
+    .hero { background: radial-gradient(1100px 700px at 78% 28%, rgba(217,119,87,.30), transparent 60%),
+                        radial-gradient(900px 600px at 8% 92%, rgba(106,155,183,.20), transparent 60%), #1F1E1D !important; }
+    .hero .spot { background: radial-gradient(circle, rgba(217,119,87,.18), rgba(217,119,87,.05) 45%, transparent 70%); }
+    .shine { background-image: linear-gradient(100deg, #fff 20%, #F0B89F 38%, #fff 52%, #D97757 72%, #fff 90%); }
+    .btn-glow, .btn-glow::after { background: linear-gradient(135deg, #F0B89F, #D97757 55%, #C15F3C); color: #fff; }
+    .btn-glow { box-shadow: 0 10px 28px rgba(217,119,87,.4); }
+    .btn-glow:hover { box-shadow: 0 10px 40px rgba(217,119,87,.55); }
+    .btn-glow::before { background: conic-gradient(from var(--ang, 0deg), #D97757, #fff, #F0B89F, #fff, #D97757); }
+    .toc a b, .final .cd-t { color: #F0B89F; }
+    .count div { border-color: rgba(240,184,159,.25); }
+    .ty.c { background: rgba(217,119,87,.14); color: #A4472A; }
+    .tk li.last .ty.c { background: rgba(217,119,87,.28); color: #F0B89F; }
+    .tk li.last { background: linear-gradient(160deg, #2b2a28, #1F1E1D) padding-box, conic-gradient(from var(--ang, 0deg), #D97757, #2b2a28 25%, #F0B89F 50%, #2b2a28 75%, #D97757) border-box; }
+    .tk li.last .tki { background: linear-gradient(135deg, #D97757, #F0B89F); color: #fff; box-shadow: 0 0 0 6px rgba(217,119,87,.18), 0 8px 22px rgba(217,119,87,.4); }
+    .term-card.total { background: linear-gradient(#2b2a28, #1F1E1D) padding-box, conic-gradient(from var(--ang, 0deg), #D97757, #2b2a28 25%, #F0B89F 50%, #2b2a28 75%, #D97757) border-box !important; }
+    .orbs i.on { background: #D97757; border-color: #D97757; box-shadow: 0 0 12px rgba(217,119,87,.9); }
+    .orbs i.nx::after { border-color: rgba(217,119,87,.9); }
+    .progress { background: linear-gradient(90deg, #6A9BB7, #D97757) !important; }
+    .stage .cap i b { background: linear-gradient(90deg, #F0B89F, #D97757); }
+    /* ✻ 小星號：Claude Code 的招牌符號，拿來當段落記號 */
+    .kicker::before { content: "✻"; width: auto; height: auto; background: none; color: #D97757; font-size: 18px; line-height: 1; display: inline-block; animation: spinStar 8s linear infinite; }
+    @keyframes spinStar { to { transform: rotate(360deg); } }
+    .eyebrow .live { background: #D97757 !important; box-shadow: 0 0 0 4px rgba(217,119,87,.25) !important; }
+    /* 首屏終端機：做成 Claude Code 的樣子 */
+    .term { background: rgba(31,30,29,.86); border-color: rgba(217,119,87,.35); }
+    .term-h span { color: rgba(255,255,255,.55); }
+    .cc-welcome { margin: 14px 16px 0; padding: 10px 14px; border: 1px solid #D97757; border-radius: 8px; font: 400 12.5px/1.6 var(--mono); color: rgba(255,255,255,.6); }
+    .cc-welcome b { color: #D97757; font-weight: 500; }
+    .cc-welcome b::before { content: "✻ "; }
+    .loopbar b.on { background: rgba(217,119,87,.22); border-color: rgba(217,119,87,.75); box-shadow: 0 0 18px rgba(217,119,87,.3); }
+    .term-b { height: 270px; }
+    .term-b .plan { color: #F0B89F; }
+    .term-b .dim { color: #D97757; }
+    .caret { background: #D97757; }
+    /* 首屏 Q 版與提示卡：移到終端機外面，不蓋到字 */
+    .term-wrap { margin-bottom: 70px; }
+    .hero-q { width: 118px; left: -48px; bottom: -104px; }
+    .hero-b { left: 76px; bottom: -58px; }
+    .hero-b::after { left: -6px; bottom: 14px; }
+    @media (max-width: 960px) { .term-wrap { margin-bottom: 40px; } .hero-q { width: 96px; left: auto; right: -4px; bottom: -84px; } .hero-b { left: auto; right: 96px; bottom: -48px; } .hero-b::after { left: auto; right: -6px; } }
+    .pop { background: rgba(31,30,29,.92); border-color: rgba(217,119,87,.6); box-shadow: 0 16px 40px rgba(0,0,0,.35), 0 0 24px rgba(217,119,87,.25); }
+    .pop i { background: #D97757; color: #fff; }
+    /* 暖炭黑的深色區塊 */
+    .final { background: radial-gradient(900px 500px at 50% 0%, rgba(217,119,87,.22), transparent 65%), #1F1E1D; }
+    .tool-card.main { border-color: rgba(217,119,87,.5); }
+    .tool-card.main .tci { background: rgba(217,119,87,.14); color: #D97757; }
+    .tool-card.main .badge { background: #D97757; color: #fff; }
+    .level b { color: #fff; }
+    .cplan .pr { color: #fff; }
+    .tool-card.main { background: radial-gradient(420px 220px at 90% 0%, rgba(217,119,87,.25), transparent 70%), #1F1E1D !important; }
+    .btn-dark { background: #1F1E1D; } .btn-dark:hover { background: #D97757; box-shadow: 0 10px 30px rgba(217,119,87,.35); }
+    .nav.solid .links a.on { background: #D97757; color: #fff; }
+    .stage { background: radial-gradient(500px 300px at 80% 0%, rgba(217,119,87,.18), transparent 70%), #1F1E1D; }
+    .ov-h { padding-right: 48px; }
+    .term-card.total::before { background: radial-gradient(400px 200px at var(--mx, 70%) var(--my, 0%), rgba(217,119,87,.35), transparent 70%); }
+    .cursor { border-color: rgba(217,119,87,.8); } .cursor.big { background: rgba(217,119,87,.2); }
+
+    /* ══ 課程瀏覽器：左邊選課、右邊示意圖＋三步驟 ══ */
+    .lb { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: start; margin-top: 56px; scroll-margin-top: 90px; }
+    .lb-list { position: sticky; top: 96px; display: grid; gap: 14px; }
+    .lb-g p { margin: 0 0 6px; font: 500 12px var(--mono); letter-spacing: 1.5px; color: var(--amber-d); }
+    .lb-g div { display: grid; gap: 2px; }
+    .lb-list button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; border: 0; border-radius: 10px; background: none; text-align: left; cursor: pointer;
+      font: 500 15px var(--font); color: var(--muted); transition: background .2s, color .2s; }
+    .lb-list button b { flex: none; width: 24px; font: 500 12px var(--mono); color: #a7a29b; }
+    .lb-list button:hover { background: #f3efe9; color: var(--ink-2); }
+    .lb-list button.on { background: #1F1E1D; color: #fff; }
+    .lb-list button.on b { color: #F0B89F; }
+    .lb-list button i { margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: #6A9BB7; flex: none; }
+    .lb-list button i.c { background: #D97757; }
+    .lb-head { height: 176px; overflow: hidden; }
+    @media (min-width: 901px) { #pin .ls-part { display: none; } }
+    .lb-head .ls-body h3 { font-size: clamp(26px, 2.6vw, 34px); margin: 8px 0 8px; }
+    .lb-head .ls-body p { font-size: 16px; max-width: 40em; }
+    .lb-head .ls-body .get { margin-top: 12px; }
+    #pin .stage { display: block; position: relative; top: 0; height: 340px; margin-top: 18px; }
+    #pin .stage .scene svg { width: 62%; }
+    #pin .stage .big { font-size: 96px; }
+    .steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; counter-reset: st; }
+    .steps li { position: relative; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); counter-increment: st; }
+    .steps li:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); z-index: 1; width: 14px; text-align: center; color: #D97757; font-weight: 700; }
+    .steps small { display: block; font: 500 11px var(--mono); letter-spacing: 1px; color: var(--amber-d); }
+    .steps small::before { content: counter(st) " · "; }
+    .steps span { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); font-weight: 700; }
+    .steps li:last-child { background: #FBF1EC; border-color: rgba(217,119,87,.4); }
+    #pin .say { margin-top: 14px; }
+    .lb-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+    .lb-nav button { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--line); background: #fff;
+      font: 700 14px var(--font); color: var(--ink-2); cursor: pointer; transition: all .2s; }
+    .lb-nav button:hover:not(:disabled) { border-color: #D97757; color: #B5532F; }
+    .lb-nav button:disabled { opacity: .35; cursor: default; }
+    .lb-nav span { font: 500 13px var(--mono); color: var(--muted); }
+    @media (max-width: 900px) {
+      .lb { grid-template-columns: 1fr; gap: 18px; margin-top: 32px; }
+      .lb-list { position: sticky; top: 122px; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; margin: 0 -18px; padding-inline: 18px; background: rgba(255,255,255,.95); scrollbar-width: none; }
+      .lb-list::-webkit-scrollbar { display: none; }
+      .lb-g { display: contents; } .lb-g p { display: none; } .lb-g div { display: contents; }
+      .lb-list button { flex: none; width: auto; padding: 6px 12px; border: 1px solid var(--line); border-radius: 9999px; font-size: 13px; white-space: nowrap; }
+      .lb-list button i { display: none; }
+      .lb-head { height: auto; }
+      #pin .stage { height: 240px; } #pin .stage .scene svg { width: 82%; } #pin .stage .big { font-size: 64px; }
+      .steps { grid-template-columns: 1fr; } .steps li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -13px; transform: translateX(50%); }
+    }
+
+    /* 首屏關鍵字：兩顆膠囊 */
+    .lead { font-size: 18px; line-height: 2; }
+    .kw { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 6px; border-radius: 9999px; vertical-align: middle;
+      font: 700 19px var(--font); color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); }
+    .kw-i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); color: #fff; }
+    .kw2 { background: linear-gradient(135deg, rgba(217,119,87,.35), rgba(217,119,87,.15)); border-color: rgba(240,184,159,.6); box-shadow: 0 0 24px rgba(217,119,87,.25); }
+    .kw2 .kw-i { background: #D97757; }
+    .kw-to { margin: 0 10px; color: #F0B89F; font-weight: 700; vertical-align: middle; }
+    @media (max-width: 640px) { .kw { height: 36px; font-size: 16px; } .kw-i { width: 26px; height: 26px; } .kw-to { margin: 0 4px; } }
+    /* 首屏終端機：更像 Claude Code */
+    .term { box-shadow: 0 40px 90px rgba(0,0,0,.5), 0 0 0 1px rgba(217,119,87,.15), 0 0 80px rgba(217,119,87,.18), inset 0 1px 0 rgba(255,255,255,.08); overflow: hidden; }
+    .term::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #D97757, #F0B89F, #D97757, transparent); opacity: .8; }
+    .cc-mark { position: absolute; right: -18px; bottom: -40px; font-size: 180px; line-height: 1; color: rgba(217,119,87,.07); pointer-events: none; animation: spinStar 30s linear infinite; }
+    .term-b { height: 232px; }
+    .term-b .act::before { content: "⏺ "; color: #D97757; }
+    .term-b .ok::before { content: "  ⎿ "; color: rgba(255,255,255,.35); }
+    .term-b .goal::before { content: "◆ "; color: #F0B89F; }
+    .cc-status { display: flex; align-items: center; gap: 8px; padding: 6px 18px; font: 400 12.5px var(--mono); color: #F0B89F; }
+    .cc-status small { margin-left: auto; font-size: 11px; color: rgba(255,255,255,.35); }
+    .cc-spin { font-style: normal; color: #D97757; display: inline-block; animation: spinStar 2.4s linear infinite; }
+    .cc-status.done .cc-spin { animation: none; color: #7fd1a6; }
+    .cc-input { display: flex; align-items: center; gap: 10px; margin: 4px 14px 14px; padding: 9px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); font: 400 13px var(--mono); color: rgba(255,255,255,.4); }
+    .cc-input b { color: #D97757; }
+    .cc-input .caret { margin-left: -6px; }
+
+    .fee-note { display: block; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: #FBF1EC; font-style: normal; font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .fee-note b { display: inline; margin: 0; font-size: 13px; font-weight: 700; color: #B5532F; }
+    .fee-note a { margin-left: 4px; color: #B5532F; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    /* 課綱總覽：四欄標題同一個格式、同一個高度，清單從同一條線開始 */
+    .ov-h { display: block; min-height: 76px; margin: 0 0 12px; padding-right: 52px; }
+    .ov-h b { display: block; margin-bottom: 4px; }
+    .ov-h small { display: block; margin-top: 4px; }
+    .ov-col { display: flex; flex-direction: column; }
+    .ov-col ol { flex: 1; }
+
+    /* ══ 課綱總覽 v2：白卡＋頂部色條，清單一行一堂 ══ */
+    .ovx { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+    @media (max-width: 1000px) { .ovx { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .ovx { grid-template-columns: 1fr; } }
+    .ovx-col { position: relative; padding: 20px 16px 12px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(31,30,29,.05); overflow: hidden; transition: box-shadow .3s, transform .3s var(--ease); }
+    .ovx-col::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--pc); }
+    .ovx-col:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(31,30,29,.09); }
+    .ovx-h { display: flex; align-items: center; gap: 12px; padding: 0 4px 14px; border-bottom: 1px solid var(--line); min-height: 64px; }
+    .ovx-i { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: var(--pc); }
+    .ovx-h small { display: block; font: 500 12px var(--mono); color: var(--muted); letter-spacing: .5px; }
+    .ovx-h h3 { margin: 2px 0 0; font-size: 17px; line-height: 1.35; font-weight: 900; color: var(--ink-2); }
+    .ovx ol { list-style: none; margin: 6px 0 0; padding: 0; }
+    .ovx a { display: flex; align-items: center; gap: 10px; padding: 10px 6px; border-radius: 10px; text-decoration: none; color: var(--text); transition: background .2s; }
+    .ovx li + li a { border-top: 1px dashed #ebe7e1; border-radius: 0; }
+    .ovx a:hover { background: #FBF6F2; border-radius: 10px; }
+    .ovx a b { flex: none; width: 22px; font: 500 12px var(--mono); color: #a7a29b; }
+    .ovx a span { flex: 1; font-size: 14.5px; line-height: 1.45; }
+    .ovx a em { display: block; font-style: normal; font-size: 12px; font-weight: 700; color: var(--pc); letter-spacing: .3px; }
+    .ovx-col:nth-child(3) a em { color: #5a5550; }
+    .ovx .ty { flex: none; padding: 0 6px; font-size: 11px; }
+
+    /* 課程瀏覽器左側清單：給一個底 */
+    @media (min-width: 901px) {
+      .lb-list { padding: 18px 12px; border-radius: 16px; background: #F6F2EC; border: 1px solid #ebe4da; }
+      .lb-g p { padding: 0 12px; }
+      .lb-list button:hover { background: #fff; }
+    }
+
+    /* 工具卡：細節與官網連結 */
+    .tool-card { display: flex; flex-direction: column; }
+    .tc-dl { margin: 18px 0 0; padding: 14px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 8px; }
+    .tc-dl div { display: grid; grid-template-columns: 56px 1fr; gap: 10px; font-size: 14.5px; line-height: 1.55; }
+    .tc-dl dt { font-weight: 700; color: var(--amber-d); }
+    .tc-dl dd { margin: 0; color: var(--text); }
+    .tool-card.main .tc-dl { border-top-color: rgba(255,255,255,.18); }
+    .tool-card.main .tc-dl dt { color: #F0B89F; }
+    .tool-card.main .tc-dl dd { color: rgba(255,255,255,.85); }
+    .tc-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 18px; }
+    .tc-links a { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 14px; border-radius: 9999px; font-size: 13.5px; font-weight: 700; text-decoration: none;
+      color: var(--ink-2); background: #f3efe9; border: 1px solid #e6ded3; transition: all .2s; }
+    .tc-links a:hover { background: #D97757; border-color: #D97757; color: #fff; }
+    .tool-card.main .tc-links a { color: #fff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); }
+    .tool-card.main .tc-links a:hover { background: #D97757; border-color: #D97757; }
+    .tool-card { position: relative; } .tool-card .badge { align-self: flex-start; } .tool-card .tci { position: absolute; right: 28px; top: 28px; float: none; }
+
+    /* ══ 首屏右邊：Cowork／Claude Code 兩個介面 ══ */
+    .term-wrap { margin-bottom: 0; }
+    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px 14px 0; }
+    .modes button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 12px; border-radius: 10px; cursor: pointer; text-align: left;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.55); font: 700 14px var(--font); transition: all .3s var(--ease); }
+    .modes button small { font: 400 11px var(--font); color: rgba(255,255,255,.4); }
+    .modes button:hover { color: #fff; }
+    .modes button.on { background: rgba(217,119,87,.2); border-color: rgba(217,119,87,.7); color: #fff; box-shadow: 0 0 22px rgba(217,119,87,.25); }
+    .modes button.on small { color: #F0B89F; }
+    .panes { position: relative; height: 372px; }
+    .pane { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s; }
+    .pane.on { opacity: 1; visibility: visible; }
+    .pane-cc .term-b { height: 196px; }
+    /* Cowork：桌面 App */
+    .pane-cw { display: grid; grid-template-columns: 116px 1fr; margin: 12px 14px 14px; border-radius: 10px; overflow: hidden; background: #F5F0E8; color: #1F1E1D; }
+    .cw-side { display: flex; flex-direction: column; gap: 4px; padding: 14px 10px; background: #ECE5D9; font-size: 12.5px; }
+    .cw-side b { margin-bottom: 8px; color: #B5532F; font-size: 13px; }
+    .cw-f { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 6px; color: #5a5550; }
+    .cw-f.on { background: #fff; color: #1F1E1D; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .cw-f svg { color: #D97757; flex: none; }
+    .cw-side small { margin-top: auto; font-size: 11px; line-height: 1.5; color: #8a837a; }
+    .cw-main { display: flex; flex-direction: column; gap: 10px; padding: 14px; overflow: hidden; font-size: 13px; }
+    .cw-you { align-self: flex-end; max-width: 86%; padding: 9px 12px; border-radius: 14px 14px 4px 14px; background: #1F1E1D; color: #fff; line-height: 1.55; animation: cwIn .4s var(--ease) both; }
+    .cw-card { padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid #e6ded3; animation: cwIn .4s var(--ease) both; }
+    .cw-ct { margin: 0 0 6px; font-weight: 700; color: #B5532F; }
+    .cw-ct i { font-style: normal; color: #2e7d4f; }
+    .cw-card ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+    .cw-card li { position: relative; padding-left: 22px; color: #b5ada2; transition: color .3s; }
+    .cw-card li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #d6cdc1; }
+    .cw-card li.doing { color: #1F1E1D; }
+    .cw-card li.doing::before { border-color: #D97757; border-top-color: transparent; animation: spinStar .8s linear infinite; }
+    .cw-card li.ok { color: #3d3a36; }
+    .cw-card li.ok::before { content: "✓"; border: 0; top: 0; left: 1px; width: auto; height: auto; color: #2e7d4f; font-weight: 700; }
+    .cw-out { display: flex; flex-wrap: wrap; gap: 8px; animation: cwIn .4s var(--ease) both; }
+    .cw-out span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; background: #fff; border: 1px solid #e6ded3; font-weight: 700; }
+    .cw-out b { padding: 1px 5px; border-radius: 4px; background: #2e7d4f; color: #fff; font: 700 9.5px var(--mono); }
+    .cw-out span + span b { background: #146C94; }
+    @keyframes cwIn { from { opacity: 0; transform: translateY(8px); } }
+    /* 左欄：講師頭像放在名額旁 */
+    .meta { align-items: center; }
+    .host { display: flex; align-items: center; gap: 10px; margin-left: 8px; }
+    .host img { width: 72px; height: auto; filter: drop-shadow(0 8px 14px rgba(0,0,0,.3)); animation: qBob 4s ease-in-out infinite; }
+    .host p { position: relative; margin: 0; padding: 8px 12px; border-radius: 12px; background: #fff; color: var(--ink-2); font-size: 13px; font-weight: 700; line-height: 1.45; }
+    .host p::before { content: ""; position: absolute; left: -5px; top: 50%; width: 10px; height: 10px; background: #fff; transform: translateY(-50%) rotate(45deg); }
+    @media (max-width: 960px) { .panes { height: 360px; } .pane-cw { grid-template-columns: 1fr; } .cw-side { display: none; } }
+
+    /* 費用格：可愛的小按鈕＋說明視窗 */
+    .fee-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; height: 34px; padding: 0 14px 0 10px; border-radius: 9999px; cursor: pointer;
+      border: 1.5px dashed #D97757; background: #FBF1EC; color: #B5532F; font: 700 13.5px var(--font); transition: all .25s var(--ease); }
+    .fee-btn i { font-style: normal; display: inline-block; animation: spinStar 6s linear infinite; }
+    .fee-btn:hover { background: #D97757; color: #fff; border-style: solid; transform: translateY(-2px) rotate(-1deg); box-shadow: 0 8px 18px rgba(217,119,87,.3); }
+    .fee-dlg { width: min(520px, calc(100vw - 32px)); padding: 28px 26px 22px; border: 0; border-radius: 20px; background: #FAF9F5; color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+    .fee-dlg[open] { animation: dlgIn .35s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes dlgIn { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+    .fee-dlg::backdrop { background: rgba(31,30,29,.55); backdrop-filter: blur(3px); }
+    .fd-x { position: absolute; right: 14px; top: 14px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #ECE5D9; color: #5a5550; cursor: pointer; display: grid; place-items: center; }
+    .fd-x:hover { background: #D97757; color: #fff; }
+    .fd-k { margin: 0; font: 500 12px var(--mono); letter-spacing: 1.5px; color: #B5532F; }
+    .fee-dlg h3 { margin: 6px 0 8px; font-size: 24px; font-weight: 900; color: var(--ink-2); }
+    .fd-d { margin: 0; font-size: 15px; color: var(--muted); }
+    .fd-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    @media (max-width: 480px) { .fd-plans { grid-template-columns: 1fr; } }
+    .fd-plans div { position: relative; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+    .fd-plans .rec { border: 2px solid #D97757; box-shadow: 0 10px 24px rgba(217,119,87,.18); }
+    .fd-plans em { position: absolute; top: -11px; right: 12px; padding: 1px 10px; border-radius: 9999px; background: #D97757; color: #fff; font-style: normal; font-size: 12px; font-weight: 700; }
+    .fd-plans b { display: block; font-size: 18px; color: var(--ink-2); }
+    .fd-plans span { display: block; font: 500 13px var(--mono); color: #B5532F; }
+    .fd-plans p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+    .fd-n { margin: 14px 0 0; font-size: 12.5px; color: #8a837a; }
+    .fd-a { display: flex; gap: 8px; margin-top: 16px; }
+    .fd-a a { flex: 1; display: grid; place-items: center; height: 44px; border-radius: 9999px; font-weight: 700; font-size: 14px; text-decoration: none; }
+    .fd-a a:first-child { background: #D97757; color: #fff; }
+    .fd-a a:last-child { background: #ECE5D9; color: var(--ink-2); }
+    .fact .fee-btn { display: flex; width: max-content; margin-top: 8px; }
+
+    /* ══ 首屏左欄：留白與層次 ══ */
+    .title { margin-top: 26px; }
+    .kwrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 34px; opacity: 0; animation: fade .9s .85s var(--ease) forwards; }
+    .kwrow .kw-to { margin: 0 2px; }
+    .lead { margin-top: 16px; font-size: 18px; line-height: 1.7; color: rgba(255,255,255,.72); }
+    .toc { margin-top: 40px; max-width: 560px; }
+    .toc small { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font: 500 12px var(--mono); letter-spacing: 1.5px; color: rgba(255,255,255,.5); }
+    .toc small span { padding: 2px 10px; border-radius: 9999px; background: rgba(217,119,87,.18); color: #F0B89F; letter-spacing: 3px; }
+    .toc ol { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .toc a { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 14px 16px 13px; border-radius: 14px; grid-template-columns: none;
+      background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .toc a b { font: 500 11.5px var(--mono); letter-spacing: 1px; color: #F0B89F; }
+    .toc a em { margin: 4px 0 0; font-size: 15.5px; line-height: 1.35; font-weight: 700; color: #fff; }
+    .toc a span { font-size: 13px; color: rgba(255,255,255,.55); white-space: normal; }
+    .toc a:hover { transform: translateY(-3px); background: linear-gradient(160deg, rgba(217,119,87,.2), rgba(217,119,87,.05)); border-color: rgba(217,119,87,.55); box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+    .cta { margin-top: 36px; }
+    .meta { margin-top: 30px; }
+    @media (max-width: 640px) { .kwrow { margin-top: 26px; } .toc { margin-top: 30px; } .toc a { padding: 12px 12px 11px; } .toc a em { font-size: 14.5px; } }
+    .lb-list button.on, .lb-list button.on:hover, .lb-list button.on:focus { background: #1F1E1D; color: #fff; box-shadow: 0 6px 16px rgba(31,30,29,.18); }
+    .lb-list button.on b { color: #F0B89F; }
+    .lb-list button:focus-visible { outline: 2px solid #D97757; outline-offset: 2px; }
+
+    /* 算力卡：用量條取代文字 */
+    .meter { display: grid; gap: 8px; margin-top: 10px; }
+    .meter > div { display: grid; grid-template-columns: 34px 1fr 28px auto; align-items: center; gap: 8px; font: 700 13px var(--font); color: var(--muted); }
+    .mt-bar { height: 10px; border-radius: 9999px; background: #F1ECE6; overflow: hidden; }
+    .mt-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: #c9c2b8; transition: width 1.2s var(--ease) .3s; }
+    .rv.in .mt-bar i { width: var(--w); }
+    .meter .rec { color: var(--ink-2); }
+    .meter .rec .mt-bar i { background: linear-gradient(90deg, #F0B89F, #D97757); }
+    .mt-x { font: 500 12px var(--mono); }
+    .meter em { font-style: normal; padding: 1px 8px; border-radius: 9999px; background: #D97757; color: #fff; font-size: 11px; }
+    .meter small { font-size: 11.5px; color: #a7a29b; }
+
+    .invoice { display: flex; align-items: center; gap: 14px; width: max-content; max-width: 100%; margin: 44px auto 0; padding: 14px 20px 14px 14px; border-radius: 14px; background: #FBF1EC; border: 1px solid rgba(217,119,87,.3); font-size: 15px; color: var(--muted); }
+    .invoice b { color: var(--ink-2); margin-right: 6px; }
+    .inv-i { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #D97757; color: #fff; }
+
+    .tk { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 1000px) { .tk { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .tk { grid-template-columns: 1fr; } }
+    .tk h3 { font-size: 19px; }
+    .tk p { font-size: 15px; }
+    .cta { margin-top: 40px; } .btn-line svg { margin-left: 4px; transition: transform .3s var(--ease); } .btn-line:hover svg { transform: translateY(3px); }
+
+    /* 吉祥物「地球小旅人」：導覽列 logo 旁＋各區塊右上角一張造型（assets/mascot/globe.js） */
+    .nav-nomi { flex: none; width: 54px; margin: -10px 0 -10px -4px; cursor: default; filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); transition: filter .4s; }
+    .nav.solid .nav-nomi { filter: none; }
+    @media (max-width: 520px) { .nav-nomi { width: 42px; margin: -8px -2px -8px -6px; } }
+    .s .wrap { position: relative; }
+    .gm-spot { position: absolute; top: -14px; right: 24px; width: clamp(180px, 20vw, 236px); pointer-events: none; }
+    .gm-spot.gm-sm { top: -44px; width: clamp(150px, 15vw, 172px); }
+    @media (max-width: 960px) { .gm-spot, .gm-spot.gm-sm { position: static; float: right; width: 128px; margin: -18px -6px 0 8px; } }
   </style>
 </head>
 <body>
@@ -425,9 +909,10 @@
   <header class="nav" id="nav">
     <div class="nav-in">
       <a href="../" aria-label="知識遊牧工作室 活動報名中心"><img class="logo" src="../assets/logo/wordmark-full.svg" alt="知識遊牧工作室" width="172" height="28"></a>
+      <span class="nav-nomi gm-hover" id="navNomi" title="嗨，我是地球小旅人" aria-hidden="true"></span>
       <span class="tag">AI AGENT CAMP</span>
       <span class="sp"></span>
-      <nav class="links" aria-label="頁面選單"><a href="#syllabus">課綱</a><a href="#takeaways">帶走什麼</a><a href="#tools">工具</a><a href="#teacher">講師</a><a href="#cost">費用</a><a class="hide-m" href="#how">報名流程</a></nav>
+      <nav class="links" aria-label="頁面選單"><a href="#syllabus">課綱</a><a href="#takeaways">實作成品</a><a href="#tools">工具</a><a href="#teacher">講師</a><a href="#cost">費用</a><a class="hide-m" href="#how">報名流程</a></nav>
       <a class="btn btn-dark mag" href="../forms/ai-agent-camp.html">報名</a>
     </div>
   </header>
@@ -438,89 +923,113 @@
       <div class="spot" id="spot" aria-hidden="true"></div>
       <div class="wrap hero-in">
         <div>
-          <span class="eyebrow"><span class="live" id="liveDot"></span><span id="eyebrowText">10 人小班陪跑・第一梯報名中</span></span>
+          <span class="eyebrow"><span class="live" id="liveDot"></span><span id="eyebrowText">入門班・小班陪跑・第一梯報名中</span></span>
           <h1 class="title" aria-label="一天，做出你的第一個 AI Agent">
             <span class="ln" data-split>一天，做出你的</span>
             <span class="ln"><span data-split>第一個 </span><span class="shine-wrap"><span class="shine">AI Agent</span></span></span>
           </h1>
-          <p class="lead">10 人小班陪跑，一天就做出一個你自己的 AI Agent。用 OpenAI 的 <b>Codex</b>，把手上一件重複的工作交給它做；講師彭其捷整天在旁邊，卡住就直接幫你看。</p>
-          <div class="toc">
-            <small>課綱・十五堂課，分四部</small>
-            <ol>
-              <li><a href="#syllabus" data-go="0"><b>01–05</b><span><em>入門</em>認識 Agent、裝好 Codex，學會下指令和 Loop</span></a></li>
-              <li><a href="#syllabus" data-go="5"><b>06–09</b><span><em>日常工作</em>檔案、表格、網頁、信件，交給它做</span></a></li>
-              <li><a href="#syllabus" data-go="9"><b>10–12</b><span><em>記憶與技能</em>Memory、Skill、MCP</span></a></li>
-              <li><a href="#syllabus" data-go="12"><b>13–15</b><span><em>做你自己的工作</em>拆解、實作、檢查</span></a></li>
-            </ol>
-          </div>
+          <div class="kwrow"><span class="kw"><span class="kw-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>Claude Cowork</span><span class="kw-to">→</span><span class="kw kw2"><span class="kw-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg></span>Claude Code</span></div>
+          <p class="lead">一天學會，把一件重複的工作交給 AI。</p>
           <div class="cta">
             <a class="btn btn-glow mag" href="../forms/ai-agent-camp.html">報名第一梯
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-            <a class="btn btn-line mag" href="#takeaways">帶走的 10 樣東西</a>
+            <a class="btn btn-line mag" href="#syllabus">看 15 堂課綱<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
           </div>
           <div class="meta">
             <div>
               <small>名額</small>
-              <div class="orbs" data-orbs aria-hidden="true"></div>
-              <div class="seat-t" data-seat-text>10 人小班</div>
+              <div class="seat-t" data-seat-text>名額有限，額滿為止</div>
             </div>
+            <div class="host" aria-hidden="true"><img src="../assets/img/peng/aha.webp" alt="" width="84" height="95"><p>當天做完，<br>隔天就能用。</p></div>
           </div>
         </div>
 
         <div class="term-wrap" id="termWrap"><div class="term" id="term" aria-label="Agent 示範：自己想、自己做、自己檢查">
-          <div class="term-h"><i></i><i></i><i></i><span>codex — 示範：整理報名名單</span></div>
-          <div class="loopbar" id="loopbar"><b data-t="goal">目標</b><b data-t="plan">想</b><b data-t="act">做</b><b data-t="ok">看結果</b></div>
-          <div class="term-b" id="termBody" aria-hidden="true"></div>
-        </div></div>
+          <div class="term-h"><i></i><i></i><i></i><span id="termTitle">Claude 桌面 App — Cowork</span></div>
+          <div class="modes" role="tablist" aria-label="切換示範介面"><button type="button" role="tab" data-mode="cowork" class="on">Claude Cowork<small>上午・不用打指令</small></button><button type="button" role="tab" data-mode="code">Claude Code<small>下午・終端機</small></button></div>
+          <div class="panes">
+            <div class="pane pane-cw on" id="paneCw" aria-hidden="true">
+              <aside class="cw-side"><b>✻ Cowork</b><span class="cw-f on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>報名資料</span><span class="cw-f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>會議記錄</span><span class="cw-f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>報表</span><small>不用打指令<br>用說的就好</small></aside>
+              <div class="cw-main" id="cwMain"></div>
+            </div>
+            <div class="pane pane-cc" id="paneCc" aria-hidden="true">
+              <div class="cc-welcome"><b>Claude Code</b>　在你的資料夾裡動手做事</div>
+              <div class="loopbar" id="loopbar"><b data-t="goal">目標</b><b data-t="plan">想</b><b data-t="act">做</b><b data-t="ok">看結果</b></div>
+              <div class="term-b" id="termBody"></div>
+              <div class="cc-status" id="ccStatus"><i class="cc-spin" id="ccSpin">✻</i><span id="ccVerb">思考中…</span><small>esc 中斷</small></div>
+              <div class="cc-input"><b>&gt;</b><span>交代下一件事…</span><i class="caret"></i></div>
+            </div>
+          </div>
+          <span class="cc-mark" aria-hidden="true">✻</span>
+        </div>
+        </div>
       </div>
     </section>
 
     <div class="wrap" id="facts">
       <div class="facts rv">
-        <div class="fact"><small>WHEN</small><b id="factDate">2027/1/16（六）</b><span>時間錄取後通知</span></div>
-        <div class="fact"><small>WHERE</small><b>台北・10 人</b><span>小班陪跑，地點錄取後通知</span></div>
-        <div class="fact"><small>FEE</small><b>NT$<span data-count="2000">2,000</span></b><span>報名費，轉帳繳費</span></div>
+        <div class="fact"><small>WHEN</small><b id="factDate">2027/1/16（六）</b><span>上課時間會寄信通知</span></div>
+        <div class="fact"><small>WHERE</small><b>台北・小班制</b><span>場地待定，確定後寄信通知</span></div>
+        <div class="fact"><small>FEE</small><b>NT$ 2,500</b><span>報名費，轉帳繳費</span><button type="button" class="fee-btn" id="feeBtn"><i>✻</i>還要準備什麼訂閱？</button></div>
       </div>
     </div>
 
     <section class="s" id="syllabus">
       <div class="wrap">
+        <div class="gm-spot" data-gm="11" aria-hidden="true"></div>
         <p class="kicker rv">Syllabus</p>
-        <h2 class="rv">課綱：一天，十五堂課</h2>
-        <p class="desc rv">分四部，有<b class="ty t">技術</b>也有<b class="ty c">情境</b>：技術課學一個觀念，情境課拿真的工作來做。實作用 Codex；錄取名單確定後，會依大家的程度微調。</p>
-        <div class="ov">
-          <div class="ov-col rv"><p class="ov-h"><b>第一部</b>入門<small>01–05</small></p><ol>
-            <li><a href="#syllabus" data-go="0"><b>01</b><span>Agent 是什麼</span><i class="ty t">技術</i></a></li>
-            <li><a href="#syllabus" data-go="1"><b>02</b><span>安裝 Codex</span><i class="ty t">技術</i></a></li>
-            <li><a href="#syllabus" data-go="2"><b>03</b><span>整理亂掉的資料夾</span><i class="ty c">情境</i></a></li>
-            <li><a href="#syllabus" data-go="3"><b>04</b><span>Prompt：把任務講清楚</span><i class="ty t">技術</i></a></li>
-            <li><a href="#syllabus" data-go="4"><b>05</b><span>Loop：做到對為止</span><i class="ty t">技術</i></a></li>
-          </ol></div>
-          <div class="ov-col rv"><p class="ov-h"><b>第二部</b>日常工作<small>06–09</small></p><ol>
-            <li><a href="#syllabus" data-go="5"><b>06</b><span>一次改幾十份文件</span><i class="ty c">情境</i></a></li>
-            <li><a href="#syllabus" data-go="6"><b>07</b><span>Excel 變報表</span><i class="ty c">情境</i></a></li>
-            <li><a href="#syllabus" data-go="7"><b>08</b><span>HTML：結果變網頁</span><i class="ty t">技術</i></a></li>
-            <li><a href="#syllabus" data-go="8"><b>09</b><span>會議記錄變週報信</span><i class="ty c">情境</i></a></li>
-          </ol></div>
-          <div class="ov-col rv"><p class="ov-h"><b>第三部</b>記憶與技能<small>10–12</small></p><ol>
-            <li><a href="#syllabus" data-go="9"><b>10</b><span>Memory：讓它記得你</span><i class="ty t">技術</i></a></li>
-            <li><a href="#syllabus" data-go="10"><b>11</b><span>Skill：存成技能</span><i class="ty t">技術</i></a></li>
-            <li><a href="#syllabus" data-go="11"><b>12</b><span>MCP：接上外部工具</span><i class="ty t">技術</i></a></li>
-          </ol></div>
-          <div class="ov-col rv"><p class="ov-h"><b>第四部</b>做你自己的工作<small>13–15</small></p><ol>
-            <li><a href="#syllabus" data-go="12"><b>13</b><span>拆解你自己的工作</span><i class="ty c">情境</i></a></li>
-            <li><a href="#syllabus" data-go="13"><b>14</b><span>讓 Agent 做你的工作</span><i class="ty c">情境</i></a></li>
-            <li><a href="#syllabus" data-go="14"><b>15</b><span>檢查與安全</span><i class="ty t">技術</i></a></li>
-          </ol></div>
+        <h2 class="rv">課綱：一天上完 15 堂課</h2>
+        <p class="desc rv">分四部，有<b class="ty t">技術</b>也有<b class="ty c">情境</b>：技術課學一個觀念，情境課拿真的工作來做。這是<b>入門班</b>：從 Claude Cowork 開始，再帶你走進終端機用 Claude Code，最後用 GitHub 存檔。開課前會依大家的程度微調。</p>
+        <div class="ovx">
+          <div class="ovx-col rv" style="--pc:#D97757">
+            <div class="ovx-h"><span class="ovx-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg></span><div><small>第一部・第 1–4 堂</small><h3>從 Claude Cowork 開始</h3></div></div>
+            <ol>
+              <li><a href="#syllabus" data-go="0"><b>01</b><span><em>Agent</em>會自己動手的 AI</span><i class="ty t">技術</i></a></li>
+              <li><a href="#syllabus" data-go="1"><b>02</b><span><em>Cowork</em>在桌面交代工作</span><i class="ty t">技術</i></a></li>
+              <li><a href="#syllabus" data-go="2"><b>03</b><span><em>實作</em>整理亂掉的資料夾</span><i class="ty c">情境</i></a></li>
+              <li><a href="#syllabus" data-go="3"><b>04</b><span><em>實作</em>Excel 變報表</span><i class="ty c">情境</i></a></li>
+            </ol>
+          </div>
+          <div class="ovx-col rv" style="--pc:#146C94">
+            <div class="ovx-h"><span class="ovx-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span><div><small>第二部・第 5–8 堂</small><h3>記憶與技能</h3></div></div>
+            <ol>
+              <li><a href="#syllabus" data-go="4"><b>05</b><span><em>Memory</em>讓它記得你</span><i class="ty t">技術</i></a></li>
+              <li><a href="#syllabus" data-go="5"><b>06</b><span><em>Skill</em>存成技能</span><i class="ty t">技術</i></a></li>
+              <li><a href="#syllabus" data-go="6"><b>07</b><span><em>MCP</em>接上外部工具</span><i class="ty t">技術</i></a></li>
+              <li><a href="#syllabus" data-go="7"><b>08</b><span><em>實作</em>會議記錄變週報信</span><i class="ty c">情境</i></a></li>
+            </ol>
+          </div>
+          <div class="ovx-col rv" style="--pc:#1F1E1D">
+            <div class="ovx-h"><span class="ovx-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg></span><div><small>第三部・第 9–12 堂</small><h3>走進終端機</h3></div></div>
+            <ol>
+              <li><a href="#syllabus" data-go="8"><b>09</b><span><em>終端機</em>指令與安裝</span><i class="ty t">技術</i></a></li>
+              <li><a href="#syllabus" data-go="9"><b>10</b><span><em>Loop</em>做到對為止</span><i class="ty t">技術</i></a></li>
+              <li><a href="#syllabus" data-go="10"><b>11</b><span><em>實作</em>一次改幾十份文件</span><i class="ty c">情境</i></a></li>
+              <li><a href="#syllabus" data-go="11"><b>12</b><span><em>實作</em>報表變網頁</span><i class="ty c">情境</i></a></li>
+            </ol>
+          </div>
+          <div class="ovx-col rv" style="--pc:#2e7d5b">
+            <div class="ovx-h"><span class="ovx-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><small>第四部・第 13–15 堂</small><h3>GitHub 與資安</h3></div></div>
+            <ol>
+              <li><a href="#syllabus" data-go="12"><b>13</b><span><em>GitHub</em>存檔與分享</span><i class="ty t">技術</i></a></li>
+              <li><a href="#syllabus" data-go="13"><b>14</b><span><em>實作</em>讓 Agent 做你的工作</span><i class="ty c">情境</i></a></li>
+              <li><a href="#syllabus" data-go="14"><b>15</b><span><em>資安</em>權限與檢查</span><i class="ty t">技術</i></a></li>
+            </ol>
+          </div>
         </div>
-        <p class="ov-hint rv">點任何一堂，或往下捲，一堂一堂看 ↓</p>
+        <p class="ov-hint rv">點任何一堂，下面會換成那一堂的示意圖 ↓</p>
       </div>
 
-      <div class="pin" id="pin" style="--n:15">
-        <div class="pin-in wrap">
+      <div class="wrap" id="pin">
+        <div class="lb">
+          <nav class="lb-list" id="lbList" aria-label="選一堂課"></nav>
+          <div class="lb-main" aria-live="polite">
+            <div class="lb-head">
+              <p class="ls-part" id="lsPart"></p>
+              <div class="ls-body" id="lsBody"></div>
+            </div>
           <div class="stage" id="stage" aria-hidden="true">
             <div class="big" id="stageNo">01</div>
-            <!-- 01 聊天 vs Agent -->
             <div class="scene on" data-i="0"><svg viewBox="0 0 360 260">
               <g class="bob"><rect x="24" y="40" width="130" height="64" rx="14" fill="rgba(255,255,255,.1)"/><rect x="40" y="60" width="90" height="8" rx="4" fill="rgba(255,255,255,.5)"/><rect x="40" y="78" width="60" height="8" rx="4" fill="rgba(255,255,255,.3)"/><path d="M50 104l-8 16 24-16" fill="rgba(255,255,255,.1)"/></g>
               <text x="89" y="146" fill="rgba(255,255,255,.55)" font-size="13" text-anchor="middle" font-family="Noto Sans TC">只會回話</text>
@@ -532,105 +1041,116 @@
               <path d="M160 96 H196" stroke="#6A9BB7" stroke-width="2.5" class="flow-dash"/>
               <text x="180" y="232" fill="rgba(255,255,255,.4)" font-size="12" text-anchor="middle" font-family="JetBrains Mono">chat → agent</text>
             </svg></div>
-            <!-- 02 拆工作 -->
-            <div class="scene" data-i="1"><svg viewBox="0 0 360 260">
-              <rect x="40" y="96" width="96" height="68" rx="10" fill="#233363" stroke="#6A9BB7" stroke-width="2"/>
-              <text x="88" y="136" fill="#fff" font-size="14" text-anchor="middle" font-family="Noto Sans TC">第一個任務</text>
-              <path d="M136 130 C 170 130, 180 60, 214 60 M136 130 H214 M136 130 C 170 130, 180 200, 214 200" fill="none" stroke="#6A9BB7" stroke-width="2" class="flow-dash"/>
-              <g class="bob"><rect x="214" y="42" width="110" height="36" rx="8" fill="rgba(255,255,255,.1)"/><text x="269" y="65" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC">① 讀檔案</text></g>
-              <g class="bob" style="animation-delay:.4s"><rect x="214" y="112" width="110" height="36" rx="8" fill="rgba(255,255,255,.1)"/><text x="269" y="135" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC">② 改內容</text></g>
-              <g class="bob" style="animation-delay:.8s"><rect x="214" y="182" width="110" height="36" rx="8" fill="rgba(127,209,166,.18)"/><text x="269" y="205" fill="#7fd1a6" font-size="13" text-anchor="middle" font-family="Noto Sans TC">③ 存回去</text></g>
-            </svg></div>
-            <!-- 03 給工具 -->
-            <div class="scene" data-i="2"><svg viewBox="0 0 360 260">
+            <div class="scene" data-i="1"><svg viewBox="0 0 360 260"><rect x="40" y="34" width="280" height="192" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.22)"/>
+<path d="M40 60 H320" stroke="rgba(255,255,255,.18)"/><circle cx="58" cy="47" r="4" fill="rgba(255,255,255,.35)"/><circle cx="72" cy="47" r="4" fill="rgba(255,255,255,.35)"/><text x="180" y="51" fill="rgba(255,255,255,.6)" font-size="11" text-anchor="middle" font-family="JetBrains Mono">Claude・Cowork</text>
+<rect x="40" y="60" width="74" height="166" fill="rgba(255,255,255,.05)"/>
+<path d="M54 80h12l4 4h24v22H54z" fill="rgba(242,169,59,.35)" stroke="#F2A93B" stroke-width="1.2"/><text x="77" y="124" fill="rgba(255,255,255,.7)" font-size="9" text-anchor="middle" font-family="Noto Sans TC">報表資料夾</text>
+<g class="seq1"><rect x="132" y="78" width="168" height="30" rx="15" fill="#6A9BB7"/><text x="216" y="98" fill="#fff" font-size="12" text-anchor="middle" font-family="Noto Sans TC">幫我整理這個資料夾</text></g>
+<g class="seq2"><rect x="132" y="120" width="150" height="26" rx="13" fill="rgba(255,255,255,.14)"/><text x="207" y="137" fill="rgba(255,255,255,.8)" font-size="11" text-anchor="middle" font-family="Noto Sans TC">讀了 24 個檔案…</text></g>
+<g class="seq3"><rect x="132" y="156" width="168" height="26" rx="13" fill="rgba(127,209,166,.25)"/><text x="216" y="173" fill="#7fd1a6" font-size="11" text-anchor="middle" font-family="Noto Sans TC">✓ 分好 3 類，已改名</text></g>
+<text x="216" y="212" fill="rgba(255,255,255,.45)" font-size="11" text-anchor="middle" font-family="Noto Sans TC">不用打指令</text></svg></div>
+            <div class="scene" data-i="2"><svg viewBox="0 0 360 260"><rect x="36" y="60" width="34" height="42" rx="5" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.3)" transform="rotate(-14 53 81)" class="bob" style="animation-delay:0s"/><rect x="84" y="48" width="34" height="42" rx="5" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.3)" transform="rotate(10 101 69)" class="bob" style="animation-delay:0.3s"/><rect x="54" y="120" width="34" height="42" rx="5" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.3)" transform="rotate(18 71 141)" class="bob" style="animation-delay:0.6s"/><rect x="104" y="112" width="34" height="42" rx="5" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.3)" transform="rotate(-8 121 133)" class="bob" style="animation-delay:0.9s"/><rect x="70" y="176" width="34" height="42" rx="5" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.3)" transform="rotate(6 87 197)" class="bob" style="animation-delay:1.2s"/><path d="M152 130 H214" stroke="#6A9BB7" stroke-width="2.5" class="flow-dash"/><path d="M208 123l8 7-8 7" fill="none" stroke="#6A9BB7" stroke-width="2.5"/><g class="seq1"><path d="M234 30h28l8 8h42v44h-78z" fill="rgba(106,155,183,.25)" stroke="#6A9BB7" stroke-width="1.5"/><text x="273" y="64" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC" >文件</text></g><g class="seq2"><path d="M234 104h28l8 8h42v44h-78z" fill="rgba(106,155,183,.25)" stroke="#6A9BB7" stroke-width="1.5"/><text x="273" y="138" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC" >圖片</text></g><g class="seq3"><path d="M234 178h28l8 8h42v44h-78z" fill="rgba(106,155,183,.25)" stroke="#6A9BB7" stroke-width="1.5"/><text x="273" y="212" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC" >報表</text></g></svg></div>
+            <div class="scene" data-i="3"><svg viewBox="0 0 360 260"><rect x="30" y="70" width="26" height="22" rx="2" fill="rgba(255,255,255,0.2)"/><rect x="58" y="70" width="26" height="22" rx="2" fill="rgba(255,255,255,0.2)"/><rect x="86" y="70" width="26" height="22" rx="2" fill="rgba(255,255,255,0.2)"/><rect x="114" y="70" width="26" height="22" rx="2" fill="rgba(255,255,255,0.2)"/><rect x="30" y="94" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="58" y="94" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="86" y="94" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="114" y="94" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="30" y="118" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="58" y="118" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="86" y="118" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="114" y="118" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="30" y="142" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="58" y="142" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="86" y="142" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="114" y="142" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="30" y="166" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="58" y="166" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="86" y="166" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><rect x="114" y="166" width="26" height="22" rx="2" fill="rgba(255,255,255,0.08)"/><path d="M152 130 H196" stroke="#6A9BB7" stroke-width="2.5" class="flow-dash"/><rect x="214" y="130" width="20" height="60" rx="3" fill="#52618E" class="grow" style="animation-delay:0.0s"/><rect x="242" y="90" width="20" height="100" rx="3" fill="#6A9BB7" class="grow" style="animation-delay:0.25s"/><rect x="270" y="112" width="20" height="78" rx="3" fill="#6A9BB7" class="grow" style="animation-delay:0.5s"/><rect x="298" y="60" width="20" height="130" rx="3" fill="#7fd1a6" class="grow" style="animation-delay:0.75s"/><path d="M206 191 H330" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><text x="85" y="214" fill="rgba(255,255,255,.55)" font-size="12" text-anchor="middle" font-family="JetBrains Mono" >Excel</text><text x="270" y="214" fill="rgba(255,255,255,.55)" font-size="12" text-anchor="middle" font-family="Noto Sans TC" >報表</text></svg></div>
+            <div class="scene" data-i="4"><svg viewBox="0 0 360 260"><rect x="76" y="44" width="208" height="164" rx="10" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.22)"/><path d="M76 78 H284" stroke="rgba(255,255,255,.2)"/><text x="96" y="68" fill="#9cc3d8" font-size="14" text-anchor="start" font-family="JetBrains Mono" >CLAUDE.md</text><rect x="96" y="104" width="150" height="8" rx="4" fill="rgba(255,255,255,.45)" class="typebar" style="animation-delay:0s"/><rect x="96" y="124" width="120" height="8" rx="4" fill="rgba(255,255,255,.45)" class="typebar" style="animation-delay:0.3s"/><rect x="96" y="144" width="160" height="8" rx="4" fill="rgba(255,255,255,.45)" class="typebar" style="animation-delay:0.6s"/><rect x="96" y="164" width="100" height="8" rx="4" fill="rgba(255,255,255,.45)" class="typebar" style="animation-delay:0.9s"/><g class="pulse"><circle cx="276" cy="196" r="28" fill="#7fd1a6"/><text x="276" y="201" fill="#1a274a" font-size="13" text-anchor="middle" font-family="Noto Sans TC" font-weight="700">記住</text></g></svg></div>
+            <div class="scene" data-i="5"><svg viewBox="0 0 360 260"><g class="pulse"><rect x="110" y="56" width="140" height="40" rx="20" fill="#233363" stroke="#7fd1a6" stroke-width="2"/><text x="180" y="81" fill="#7fd1a6" font-size="15" text-anchor="middle" font-family="JetBrains Mono" >/週報</text></g><path d="M180 96 V128 M102 128 H258 M102 128 V140 M182 128 V140 M262 128 V140" fill="none" stroke="#6A9BB7" stroke-width="1.5" class="flow-dash"/><g class="seq1"><rect x="70" y="140" width="64" height="44" rx="8" fill="rgba(255,255,255,.12)" stroke="#6A9BB7"/><text x="102" y="167" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC" >① 讀</text></g><g class="seq2"><rect x="150" y="140" width="64" height="44" rx="8" fill="rgba(255,255,255,.12)" stroke="#6A9BB7"/><text x="182" y="167" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC" >② 整理</text></g><g class="seq3"><rect x="230" y="140" width="64" height="44" rx="8" fill="rgba(255,255,255,.12)" stroke="#6A9BB7"/><text x="262" y="167" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC" >③ 寄出</text></g><text x="180" y="222" fill="rgba(255,255,255,.6)" font-size="12" text-anchor="middle" font-family="Noto Sans TC" >一句話，照存好的步驟做</text></svg></div>
+            <div class="scene" data-i="6"><svg viewBox="0 0 360 260">
               <circle cx="180" cy="130" r="92" fill="none" stroke="rgba(106,155,183,.35)" stroke-width="1.5" class="flow-dash"/>
               <g stroke="rgba(106,155,183,.5)" stroke-width="1.5"><path d="M180 90V58M220 130h32M180 170v32M140 130h-32" class="flow-dash"/></g>
               <g fill="rgba(255,255,255,.1)" stroke="#6A9BB7" stroke-width="1.5">
                 <circle cx="180" cy="38" r="20" class="tool t1"/><circle cx="272" cy="130" r="20" class="tool t2"/><circle cx="180" cy="222" r="20" class="tool t3"/><circle cx="88" cy="130" r="20" class="tool t4"/>
               </g>
               <g class="spinr" style="transform-origin:180px 130px"><circle cx="180" cy="38" r="5" fill="#7fd1a6"/></g>
-              <g font-family="Noto Sans TC" font-size="11" fill="#fff" text-anchor="middle"><text x="180" y="20">檔案</text><text x="314" y="134">網頁</text><text x="180" y="256">表格</text><text x="46" y="134">信件</text></g>
+              <g font-family="Noto Sans TC" font-size="11" fill="#fff" text-anchor="middle"><text x="180" y="20">網頁</text><text x="314" y="134">雲端</text><text x="180" y="256">檔案</text><text x="46" y="134">行事曆</text></g>
               <circle cx="180" cy="130" r="40" fill="#233363" stroke="#6A9BB7" stroke-width="2" class="pulse"/>
-              <text x="180" y="135" fill="#fff" font-size="14" text-anchor="middle" font-family="Noto Sans TC" font-weight="700">Agent</text>
+              <text x="180" y="135" fill="#fff" font-size="14" text-anchor="middle" font-family="Noto Sans TC" font-weight="700">MCP</text>
             </svg></div>
-            <!-- 04 帶回家 -->
-            <div class="scene" data-i="3"><svg viewBox="0 0 360 260">
-              <rect x="70" y="50" width="220" height="140" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.25)"/>
-              <rect x="88" y="72" width="140" height="8" rx="4" fill="rgba(255,255,255,.5)" class="typebar"/>
-              <rect x="88" y="92" width="110" height="8" rx="4" fill="rgba(255,255,255,.3)" class="typebar" style="animation-delay:.3s"/>
-              <rect x="88" y="112" width="160" height="8" rx="4" fill="rgba(255,255,255,.3)" class="typebar" style="animation-delay:.6s"/>
-              <circle cx="246" cy="158" r="22" fill="#7fd1a6" class="pulse"/><path d="M236 158l7 7 13-14" fill="none" stroke="#1a274a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M40 210 H320" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-linecap="round"/>
-              <text x="180" y="240" fill="rgba(255,255,255,.6)" font-size="13" text-anchor="middle" font-family="Noto Sans TC">AGENTS.md 寫好，回家照樣跑</text>
-            </svg></div>
+            <div class="scene" data-i="7"><svg viewBox="0 0 360 260"><g class="bob" style="animation-delay:0s"><rect x="34" y="48" width="56" height="56" rx="4" fill="rgba(255,209,102,.75)" transform="rotate(-8 62 76)"/></g><g class="bob" style="animation-delay:0.4s"><rect x="78" y="104" width="56" height="56" rx="4" fill="rgba(127,209,166,.7)" transform="rotate(6 106 132)"/></g><g class="bob" style="animation-delay:0.8s"><rect x="30" y="150" width="56" height="56" rx="4" fill="rgba(156,195,216,.75)" transform="rotate(4 58 178)"/></g><path d="M150 130 H200" stroke="#6A9BB7" stroke-width="2.5" class="flow-dash"/><g class="pulse"><rect x="214" y="90" width="112" height="80" rx="8" fill="#233363" stroke="#6A9BB7" stroke-width="2"/><path d="M216 94 L270 136 L324 94" fill="none" stroke="#6A9BB7" stroke-width="2"/></g><text x="270" y="198" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC" >週報信草稿</text></svg></div>
+            <div class="scene" data-i="8"><svg viewBox="0 0 360 260"><rect x="46" y="34" width="268" height="192" rx="12" fill="rgba(10,16,34,.6)" stroke="rgba(255,255,255,.22)"/>
+<circle cx="64" cy="52" r="4" fill="#ff6b6b" opacity=".7"/><circle cx="78" cy="52" r="4" fill="#ffd166" opacity=".7"/><circle cx="92" cy="52" r="4" fill="#7fd1a6" opacity=".7"/>
+<g class="seq1"><text x="66" y="90" fill="#7fd1a6" font-size="14" text-anchor="start" font-family="JetBrains Mono">$ cd 報表</text></g>
+<g class="seq2"><text x="66" y="120" fill="#7fd1a6" font-size="14" text-anchor="start" font-family="JetBrains Mono">$ ls</text><text x="66" y="144" fill="rgba(255,255,255,.7)" font-size="13" text-anchor="start" font-family="JetBrains Mono">一月.xlsx  二月.xlsx</text></g>
+<g class="seq3"><text x="66" y="178" fill="#F2A93B" font-size="14" text-anchor="start" font-family="JetBrains Mono">$ claude</text><rect x="146" y="166" width="9" height="16" fill="#F2A93B" class="blinkc"/></g>
+<text x="180" y="214" fill="rgba(255,255,255,.45)" font-size="11" text-anchor="middle" font-family="Noto Sans TC">你在哪、裡面有什麼</text></svg></div>
+            <div class="scene" data-i="9"><svg viewBox="0 0 360 260"><circle cx="180" cy="130" r="86" fill="none" stroke="rgba(106,155,183,.4)" stroke-width="1.5" class="flow-dash"/><circle cx="180" cy="44" r="24" fill="rgba(255,255,255,.1)" stroke="#6A9BB7" stroke-width="1.5" class="tool t1"/><text x="180" y="49" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC" >想</text><circle cx="266" cy="130" r="24" fill="rgba(255,255,255,.1)" stroke="#6A9BB7" stroke-width="1.5" class="tool t2"/><text x="266" y="135" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC" >做</text><circle cx="180" cy="216" r="24" fill="rgba(255,255,255,.1)" stroke="#6A9BB7" stroke-width="1.5" class="tool t3"/><text x="180" y="221" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC" >看</text><circle cx="94" cy="130" r="24" fill="rgba(255,255,255,.1)" stroke="#6A9BB7" stroke-width="1.5" class="tool t4"/><text x="94" y="135" fill="#fff" font-size="13" text-anchor="middle" font-family="Noto Sans TC" >再改</text><g class="spinr" style="transform-origin:180px 130px"><circle cx="180" cy="44" r="5" fill="#7fd1a6"/></g><text x="180" y="136" fill="#7fd1a6" font-size="16" text-anchor="middle" font-family="JetBrains Mono" >LOOP</text></svg></div>
+            <div class="scene" data-i="10"><svg viewBox="0 0 360 260"><rect x="80" y="36" width="140" height="160" rx="8" fill="#24335c" stroke="rgba(255,255,255,.25)"/><rect x="94" y="48" width="140" height="160" rx="8" fill="#28396a" stroke="rgba(255,255,255,.25)"/><rect x="108" y="60" width="140" height="160" rx="8" fill="#2c4078" stroke="rgba(255,255,255,.25)"/><rect x="122" y="72" width="140" height="160" rx="8" fill="#314786" stroke="rgba(255,255,255,.25)"/><rect x="140" y="100" width="96" height="7" rx="3.5" fill="rgba(255,255,255,.35)"/><rect x="140" y="118" width="70" height="7" rx="3.5" fill="rgba(255,255,255,.35)"/><rect x="140" y="136" width="88" height="7" rx="3.5" fill="rgba(255,255,255,.35)"/><rect x="140" y="154" width="60" height="7" rx="3.5" fill="rgba(255,255,255,.35)"/><rect x="140" y="172" width="80" height="7" rx="3.5" fill="rgba(255,255,255,.35)"/><rect x="128" y="96" width="140" height="14" rx="3" fill="rgba(127,209,166,.35)" class="scanl"/><g class="pulse"><text x="310" y="130" fill="#7fd1a6" font-size="20" text-anchor="middle" font-family="JetBrains Mono" >× 30</text></g><text x="310" y="152" fill="rgba(255,255,255,.6)" font-size="12" text-anchor="middle" font-family="Noto Sans TC" >一次改完</text></svg></div>
+            <div class="scene" data-i="11"><svg viewBox="0 0 360 260"><rect x="50" y="34" width="260" height="190" rx="12" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.22)"/>
+<path d="M50 62 H310" stroke="rgba(255,255,255,.2)"/><circle cx="68" cy="48" r="4" fill="rgba(255,255,255,.35)"/><circle cx="82" cy="48" r="4" fill="rgba(255,255,255,.35)"/>
+<rect x="104" y="41" width="150" height="14" rx="7" fill="rgba(255,255,255,.12)"/><text x="179" y="52" fill="rgba(255,255,255,.55)" font-size="10" text-anchor="middle" font-family="JetBrains Mono" >report.html</text>
+<g class="seq1"><rect x="70" y="78" width="220" height="30" rx="6" fill="#6A9BB7"/></g>
+<g class="seq2"><rect x="70" y="120" width="104" height="62" rx="6" fill="rgba(255,255,255,.18)"/><rect x="186" y="120" width="104" height="62" rx="6" fill="rgba(255,255,255,.18)"/></g>
+<g class="seq3"><rect x="70" y="194" width="80" height="18" rx="9" fill="#7fd1a6"/></g>
+<text x="250" y="207" fill="#7fd1a6" font-size="16" text-anchor="middle" font-family="JetBrains Mono" >&lt;/&gt;</text></svg></div>
+            <div class="scene" data-i="12"><svg viewBox="0 0 360 260"><path d="M40 130 H320" stroke="rgba(106,155,183,.5)" stroke-width="2.5"/>
+<path d="M150 130 C 175 130, 180 80, 210 80 H 250 C 280 80, 285 130, 300 130" fill="none" stroke="#F2A93B" stroke-width="2" class="flow-dash"/>
+<g class="seq1"><circle cx="70" cy="130" r="14" fill="#233363" stroke="#6A9BB7" stroke-width="2.5"/><text x="70" y="168" fill="rgba(255,255,255,.7)" font-size="11" text-anchor="middle" font-family="Noto Sans TC">第一版</text></g><g class="seq2"><circle cx="150" cy="130" r="14" fill="#233363" stroke="#6A9BB7" stroke-width="2.5"/><text x="150" y="168" fill="rgba(255,255,255,.7)" font-size="11" text-anchor="middle" font-family="Noto Sans TC">改版面</text></g><g class="seq3"><circle cx="300" cy="130" r="14" fill="#233363" stroke="#6A9BB7" stroke-width="2.5"/><text x="300" y="168" fill="rgba(255,255,255,.7)" font-size="11" text-anchor="middle" font-family="Noto Sans TC">完成</text></g>
+<circle cx="230" cy="80" r="11" fill="#233363" stroke="#F2A93B" stroke-width="2.5"/><text x="230" y="60" fill="#ffd59a" font-size="11" text-anchor="middle" font-family="Noto Sans TC">試新做法</text>
+<g class="seq3"><text x="180" y="214" fill="#7fd1a6" font-size="12" text-anchor="middle" font-family="Noto Sans TC">↩ 改壞了？回到上一版</text></g><text x="60" y="60" fill="rgba(255,255,255,.55)" font-size="13" text-anchor="start" font-family="JetBrains Mono">GitHub</text></svg></div>
+            <div class="scene" data-i="13"><svg viewBox="0 0 360 260"><path d="M60 120 H300" stroke="rgba(106,155,183,.5)" stroke-width="2" class="flow-dash"/><circle cx="60" cy="120" r="18" fill="#233363" stroke="#6A9BB7" stroke-width="2"/><circle cx="140" cy="120" r="18" fill="#233363" stroke="#6A9BB7" stroke-width="2"/><circle cx="220" cy="120" r="18" fill="#233363" stroke="#6A9BB7" stroke-width="2"/><circle cx="300" cy="120" r="18" fill="#233363" stroke="#6A9BB7" stroke-width="2"/><g class="seq1"><circle cx="140" cy="120" r="18" fill="#7fd1a6"/><path d="M132 120l6 6 11-12" fill="none" stroke="#1a274a" stroke-width="3" stroke-linecap="round"/></g><g class="seq2"><circle cx="220" cy="120" r="18" fill="#7fd1a6"/><path d="M212 120l6 6 11-12" fill="none" stroke="#1a274a" stroke-width="3" stroke-linecap="round"/></g><g class="seq3"><circle cx="300" cy="120" r="18" fill="#7fd1a6"/><path d="M292 120l6 6 11-12" fill="none" stroke="#1a274a" stroke-width="3" stroke-linecap="round"/></g><text x="60" y="162" fill="rgba(255,255,255,.7)" font-size="12" text-anchor="middle" font-family="Noto Sans TC" >開始</text><text x="140" y="162" fill="rgba(255,255,255,.7)" font-size="12" text-anchor="middle" font-family="Noto Sans TC" >收資料</text><text x="220" y="162" fill="rgba(255,255,255,.7)" font-size="12" text-anchor="middle" font-family="Noto Sans TC" >整理</text><text x="300" y="162" fill="rgba(255,255,255,.7)" font-size="12" text-anchor="middle" font-family="Noto Sans TC" >完成</text><circle cx="60" cy="120" r="6" fill="#fff" class="mvx"/><text x="180" y="210" fill="#7fd1a6" font-size="14" text-anchor="middle" font-family="Noto Sans TC" >從頭跑到尾</text></svg></div>
+            <div class="scene" data-i="14"><svg viewBox="0 0 360 260"><g font-family="JetBrains Mono" font-size="12">
+<rect x="40" y="60" width="150" height="22" rx="4" fill="rgba(127,209,166,.18)"/><text x="50" y="76" fill="#7fd1a6">+ 新增 3 行</text>
+<rect x="40" y="92" width="150" height="22" rx="4" fill="rgba(224,138,128,.18)"/><text x="50" y="108" fill="#e8a59c">− 刪除 1 行</text>
+<rect x="40" y="124" width="150" height="22" rx="4" fill="rgba(255,255,255,.08)"/><text x="50" y="140" fill="rgba(255,255,255,.6)">  沒動 42 行</text></g>
+<g class="seq3"><text x="60" y="186" fill="#9cc3d8" font-size="13" text-anchor="start" font-family="Noto Sans TC" >↩ 不對就退回</text></g>
+<g class="pulse"><path d="M262 52 L310 70 V120 C310 152 288 174 262 186 C236 174 214 152 214 120 V70 Z" fill="#233363" stroke="#6A9BB7" stroke-width="2"/>
+<path d="M246 120l11 11 21-23" fill="none" stroke="#7fd1a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
             <div class="cap" id="stageCap"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
           </div>
-          <div class="lesson" id="lesson" aria-live="polite">
-            <p class="ls-part" id="lsPart"></p>
-            <div class="ls-body" id="lsBody"></div>
-            <ol class="ls-list" id="lsList"></ol>
+            <ol class="steps" id="lbSteps">
+              <li><small>你交代</small><span></span></li>
+              <li><small>Agent 做</small><span></span></li>
+              <li><small>你拿到</small><span></span></li>
+            </ol>
+            <div class="say"><span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17c-2 0-3-1.5-3-4 0-3 2-6 5-7M17 17c-2 0-3-1.5-3-4 0-3 2-6 5-7"/></svg></span><p class="sb" id="sb"></p></div>
+            <div class="lb-nav">
+              <button type="button" id="lbPrev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>上一堂</button>
+              <span id="lbCount"></span>
+              <button type="button" id="lbNext">下一堂<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
           </div>
         </div>
-      </div>
-
-      <div class="wrap">
-        <ol class="mlist">
-          <li id="m1" style="scroll-margin-top:120px"><span class="no">第 01 堂・技術</span><h3>Agent 是什麼</h3><p>聊天 AI 只回答問題，Agent 會自己開檔案、改檔案。先看講師用 Codex 現場做一次。</p></li>
-          <li id="m2" style="scroll-margin-top:120px"><span class="no">第 02 堂・技術</span><h3>安裝 Codex</h3><p>在自己的筆電裝好 Codex，用自己的帳號登入。已經在用 Claude Code 的人，可以用它跟著做。</p><span class="get">帶走：裝好、能用的 Codex</span></li>
-          <li id="m3" style="scroll-margin-top:120px"><span class="no">第 03 堂・情境</span><h3>第一個任務：整理亂掉的資料夾</h3><p>帶一個亂掉的資料夾來，讓它照你的規則重新命名、分類。</p></li>
-          <li id="m4" style="scroll-margin-top:120px"><span class="no">第 04 堂・技術</span><h3>Prompt：把任務講清楚</h3><p>目標、範圍、完成的樣子要寫清楚。同一件事換個講法，結果差很多。</p><span class="get">帶走：一份任務指示範本</span></li>
-          <li id="m5" style="scroll-margin-top:120px"><span class="no">第 05 堂・技術</span><h3>Loop：想、做、看結果、再做</h3><p>Agent 是一輪一輪跑的。學會讓它自己檢查結果，不對就再改一次，改到對為止。</p><span class="get">帶走：一個會自己檢查重做的任務</span></li>
-          <li id="m6" style="scroll-margin-top:120px"><span class="no">第 06 堂・情境</span><h3>一次改幾十份文件</h3><p>同一個地方要改幾十次，交給它一次改完，改完再逐份比對。</p></li>
-          <li id="m7" style="scroll-margin-top:120px"><span class="no">第 07 堂・情境</span><h3>Excel／CSV 變報表</h3><p>讓它讀 Excel 或 CSV，合併、清理、算出你要的數字，整理成一份報表。</p><span class="get">帶走：一份自動整理好的報表</span></li>
-          <li id="m8" style="scroll-margin-top:120px"><span class="no">第 08 堂・技術</span><h3>HTML：讓結果變成網頁</h3><p>看懂網頁的基本結構，請它把報表做成網頁，再照你的意思改版面。</p><span class="get">帶走：一頁 HTML 報告</span></li>
-          <li id="m9" style="scroll-margin-top:120px"><span class="no">第 09 堂・情境</span><h3>會議記錄變週報信</h3><p>讀一堆會議筆記，整理成固定格式的週報信草稿。</p><span class="get">帶走：一份週報信範本</span></li>
-          <li id="m10" style="scroll-margin-top:120px"><span class="no">第 10 堂・技術</span><h3>Memory：讓它記得你</h3><p>把你的習慣和規定寫進 AGENTS.md，下次開工它會先讀，不用每次重講。</p><span class="get">帶走：你自己的 AGENTS.md</span></li>
-          <li id="m11" style="scroll-margin-top:120px"><span class="no">第 11 堂・技術</span><h3>Skill：把做法存成技能</h3><p>做過一次的流程存成 Skill，下次一句話就能叫它照做。</p><span class="get">帶走：你的第一個 Skill</span></li>
-          <li id="m12" style="scroll-margin-top:120px"><span class="no">第 12 堂・技術</span><h3>MCP：幫它接上外部工具</h3><p>透過 MCP 讓 Agent 接上網頁、雲端檔案等外部服務，能做的事變多。</p><span class="get">帶走：一個接好的外部工具</span></li>
-          <li id="m13" style="scroll-margin-top:120px"><span class="no">第 13 堂・情境</span><h3>拆解你自己的工作</h3><p>挑一件你每週重複在做的事，拆成它做得到的步驟，標出哪幾步要你自己確認。</p></li>
-          <li id="m14" style="scroll-margin-top:120px"><span class="no">第 14 堂・情境</span><h3>讓 Agent 做你的工作</h3><p>用前面學的 Memory、Skill、Loop，把你的工作從頭跑到尾。卡住的地方講師在旁邊一起看。</p><span class="get">帶走：一個做你自己工作的 Agent 流程</span></li>
-          <li id="m15" style="scroll-margin-top:120px"><span class="no">第 15 堂・技術</span><h3>檢查與安全</h3><p>權限怎麼開、它改了什麼怎麼看、出錯怎麼退回。</p></li>
-        </ol>
       </div>
     </section>
 
     <section class="s alt" id="takeaways">
       <div class="wrap">
+        <div class="gm-spot gm-sm" data-gm="19" aria-hidden="true"></div>
         <p class="kicker rv">Takeaways</p>
-        <h2 class="rv">上完帶走的 10 樣東西</h2>
-        <p class="desc rv">十五堂裡做出來的東西，挑最常用的 10 樣。都存在你自己的電腦和帳號裡，課後直接拿來用。</p>
+        <h2 class="rv">上課帶走的 6 個實作成品</h2>
+        <p class="desc rv">每一樣都是你當天親手做出來的，存在你自己的電腦和帳號裡，課後直接拿來用。</p>
         <ol class="tk">
-          <li class="rv"><b>01</b><span>裝好、能用的 Codex</span><small>第 2 堂・技術</small></li>
-          <li class="rv"><b>02</b><span>一份任務指示範本</span><small>第 4 堂・技術</small></li>
-          <li class="rv"><b>03</b><span>一個會自己檢查重做的任務</span><small>第 5 堂・技術</small></li>
-          <li class="rv"><b>04</b><span>一份自動整理好的報表</span><small>第 7 堂・情境</small></li>
-          <li class="rv"><b>05</b><span>一頁 HTML 報告</span><small>第 8 堂・技術</small></li>
-          <li class="rv"><b>06</b><span>一份週報信範本</span><small>第 9 堂・情境</small></li>
-          <li class="rv"><b>07</b><span>你自己的 AGENTS.md</span><small>第 10 堂・技術</small></li>
-          <li class="rv"><b>08</b><span>你的第一個 Skill</span><small>第 11 堂・技術</small></li>
-          <li class="rv"><b>09</b><span>一個接好的外部工具</span><small>第 12 堂・技術</small></li>
-          <li class="rv"><b>10</b><span>一個做你自己工作的 Agent 流程</span><small>第 14 堂・情境</small></li>
+          <li class="rv"><div class="tk-top"><i class="tki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/><path d="M8 14h8"/></svg></i><b>01</b></div><h3>一個整理好的資料夾</h3><p>亂掉的檔案照你的規則分類、改名，附一張「改了什麼」清單。</p><small>第 3 堂<i class="ty c">情境</i></small></li>
+          <li class="rv"><div class="tk-top"><i class="tki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/></svg></i><b>02</b></div><h3>一份自動算好的報表</h3><p>幾個 Excel 合併、清理、算出數字和圖表；下個月換資料再跑一次。</p><small>第 4 堂<i class="ty c">情境</i></small></li>
+          <li class="rv"><div class="tk-top"><i class="tki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></i><b>03</b></div><h3>你的 CLAUDE.md</h3><p>寫好你的習慣和規定，它每次開工先讀，不用每次重講。</p><small>第 5 堂<i class="ty t">技術</i></small></li>
+          <li class="rv"><div class="tk-top"><i class="tki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><b>04</b></div><h3>你的第一個 Skill</h3><p>把一套做法存起來，下次一句話就照同樣步驟做。</p><small>第 6 堂<i class="ty t">技術</i></small></li>
+          <li class="rv"><div class="tk-top"><i class="tki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></i><b>05</b></div><h3>一頁報告網頁</h3><p>把報表做成網頁，傳連結給同事，手機打開就能看。</p><small>第 12 堂<i class="ty c">情境</i></small></li>
+          <li class="rv last"><div class="tk-top"><i class="tki"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg></i><b>06</b></div><h3>你自己的 Agent 工作流程</h3><p>你每週重複的那件工作，從頭跑到尾，每一版都存在 GitHub。</p><small>第 14 堂<i class="ty c">情境</i></small></li>
         </ol>
       </div>
     </section>
 
     <section class="s" id="tools">
       <div class="wrap">
+        <div class="gm-spot" data-gm="16" aria-hidden="true"></div>
         <p class="kicker rv">Tools</p>
-        <h2 class="rv">實作工具：Codex 為主</h2>
-        <p class="desc rv">兩個都是會在你電腦上讀檔案、跑指令的 AI Agent 工具，做法大致相同。課堂示範和練習用 Codex。</p>
+        <h2 class="rv">實作工具：Claude Cowork → Claude Code</h2>
+        <p class="desc rv">兩個都是 Anthropic 的 AI Agent 工具。上午用不用打指令的 Cowork 上手，下午走進終端機用 Claude Code，最後用 GitHub 存檔。</p>
+        <p class="level rv"><b>入門程度</b>沒用過終端機也沒關係，從第一個指令教起。這一梯只教入門，進階留給之後的梯次。</p>
         <div class="tools">
-          <div class="tool-card main rv">
-            <span class="badge">主要使用</span>
-            <h3>Codex</h3>
-            <p class="by">OpenAI</p>
-            <p>整天的示範、練習都用它。用你自己的帳號登入，課後照樣可以用。</p>
-          </div>
           <div class="tool-card rv">
-            <span class="badge">也可以</span>
+            <span class="tci"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><span class="badge">第一步・上午</span>
+            <h3>Claude Cowork</h3>
+            <p class="by">Anthropic</p>
+            <p>Claude 桌面 App 裡的 Agent 模式。你指定一個資料夾，用平常講話的方式交代任務，它會自己讀檔、整理、做出新檔案。</p>
+            <dl class="tc-dl"><div><dt>適合</dt><dd>整理文件、整理資料、做報表這類日常工作</dd></div><div><dt>課上學</dt><dd>開資料夾、交代任務、讓它記住你的習慣、存成 Skill、接上外部工具</dd></div><div><dt>對應</dt><dd>第 1–8 堂</dd></div></dl>
+            <div class="tc-links"><a href="https://claude.com/product/cowork" target="_blank" rel="noopener">官網介紹<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener">入門說明<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+          </div>
+          <div class="tool-card main rv">
+            <span class="tci"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg></span><span class="badge">第二步・下午</span>
             <h3>Claude Code</h3>
             <p class="by">Anthropic</p>
-            <p>已經在用 Claude 的人，可以用它跟著做。兩個工具不一樣的地方，課堂上會講。</p>
+            <p>在終端機裡跑的 Agent。能讀寫整個資料夾、執行指令，一輪一輪做到對；做法可以存下來，下次一句話重跑。</p>
+            <dl class="tc-dl"><div><dt>適合</dt><dd>要一再重複的流程、做網頁、接外部工具</dd></div><div><dt>課上學</dt><dd>基本指令與安裝、Loop、批次改文件、做網頁、GitHub、資安</dd></div><div><dt>對應</dt><dd>第 9–15 堂</dd></div></dl>
+            <div class="tc-links"><a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">官網介紹<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">官方文件<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
           </div>
         </div>
         <p class="note rv">上課前會寄安裝和帳號設定說明，當天直接開始做，不用在現場等安裝。</p>
@@ -642,7 +1162,7 @@
         <p class="kicker rv">Teacher</p>
         <h2 class="rv">講師</h2>
         <div class="teacher rv">
-          <img src="https://www.visualization.tw/assets/img/profile.webp" alt="講師彭其捷" width="200" height="200" loading="lazy">
+          <img src="../assets/img/profile.webp" alt="講師彭其捷" width="200" height="200" loading="lazy">
           <div>
             <h3>彭其捷 <small>Jack Peng</small></h3>
             <p class="role">知識遊牧工作室創辦人・資料視覺化與 AI 應用講師</p>
@@ -652,48 +1172,85 @@
               <li>教學 10 年以上，合作過 200 多個單位，課程與演講 300 多場；Hahow 線上課程學員 5,500 多位</li>
               <li>近年企業內訓多半在教生成式 AI 的職場應用與導入，也在 Hahow 做過 Claude Code 主題演講</li>
             </ul>
+            <div class="edu">
+              <p class="sub-h">學歷</p>
+              <ul>
+                <li><b>國立臺灣大學</b>地理環境資源學系 博士候選人（空間分析與 GIS）</li>
+                <li><b>國立交通大學</b>資訊管理研究所 碩士（資料探勘）</li>
+                <li><b>國立中正大學</b>資訊管理學系 學士（輔系經濟學系）</li>
+              </ul>
+            </div>
+            <div class="aic">
+              <p class="sub-h">開過的 AI 課（節錄）</p>
+              <ul>
+                <li>從聊天到代理<span>電光所</span></li>
+                <li>AI 輔助 Vibe Coding<span>台灣金融研訓院</span></li>
+                <li>Claude Code 主題演講<span>Hahow</span></li>
+                <li>AI 工作流：資料視覺化的魔法<span>聯發科</span></li>
+                <li>AI × PM：重新定義你的專案工作方式<span>台達電</span></li>
+                <li>AI 時代必備的數位思維生成式 AI 工作坊<span>第一金證券</span></li>
+                <li>AI 工具生產力應用工作坊<span>國泰金控</span></li>
+                <li>職場常見生成式 AI 工具應用<span>陽明交通大學</span></li>
+              </ul>
+            </div>
+            <div class="t-photos"><img src="../assets/img/talk/talk-4.webp" alt="電腦教室實作課" loading="lazy"><img src="../assets/img/talk/talk-5.webp" alt="工作坊大合照" loading="lazy"><img src="../assets/img/talk/talk-6.webp" alt="社群講座" loading="lazy"></div>
+            <div class="logos" aria-label="合作過的單位（節錄）"><img src="../assets/img/logos/mediatek.webp" alt="" loading="lazy"><img src="../assets/img/logos/cathay.webp" alt="" loading="lazy"><img src="../assets/img/logos/fubon.webp" alt="" loading="lazy"><img src="../assets/img/logos/yuantasec.webp" alt="" loading="lazy"><img src="../assets/img/logos/tabf.webp" alt="" loading="lazy"><img src="../assets/img/logos/itri.webp" alt="" loading="lazy"><img src="../assets/img/logos/iii.webp" alt="" loading="lazy"><img src="../assets/img/logos/taitra.webp" alt="" loading="lazy"><img src="../assets/img/logos/line.webp" alt="" loading="lazy"><img src="../assets/img/logos/104.webp" alt="" loading="lazy"><img src="../assets/img/logos/hahow.webp" alt="" loading="lazy"><img src="../assets/img/logos/tibame.webp" alt="" loading="lazy"><img src="../assets/img/logos/ntu.webp" alt="" loading="lazy"><img src="../assets/img/logos/nycu.webp" alt="" loading="lazy"><img src="../assets/img/logos/ccu.webp" alt="" loading="lazy"><img src="../assets/img/logos/nkust.webp" alt="" loading="lazy"></div>
             <a class="more" href="https://www.visualization.tw/" target="_blank" rel="noopener">更多介紹：visualization.tw →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="marquee" aria-label="Agent 可以幫你做的事（舉例）">
-      <div class="mq-row" id="mq1"></div>
-      <div class="mq-row" id="mq2"></div>
+    <div class="photos" aria-label="講師上課現場照片">
+      <div class="ph-row"><figure><img src="../assets/img/talk/talk-4.webp" alt="電腦教室實作課" loading="lazy"></figure><figure><img src="../assets/img/talk/talk-5.webp" alt="資料視覺化工作坊" loading="lazy"></figure><figure><img src="../assets/img/talk/talk-1.webp" alt="企業內訓" loading="lazy"></figure><figure><img src="../assets/img/talk/talk-6.webp" alt="社群講座" loading="lazy"></figure><figure><img src="../assets/img/talk/talk-3.webp" alt="政府機關分享" loading="lazy"></figure><figure><img src="../assets/img/talk/talk-2.webp" alt="經理人講座" loading="lazy"></figure><figure><img src="../assets/img/talk/talk-4.webp" aria-hidden="true" alt="電腦教室實作課" loading="lazy"></figure><figure><img src="../assets/img/talk/talk-5.webp" aria-hidden="true" alt="資料視覺化工作坊" loading="lazy"></figure><figure><img src="../assets/img/talk/talk-1.webp" aria-hidden="true" alt="企業內訓" loading="lazy"></figure><figure><img src="../assets/img/talk/talk-6.webp" aria-hidden="true" alt="社群講座" loading="lazy"></figure><figure><img src="../assets/img/talk/talk-3.webp" aria-hidden="true" alt="政府機關分享" loading="lazy"></figure><figure><img src="../assets/img/talk/talk-2.webp" aria-hidden="true" alt="經理人講座" loading="lazy"></figure></div>
+      <p class="ph-cap"><b>10 年、300 多場課</b>，這次只開一個小班。</p>
+    </div>
     </div>
 
     <section class="s alt" id="cost">
       <div class="wrap">
         <p class="kicker rv">Cost</p>
         <h2 class="rv">費用怎麼算</h2>
-        <p class="desc rv">參加這一天，整體大約 NT$5,000。我們只收報名費；算力用你自己的帳號買，錢直接付給 AI 服務商。</p>
+        <p class="desc rv">我們只收報名費；算力是 Claude 的訂閱，用你自己的帳號買，錢直接付給 Anthropic，課後帳號還是你的。</p>
         <div class="eq" id="eq">
-          <div class="term-card rv"><small>報名費</small><span class="n"><sup>NT$</sup><span data-count="2000">0</span></span><p>付給知識遊牧，錄取後轉帳。</p><span class="bar" style="background:var(--ink-2)"></span></div>
+          <div class="term-card rv"><small>報名費</small><span class="n"><sup>NT$</sup><span data-count="2500">0</span></span><p>付給知識遊牧，收到確認信後轉帳。</p><span class="bar" style="background:var(--ink-2)"></span></div>
           <div class="op rv">＋</div>
-          <div class="term-card rv"><small>自備算力</small><span class="n"><sup>約</sup><span data-count="3000">0</span></span><p>Codex（或 Claude Code）的訂閱或用量費，用你自己的帳號付；課前寄設定說明，課後帳號還是你的。</p><span class="bar" style="background:var(--b4)"></span></div>
+          <div class="term-card rv"><small>自備算力（Claude 訂閱）</small><span class="n"><sup>約</sup><span data-count="600">0</span><em class="rng">～3,000</em></span><div class="meter">
+            <div><span class="mt-n">Pro</span><span class="mt-bar"><i style="--w:20%"></i></span><span class="mt-x">1×</span></div>
+            <div class="rec"><span class="mt-n">Max</span><span class="mt-bar"><i style="--w:100%"></i></span><span class="mt-x">5×</span><em>建議</em></div>
+            <small>用量（以 Pro 為 1）</small>
+          </div><span class="bar" style="background:var(--amber, #F2A93B)"></span></div>
           <div class="op rv">＝</div>
-          <div class="term-card total rv" id="totalCard"><small>整體大約</small><span class="n"><sup>NT$</sup><span data-count="5000">0</span></span><p>報名費加上自備算力，一個人大約這個數字。</p></div>
+          <div class="term-card total rv" id="totalCard"><small>整體大約</small><span class="n"><sup>NT$</sup><span data-count="3100">0</span><em class="rng">～5,500</em></span><p>報名費加上一個月的 Claude 訂閱。</p></div>
         </div>
+        <div class="cplans rv">
+          <div class="cplan"><p class="pn">Pro</p><p class="pp">US$20<small>／月</small></p><p class="pt">約 NT$600・最低門檻</p><p class="pd">可以跟完整天，但用量少，做到一半可能要等額度恢復。</p></div>
+          <div class="cplan rec"><span class="pr">強烈建議</span><p class="pn">Max</p><p class="pp">US$100<small>／月</small></p><p class="pt">約 NT$3,000・Pro 的 5 倍用量</p><p class="pd">整天實作不用擔心額度，課後也能直接拿來做自己的工作。</p></div>
+          <div class="cplan"><p class="pn">Free</p><p class="pp">US$0</p><p class="pt">不建議</p><p class="pd">不含 Claude Code，這堂課用不到。</p></div>
+        </div>
+        <p class="plan-note rv">價格是 Anthropic 官網的美金月費，台幣為約略換算，實際以官網和刷卡金額為準。完整方案：<a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing →</a></p>
       </div>
     </section>
 
     <section class="s" id="how">
       <div class="wrap">
+        <div class="gm-spot gm-sm" data-gm="25" aria-hidden="true"></div>
         <p class="kicker rv">How</p>
         <h2 class="rv">報名流程</h2>
         <ol class="flow" id="flow">
           <span class="track" aria-hidden="true"><b></b></span>
           <li><span class="dot">1</span><div><b>留名字和 Email</b><span>30 秒填完</span></div></li>
           <li><span class="dot">2</span><div><b>收到確認信</b><span>信裡有轉帳資訊</span></div></li>
-          <li><span class="dot">3</span><div><b>轉帳，保留名額</b><span>額滿後排候補</span></div></li>
-          <li><span class="dot">4</span><div><b>收到行前準備</b><span>Codex 安裝說明、地點、時間</span></div></li>
+          <li><span class="dot">3</span><div><b>轉帳，回信告訴我</b><span>回覆確認信就完成，名額幫你保留</span></div></li>
+          <li><span class="dot">4</span><div><b>收到行前準備</b><span>Claude 安裝說明、地點、時間</span></div></li>
         </ol>
+        <p class="invoice rv"><span class="inv-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><span><b>用公司名義報名？可以開發票。</b>轉帳後回信時，附上公司抬頭和統一編號就好。</span></p>
       </div>
     </section>
 
     <section class="s alt">
       <div class="wrap">
+        <div class="gm-spot gm-sm" data-gm="1" aria-hidden="true"></div>
         <p class="kicker rv">Before You Go</p>
         <h2 class="rv">適合誰、要準備什麼</h2>
         <div class="fit">
@@ -709,7 +1266,7 @@
             <h3>當天要帶</h3>
             <ul>
               <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></i>自己的筆電（Mac、Windows 都可以）</li>
-              <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i>裝好 Codex 的帳號（約 NT$3,000 算力，課前寄說明）</li>
+              <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i>Claude 付費帳號：最低約 NT$600 的方案就能上課，但很建議用約 NT$3,000 的方案體驗看看（課前寄設定說明）</li>
               <li><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H5l-1 4z"/></svg></i>一件你想交給 Agent 的工作</li>
             </ul>
           </div>
@@ -720,14 +1277,14 @@
     <section class="final" id="final">
       <canvas id="net2" aria-hidden="true"></canvas>
       <div class="wrap">
+        <img class="fq" src="../assets/img/peng/cheer.webp" alt="" width="130" height="147" loading="lazy">
         <p class="cd-t">距離開營</p>
         <div class="count" id="count" aria-label="距離開營倒數">
           <div><b data-k="d">--</b><span>天</span></div><div><b data-k="h">--</b><span>時</span></div><div><b data-k="m">--</b><span>分</span></div><div><b data-k="s">--</b><span>秒</span></div>
         </div>
-        <div class="orbs" data-orbs aria-hidden="true"></div>
-        <p class="seat-t" data-seat-text style="margin-bottom:22px">10 人小班</p>
-        <h2 class="rv">第一梯，10 個位子</h2>
-        <p class="rv">10 人小班陪跑，一天做出你的 Agent。第一梯是體驗班，上完會看大家的回饋，再決定第二梯什麼時候開。</p>
+        <p class="seat-t" data-seat-text style="margin-bottom:22px">名額有限，額滿為止</p>
+        <h2 class="rv">第一梯報名中</h2>
+        <p class="rv">小班制，講師全天陪跑，一天做出你的 Agent。第一梯是體驗班，上完會看大家的回饋，再決定第二梯什麼時候開。</p>
         <a class="btn btn-glow mag rv" href="../forms/ai-agent-camp.html">報名第一梯
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         <p class="privacy">報名只收名字和 Email，只有知識遊牧工作人員看得到，不會提供給第三方。</p>
@@ -742,7 +1299,23 @@
     </div>
   </footer>
 
+
+  <dialog class="fee-dlg" id="feeDlg" aria-labelledby="feeDlgT">
+    <button type="button" class="fd-x" id="feeX" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="fd-k">✻ 上課要自備</p>
+    <h3 id="feeDlgT">一個 Claude 付費帳號</h3>
+    <p class="fd-d">上課用的是你自己的帳號，錢直接付給 Anthropic，課後帳號還是你的，回家可以繼續做。</p>
+    <div class="fd-plans">
+      <div><b>Pro</b><span>US$20／月・約 NT$600</span><p>最低門檻，可以跟完整天；用量少，做到一半可能要等額度恢復。</p></div>
+      <div class="rec"><em>建議</em><b>Max</b><span>US$100／月・約 NT$3,000</span><p>Pro 的 5 倍用量，整天實作不用擔心額度，課後也夠你做自己的工作。</p></div>
+    </div>
+    <p class="fd-n">免費版不含 Claude Code，這堂課用不到。台幣是約略換算，實際以官網為準。</p>
+    <div class="fd-a"><a href="https://claude.com/pricing" target="_blank" rel="noopener">看官網方案 ↗</a><a href="#cost" id="feeGo">費用細節 ↓</a></div>
+  </dialog>
   <script type="module">
+    import { globe, globeFace } from '../assets/mascot/globe.js';
+    document.getElementById('navNomi').innerHTML = globeFace({ decorative: true });
+    document.querySelectorAll('[data-gm]').forEach(el => { el.innerHTML = globe(+el.dataset.gm, { decorative: true }); });
     import { CAMP, getEvent } from '../assets/portal-core.js';
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -778,11 +1351,11 @@
         }
         for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
           const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < LINK) { ctx.strokeStyle = `rgba(156,195,216,${(1 - d / LINK) * .35})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+          if (d < LINK) { ctx.strokeStyle = `rgba(240,184,159,${(1 - d / LINK) * .3})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
         }
         for (const p of nodes) {
           const near = Math.hypot(mouse.x - p.x, mouse.y - p.y) < 180;
-          ctx.fillStyle = near ? 'rgba(127,209,166,.95)' : 'rgba(255,255,255,.7)';
+          ctx.fillStyle = near ? 'rgba(217,119,87,.95)' : 'rgba(255,255,255,.6)';
           ctx.beginPath(); ctx.arc(p.x, p.y, near ? p.r + 1.2 : p.r, 0, 7); ctx.fill();
         }
         if (Math.random() < .06 && nodes.length > 2) {
@@ -793,7 +1366,7 @@
         pulses = pulses.filter((q) => q.t <= 1);
         for (const q of pulses) {
           q.t += .025; const x = q.a.x + (q.b.x - q.a.x) * q.t, y = q.a.y + (q.b.y - q.a.y) * q.t;
-          const g = ctx.createRadialGradient(x, y, 0, x, y, 10); g.addColorStop(0, 'rgba(127,209,166,.95)'); g.addColorStop(1, 'rgba(127,209,166,0)');
+          const g = ctx.createRadialGradient(x, y, 0, x, y, 10); g.addColorStop(0, 'rgba(217,119,87,.95)'); g.addColorStop(1, 'rgba(217,119,87,0)');
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 10, 0, 7); ctx.fill();
         }
         if (run) raf = requestAnimationFrame(frame);
@@ -824,30 +1397,67 @@
     ];
     const body = $('#termBody');
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-    async function typeLoop() {
-      for (;;) {
-        body.innerHTML = '<div class="l dim">$ codex "整理這週的報名名單"</div>';
-        await sleep(700);
-        for (const [t, txt] of SCRIPT) {
-          $$('#loopbar b').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
-          const line = document.createElement('div'); line.className = `l ${t}`; body.appendChild(line);
-          const plain = txt.replace(/<[^>]+>/g, '');
-          const caret = '<span class="caret"></span>';
-          for (let i = 1; i <= plain.length; i++) {
-            /* 打字時用純文字，打完再換成有顏色的版本 */
-            line.innerHTML = plain.slice(0, i).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) + caret;
-            await sleep(RM ? 0 : 22);
-          }
-          line.innerHTML = txt;
-          if (t === 'ok' && !RM) popCard(txt.replace(/^看結果：|^完成 ✓\s*/, '').replace(/<[^>]+>/g, ''));
-          while (body.scrollHeight > body.clientHeight && body.children.length > 1) body.firstElementChild.remove();
-          await sleep(RM ? 0 : (t === 'ok' ? 650 : 380));
+    let gen = 0;
+    const alive = (my) => my === gen;
+    async function wait(ms, my) { await sleep(RM ? 0 : ms); return alive(my); }
+    async function runCode(my) {
+      body.innerHTML = '<div class="l dim">&gt; 整理這週的報名名單，寄確認信給新報名的人</div>';
+      $('#ccStatus').classList.remove('done'); $('#ccSpin').textContent = '✻';
+      if (!await wait(700, my)) return;
+      for (const [t, txt] of SCRIPT) {
+        $$('#loopbar b').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+        $('#ccVerb').textContent = { goal: '讀懂任務…', plan: '思考中…', act: '動手做…', ok: '檢查結果…' }[t];
+        const line = document.createElement('div'); line.className = `l ${t}`; body.appendChild(line);
+        const plain = txt.replace(/<[^>]+>/g, '');
+        for (let i = 1; i <= plain.length; i++) {
+          line.innerHTML = plain.slice(0, i).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) + '<span class="caret"></span>';
+          if (!await wait(22, my)) return;
         }
-        $$('#loopbar b').forEach((b) => b.classList.remove('on'));
-        await sleep(2600);
+        line.innerHTML = txt;
+        if (t === 'ok' && !RM) popCard(txt.replace(/^看結果：|^完成 ✓\s*/, '').replace(/<[^>]+>/g, ''));
+        while (body.scrollHeight > body.clientHeight && body.children.length > 1) body.firstElementChild.remove();
+        if (!await wait(t === 'ok' ? 650 : 380, my)) return;
+      }
+      $$('#loopbar b').forEach((b) => b.classList.remove('on'));
+      $('#ccStatus').classList.add('done'); $('#ccSpin').textContent = '✓'; $('#ccVerb').textContent = '完成，等你看過';
+      await wait(2600, my);
+    }
+    const CW_STEPS = ['讀資料夾裡的 12 個檔案', '找出還沒寄確認信的 3 個人', '整理成一份新名單', '寫好 3 封確認信草稿'];
+    async function runCowork(my) {
+      const m = $('#cwMain');
+      m.innerHTML = '<div class="cw-you">幫我整理這週的報名名單，寄確認信給新報名的人</div>';
+      if (!await wait(900, my)) return;
+      const card = document.createElement('div'); card.className = 'cw-card';
+      card.innerHTML = '<p class="cw-ct"><i class="cc-spin">✻</i> Claude 正在做</p><ol>' + CW_STEPS.map((x) => `<li>${x}</li>`).join('') + '</ol>';
+      m.appendChild(card);
+      const lis = $$('li', card);
+      for (const li of lis) {
+        li.classList.add('doing');
+        if (!await wait(900, my)) return;
+        li.classList.remove('doing'); li.classList.add('ok');
+      }
+      $('.cw-ct', card).innerHTML = '<i>✓</i> 做完了，檔案放回「報名資料」';
+      const out = document.createElement('div'); out.className = 'cw-out';
+      out.innerHTML = '<span><b>XLSX</b>報名名單_整理.xlsx</span><span><b>DOCX</b>確認信草稿 ×3</span>';
+      m.appendChild(out);
+      if (!RM) popCard('3 封草稿完成，你看過再寄');
+      await wait(3000, my);
+    }
+    const MODES = { cowork: ['Claude 桌面 App — Cowork', '#paneCw', runCowork], code: ['終端機 — Claude Code', '#paneCc', runCode] };
+    async function play(mode) {
+      const my = ++gen;
+      for (;;) {
+        const [title, pane, run] = MODES[mode];
+        $('#termTitle').textContent = title;
+        $$('.modes button').forEach((b) => { const on = b.dataset.mode === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+        $$('.pane').forEach((x) => x.classList.toggle('on', x === $(pane)));
+        await run(my);
+        if (!alive(my)) return;
+        mode = mode === 'cowork' ? 'code' : 'cowork';
       }
     }
-    const POS = [{ left: '-64px', bottom: '14%' }, { right: '-40px', top: '-22px' }, { left: '18%', bottom: '-26px' }, { right: '-52px', bottom: '22%' }];
+    $$('.modes button').forEach((b) => b.addEventListener('click', () => play(b.dataset.mode)));
+    const POS = [{ right: '-28px', top: '-24px' }, { right: '-10px', bottom: '-24px' }];
     let pi = 0;
     function popCard(text) {
       const el = document.createElement('div'); el.className = 'pop';
@@ -855,7 +1465,7 @@
       Object.assign(el.style, POS[pi++ % POS.length]);
       $('#termWrap').appendChild(el); setTimeout(() => el.remove(), 3300);
     }
-    typeLoop();
+    play('cowork');
 
     /* ── 倒數（台灣時間 1/16 00:00 開營日） */
     const target = new Date('2027-01-16T00:00:00+08:00').getTime();
@@ -872,9 +1482,9 @@
 
     /* ── 名額（活動文件上只有數字，看不到是誰） */
     function seats(cap, taken) {
-      $$('[data-orbs]').forEach((el) => { el.innerHTML = Array.from({ length: cap }, (_, i) => `<i class="${i < taken ? 'on' : i === taken ? 'next' : ''}"></i>`).join(''); });
+      /* 不顯示剩幾位，只分「還能報」和「額滿轉候補」 */
       const left = Math.max(0, cap - taken);
-      $$('[data-seat-text]').forEach((el) => { el.textContent = left ? `${cap} 人小班，還有 ${left} 個位子` : `${cap} 個位子已滿，現在報名會排候補`; });
+      $$('[data-seat-text]').forEach((el) => { el.textContent = left ? '名額有限，額滿為止' : '已額滿，現在報名會排候補'; });
     }
     seats(CAMP.capacity, 0);
     getEvent(CAMP.id).then((ev) => {
@@ -898,40 +1508,57 @@
     $$('.rv').forEach((el, i) => { el.style.transitionDelay = `${(i % 5) * 90}ms`; io.observe(el); });
 
     /* ── 課綱：釘住的畫面，往下捲一點就換下一堂 */
-    const LESSONS = [{"t": "Agent 是什麼", "ty": "技術", "d": "聊天 AI 只回答問題，Agent 會自己開檔案、改檔案。先看講師用 Codex 現場做一次。", "g": null, "p": 0, "s": "Agent 是什麼"}, {"t": "安裝 Codex", "ty": "技術", "d": "在自己的筆電裝好 Codex，用自己的帳號登入。已經在用 Claude Code 的人，可以用它跟著做。", "g": "裝好、能用的 Codex", "p": 0, "s": "安裝 Codex"}, {"t": "第一個任務：整理亂掉的資料夾", "ty": "情境", "d": "帶一個亂掉的資料夾來，讓它照你的規則重新命名、分類。", "g": null, "p": 0, "s": "整理亂掉的資料夾"}, {"t": "Prompt：把任務講清楚", "ty": "技術", "d": "目標、範圍、完成的樣子要寫清楚。同一件事換個講法，結果差很多。", "g": "一份任務指示範本", "p": 0, "s": "Prompt：把任務講清楚"}, {"t": "Loop：想、做、看結果、再做", "ty": "技術", "d": "Agent 是一輪一輪跑的。學會讓它自己檢查結果，不對就再改一次，改到對為止。", "g": "一個會自己檢查重做的任務", "p": 0, "s": "Loop：做到對為止"}, {"t": "一次改幾十份文件", "ty": "情境", "d": "同一個地方要改幾十次，交給它一次改完，改完再逐份比對。", "g": null, "p": 1, "s": "一次改幾十份文件"}, {"t": "Excel／CSV 變報表", "ty": "情境", "d": "讓它讀 Excel 或 CSV，合併、清理、算出你要的數字，整理成一份報表。", "g": "一份自動整理好的報表", "p": 1, "s": "Excel 變報表"}, {"t": "HTML：讓結果變成網頁", "ty": "技術", "d": "看懂網頁的基本結構，請它把報表做成網頁，再照你的意思改版面。", "g": "一頁 HTML 報告", "p": 1, "s": "HTML：結果變網頁"}, {"t": "會議記錄變週報信", "ty": "情境", "d": "讀一堆會議筆記，整理成固定格式的週報信草稿。", "g": "一份週報信範本", "p": 1, "s": "會議記錄變週報信"}, {"t": "Memory：讓它記得你", "ty": "技術", "d": "把你的習慣和規定寫進 AGENTS.md，下次開工它會先讀，不用每次重講。", "g": "你自己的 AGENTS.md", "p": 2, "s": "Memory：讓它記得你"}, {"t": "Skill：把做法存成技能", "ty": "技術", "d": "做過一次的流程存成 Skill，下次一句話就能叫它照做。", "g": "你的第一個 Skill", "p": 2, "s": "Skill：存成技能"}, {"t": "MCP：幫它接上外部工具", "ty": "技術", "d": "透過 MCP 讓 Agent 接上網頁、雲端檔案等外部服務，能做的事變多。", "g": "一個接好的外部工具", "p": 2, "s": "MCP：接上外部工具"}, {"t": "拆解你自己的工作", "ty": "情境", "d": "挑一件你每週重複在做的事，拆成它做得到的步驟，標出哪幾步要你自己確認。", "g": null, "p": 3, "s": "拆解你自己的工作"}, {"t": "讓 Agent 做你的工作", "ty": "情境", "d": "用前面學的 Memory、Skill、Loop，把你的工作從頭跑到尾。卡住的地方講師在旁邊一起看。", "g": "一個做你自己工作的 Agent 流程", "p": 3, "s": "讓 Agent 做你的工作"}, {"t": "檢查與安全", "ty": "技術", "d": "權限怎麼開、它改了什麼怎麼看、出錯怎麼退回。", "g": null, "p": 3, "s": "檢查與安全"}];
-    const PARTS = ["第一部・入門", "第二部・日常工作", "第三部・記憶與技能", "第四部・做你自己的工作"];
+    const SAY = [["", "先看我做一次，你就知道差在哪。"], ["", "先從不用打指令的 Cowork 開始。"], ["", "帶你最亂的資料夾來就對了。"], ["", "數字我們一起對一遍。"], ["", "寫一次，它就記得。"], ["", "做過一次的事，存起來。"], ["", "接上工具，能做的事更多。"], ["", "開完會，週報草稿就有了。"], ["", "五個指令加一次安裝，就能開始。"], ["", "錯了沒關係，讓它再跑一輪。"], ["", "三十份，一次改完。"], ["", "做成網頁，傳連結就好。"], ["", "有存檔，改壞了也不怕。"], ["", "從頭跑到尾，你的第一個 Agent。"], ["", "看過再送出，用得安心。"]];
+    const QIMG = '../assets/img/peng/';
+    const LESSONS = [{"t": "Agent：會自己動手的 AI", "ty": "技術", "d": "聊天 AI 只回答問題，Agent 會自己開檔案、改檔案。先看講師用 Claude Cowork 現場做一次。", "g": null, "p": 0, "s": "Agent：會自己動手的 AI"}, {"t": "Cowork：在桌面交代工作", "ty": "技術", "d": "在 Claude 桌面 App 打開 Cowork，指定一個資料夾、交代一件事，看它自己動手。這一段完全不用打指令。", "g": null, "p": 0, "s": "Cowork：在桌面交代工作"}, {"t": "實作：整理亂掉的資料夾", "ty": "情境", "d": "帶一個亂掉的資料夾來，讓它照你的規則重新命名、分類。", "g": "一個整理好的資料夾", "p": 0, "s": "實作：整理亂掉的資料夾"}, {"t": "實作：Excel 變報表", "ty": "情境", "d": "讓它讀 Excel 或 CSV，合併、清理、算出你要的數字，整理成一份報表。", "g": "一份自動算好的報表", "p": 0, "s": "實作：Excel 變報表"}, {"t": "Memory：讓它記得你", "ty": "技術", "d": "把你的習慣和規定寫進 CLAUDE.md，下次開工它會先讀，不用每次重講。", "g": "你的 CLAUDE.md", "p": 1, "s": "Memory：讓它記得你"}, {"t": "Skill：存成技能", "ty": "技術", "d": "做過一次的流程存成 Skill，下次一句話就能叫它照做。", "g": "你的第一個 Skill", "p": 1, "s": "Skill：存成技能"}, {"t": "MCP：接上外部工具", "ty": "技術", "d": "透過 MCP 讓 Agent 接上網頁、雲端檔案等外部服務，能做的事變多。", "g": null, "p": 1, "s": "MCP：接上外部工具"}, {"t": "實作：會議記錄變週報信", "s": "實作：會議記錄變週報信", "ty": "情境", "d": "把一週的會議記錄交給它，用剛存好的 Skill 抓重點，寫成一封週報信草稿。", "p": 1, "g": null}, {"t": "終端機：指令與安裝", "s": "終端機：指令與安裝", "ty": "技術", "d": "打開終端機，學 cd、ls 幾個基本指令，再裝好 Claude Code、用自己的帳號登入。", "p": 2, "g": null}, {"t": "Loop：做到對為止", "ty": "技術", "d": "Agent 是一輪一輪跑的。學會讓它自己檢查結果，不對就再改一次，改到對為止。", "g": null, "p": 2, "s": "Loop：做到對為止"}, {"t": "實作：一次改幾十份文件", "s": "實作：一次改幾十份文件", "ty": "情境", "d": "三十份合約或講義要改同一個地方？交代一次，讓它一份一份改完、自己檢查。", "p": 2, "g": null}, {"t": "實作：報表變網頁", "s": "實作：報表變網頁", "ty": "情境", "d": "請它把報表做成網頁，再照你的意思改版面；傳連結給同事，打開就能看。", "p": 2, "g": "一頁報告網頁"}, {"t": "GitHub：存檔與分享", "ty": "技術", "d": "用 GitHub 存下每一個版本，改壞了可以回到上一版；做好的網頁也能放上去給別人看。", "g": null, "p": 3, "s": "GitHub：存檔與分享"}, {"t": "實作：讓 Agent 做你的工作", "ty": "情境", "d": "挑一件你每週重複在做的事，用前面學的 Memory、Skill、Loop 從頭跑到尾。講師在旁邊陪你調到能用為止。", "g": "你自己的 Agent 工作流程", "p": 3, "s": "實作：讓 Agent 做你的工作"}, {"t": "資安：權限與檢查", "ty": "技術", "d": "權限怎麼開、它改了什麼怎麼看、出錯怎麼退回。", "g": null, "p": 3, "s": "資安：權限與檢查"}];
+    const PARTS = ["第一部・從 Claude Cowork 開始", "第二部・記憶與技能", "第三部・走進終端機", "第四部・GitHub 與資安"];
+    const DEMO = [["「幫我把這週的報名整理好」", "自己開檔案、讀資料、寫結果", "檔案真的改好了，不只是一段回答"], ["在 Cowork 選一個資料夾，打一句話", "讀資料夾裡的檔案，動手整理", "結果直接存回你的資料夾"], ["「照日期和類型分好，順便改名」", "讀 24 個檔案、分類、重新命名", "乾淨的資料夾＋一張「改了什麼」清單"], ["「把三個月的 Excel 合併，算出總數」", "讀檔、清理、合併、計算", "一份報表，附圖表"], ["把你的習慣寫進 CLAUDE.md", "每次開工先讀這一份", "不用每次重講規定"], ["「把剛剛的流程存成 Skill」", "把步驟寫成一份技能檔", "下次一句話就照做"], ["接上雲端硬碟、瀏覽器這類工具", "透過 MCP 讀寫外部服務", "能做的事不只在你的電腦裡"], ["「用週報 Skill 整理這週的會議」", "讀記錄、抓重點、套週報格式", "一封寫好的週報信草稿"], ["打 cd 進資料夾，再打 claude", "登入你的帳號，開始對話", "終端機裡有一個能動手的 Agent"], ["「做完自己檢查一遍」", "做 → 看結果 → 不對再改", "改到對了才交給你"], ["「這 30 份文件的日期都改成明年」", "一份一份打開、修改、存檔", "30 份改好的文件＋修改清單"], ["「把這份報表做成網頁」", "寫 HTML、排版、畫圖表", "一個連結，打開就能看"], ["「幫我存一版」", "記下這一版、推上 GitHub", "改壞了能回去，也能分享給別人"], ["挑一件你每週重複的工作", "用 Memory、Skill、Loop 從頭跑一遍", "你自己的 Agent 工作流程"], ["「改之前先給我看」", "列出要改的地方，等你同意", "每一步都看得到，出錯能退回"]];
     const pin = $('#pin');
     let cur = -1;
+    /* 版面只建一次，之後只換字 */
+    $('#lsBody').innerHTML = '<span class="no"><span id="lsNo"></span><i class="ty" id="lsTy"></i></span><h3 id="lsT"></h3><p id="lsD"></p><span class="get" id="lsG"></span>';
+    $('#lbList').innerHTML = PARTS.map((pt, k) => `<div class="lb-g"><p>${pt}</p><div>${LESSONS.map((x, j) => x.p === k
+      ? `<button type="button" data-i="${j}"><b>${String(j + 1).padStart(2, '0')}</b>${x.s}<i class="${x.ty === '技術' ? 't' : 'c'}"></i></button>` : '').join('')}</div></div>`).join('');
+    const btns = $$('#lbList button'), scenes = $$('.scene'), caps = $$('#stageCap i'), stepEls = $$('#lbSteps span');
+    const soft = (el) => el.animate([{ opacity: .4, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' });
     function showLesson(i) {
-      if (i === cur) return; cur = i;
+      i = Math.max(0, Math.min(LESSONS.length - 1, i));
+      if (i === cur) return;
+      const prev = cur; cur = i;
       const l = LESSONS[i];
       $('#lsPart').textContent = PARTS[l.p];
-      const b = $('#lsBody');
-      b.innerHTML = `<span class="no">第 ${String(i + 1).padStart(2, '0')} 堂 / 15<i class="ty ${l.ty === '技術' ? 't' : 'c'}">${l.ty}</i></span><h3>${l.t}</h3><p>${l.d}</p>` + (l.g ? `<span class="get">帶走：${l.g}</span>` : '');
-      b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap');
-      $('#lsList').innerHTML = LESSONS.map((x, j) => x.p !== l.p ? '' : `<li class="${j === i ? 'on' : j < i ? 'done' : ''}"><b>${String(j + 1).padStart(2, '0')}</b>${x.s}</li>`).join('');
-      $$('.scene').forEach((s) => s.classList.toggle('on', Number(s.dataset.i) === l.p));
-      $$('#stageCap i').forEach((c, j) => c.classList.toggle('done', j <= i));
+      $('#lsNo').textContent = `第 ${String(i + 1).padStart(2, '0')} 堂 / 15`;
+      const ty = $('#lsTy'); ty.textContent = l.ty; ty.className = 'ty ' + (l.ty === '技術' ? 't' : 'c');
+      $('#lsT').textContent = l.t; $('#lsD').textContent = l.d;
+      const g = $('#lsG'); g.textContent = l.g ? `帶走：${l.g}` : ''; g.style.display = l.g ? '' : 'none';
+      $('#sb').textContent = SAY[i][1];
+      stepEls.forEach((el, k) => { el.textContent = DEMO[i][k]; });
+      btns.forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+      scenes.forEach((sc) => sc.classList.toggle('on', Number(sc.dataset.i) === i));
+      caps.forEach((c, j) => c.classList.toggle('done', j <= i));
       $('#stageNo').textContent = String(i + 1).padStart(2, '0');
+      $('#lbCount').textContent = `${i + 1} / ${LESSONS.length}`;
+      $('#lbPrev').disabled = i === 0; $('#lbNext').disabled = i === LESSONS.length - 1;
+      /* 手機：選到的那一堂捲進橫向清單的視野 */
+      const b = btns[i], list = $('#lbList');
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: b.offsetLeft - list.clientWidth / 2 + b.offsetWidth / 2, behavior: RM ? 'auto' : 'smooth' });
+      if (prev >= 0 && !RM) [$('#lsT'), $('#lsD'), $('#sb'), ...stepEls].forEach(soft);
     }
-    function pinStep() {
-      const total = pin.offsetHeight - innerHeight;
-      const prog = Math.min(.9999, Math.max(0, -pin.getBoundingClientRect().top / total));
-      showLesson(Math.floor(prog * LESSONS.length));
-    }
-    addEventListener('scroll', pinStep, { passive: true }); pinStep();
+    btns.forEach((b) => b.addEventListener('click', () => showLesson(Number(b.dataset.i))));
+    $('#lbPrev').addEventListener('click', () => showLesson(cur - 1));
+    $('#lbNext').addEventListener('click', () => showLesson(cur + 1));
+    $('#lbList').addEventListener('keydown', (e) => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); showLesson(cur + d); btns[cur].focus(); }
+    });
+    showLesson(0);
     $$('[data-go]').forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault();
-      if (getComputedStyle(pin).display === 'none') { $(`#m${Number(a.dataset.go) + 1}`).scrollIntoView({ behavior: 'smooth' }); return; }
-      const i = Number(a.dataset.go), total = pin.offsetHeight - innerHeight;
-      const top = pin.getBoundingClientRect().top + scrollY + (i + .5) / LESSONS.length * total;
-      scrollTo({ top, behavior: Math.abs(top - scrollY) > 4000 ? 'auto' : 'smooth' });
+      showLesson(Number(a.dataset.go));
+      $('.lb').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
     }));
 
-    /* ── 跑馬燈（舉例，不代表一定串得到哪個服務） */
-    const ACTS = [['讀檔案', 'read_file'], ['搜網頁', 'search'], ['寫信草稿', 'draft_email'], ['整理表格', 'sheet'], ['做摘要', 'summarize'], ['比對資料', 'diff'], ['查行事曆', 'calendar'], ['填表單', 'form'], ['產生報告', 'report'], ['分類待辦', 'triage']];
-    const chips = (arr) => [...arr, ...arr].map(([a, c]) => `<span class="chip">${a}<code>${c}()</code></span>`).join('');
-    $('#mq1').innerHTML = chips(ACTS); $('#mq2').innerHTML = chips([...ACTS].reverse());
+
 
     /* ── 捲動：頂部進度條、導覽變白、流程線畫出來 */
     const nav = $('#nav'), prog = $('#progress'), flow = $('#flow');
@@ -977,6 +1604,13 @@
       };
       addEventListener('scroll', spy, { passive: true }); spy();
     }
+
+    /* 訂閱說明視窗 */
+    const fd = $('#feeDlg');
+    $('#feeBtn').addEventListener('click', () => fd.showModal());
+    $('#feeX').addEventListener('click', () => fd.close());
+    $('#feeGo').addEventListener('click', () => fd.close());
+    fd.addEventListener('click', (e) => { if (e.target === fd) fd.close(); });
   </script>
 </body>
 </html>

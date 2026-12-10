@@ -234,6 +234,8 @@
       /* 深底換白色版 */
       filter: brightness(0) invert(1) drop-shadow(0 12px 32px rgba(0, 0, 0, 0.35));
     }
+    /* 吉祥物「地球小旅人」14 環島（assets/mascot/globe.js） */
+    .hero-gm { width: clamp(170px, 24vw, 236px); margin: calc(-1 * var(--sp-4)) auto var(--sp-3); filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .3)); }
     .hero-eyebrow {
       font-family: var(--font-mono);
       font-size: 12px;
@@ -465,6 +467,7 @@
     .footer-links a:hover { color: #fff; }
     footer a:focus-visible { outline-color: #fff; }
   </style>
+  <link rel="stylesheet" href="assets/mascot/globe.css">
 </head>
 <body>
 
@@ -490,7 +493,7 @@
   <!-- ───────── Hero ───────── -->
   <div class="hero">
     <div class="container hero-inner">
-      <img src="assets/logo/square-logo.png" alt="" class="hero-logo" width="72" height="72">
+      <div class="hero-gm gm-hover" id="heroGm" aria-hidden="true"></div>
       <p class="hero-eyebrow">Events · Workshops · Community</p>
       <h1>把學習，帶上路。</h1>
       <p class="hero-sub">
@@ -628,6 +631,8 @@
 
   <!-- 活動卡片從資料庫讀（後台 admin/ 編輯）；讀不到時保留上面寫死的那份 -->
   <script type="module">
+    import { globe } from './assets/mascot/globe.js';
+    document.getElementById('heroGm').innerHTML = globe(14, { decorative: true });
     import { listEvents, EVENT_STATUS, safeLink } from './assets/portal-core.js';
     const ST = Object.fromEntries(EVENT_STATUS.map((s) => [s.k, s]));
     const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -637,8 +642,8 @@
       arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
     };
     ICON.seat = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
-    /* 名額只有數字（後台算好寫回活動文件），看不到是誰 */
-    const seatText = (e) => { const left = Math.max(0, e.capacity - (e.seatsTaken || 0)); return left ? `名額：${e.capacity} 人，還有 ${left} 位` : `名額：${e.capacity} 人已滿，可報名候補`; };
+    /* 不顯示人數與剩幾位，只分「名額有限」和「已額滿」 */
+    const seatText = (e) => { const left = Math.max(0, e.capacity - (e.seatsTaken || 0)); return left ? '名額有限，額滿為止' : '已額滿，可報名候補'; };
     const statusClass = { upcoming: 'is-pending', ended: 'is-ended', full: 'is-ended' };
     function card(e) {
       const st = ST[e.status] || ST.upcoming;

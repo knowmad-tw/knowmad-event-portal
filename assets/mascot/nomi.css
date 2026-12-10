@@ -1,0 +1,33 @@
+/* 知識遊牧吉祥物（暫名 Nomi）動畫 — 週期照家族：漂浮 4.5s、眨眼 4.2s、星光 2.6s、翅膀 1.8s */
+.nomi { display: block; width: 100%; height: auto; overflow: visible; }
+.nomi .nm-plane { transform-box: fill-box; transform-origin: center; animation: nm-bob 4.5s ease-in-out infinite; }
+@keyframes nm-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(-1.5deg); } }
+.nomi .xjm-eyes { transform-box: fill-box; transform-origin: center; animation: nm-blink 4.2s infinite; }
+@keyframes nm-blink { 0%, 91%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } 97% { transform: scaleY(1); } }
+.nomi .xjm-star { transform-box: fill-box; transform-origin: center; animation: nm-twinkle 2.6s ease-in-out infinite; }
+.nomi .xjm-star--2 { animation-delay: 1.3s; }
+@keyframes nm-twinkle { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(1.28) rotate(14deg); opacity: .72; } }
+.nomi .nm-wing-l { transform-box: fill-box; transform-origin: 100% 40%; animation: nm-flap-l 1.8s ease-in-out infinite; }
+.nomi .nm-wing-r { transform-box: fill-box; transform-origin: 0% 40%; animation: nm-flap-r 1.8s ease-in-out infinite; }
+@keyframes nm-flap-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-9deg); } }
+@keyframes nm-flap-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(9deg); } }
+.nomi .nm-scarf { transform-box: fill-box; transform-origin: 100% 20%; animation: nm-sway 2.4s ease-in-out infinite; }
+@keyframes nm-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(7deg); } }
+.nomi .nm-caret { animation: nm-caret 1s steps(1) infinite; }
+@keyframes nm-caret { 50% { opacity: 0; } }
+
+/* hover 起飛：外層容器加 .nm-hover。跳起來、翅膀拍快。彩蛋用進場緩動、超過 800ms */
+.nm-hover:hover .nomi .nm-plane { animation: nm-hop 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+.nm-hover:hover .nomi .nm-wing-l, .nm-hover:hover .nomi .nm-wing-r { animation-duration: .35s; }
+@keyframes nm-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  14% { transform: translateY(2%) scale(1.06, .92); }
+  45% { transform: translateY(-16%) scale(.97, 1.04) rotate(-4deg); }
+  80% { transform: translateY(0) scale(1.03, .97); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nomi .nm-plane, .nomi .xjm-eyes, .nomi .xjm-star, .nomi .nm-wing-l, .nomi .nm-wing-r, .nomi .nm-scarf, .nomi .nm-caret,
+  .nm-hover:hover .nomi .nm-plane { animation: none !important; }
+}

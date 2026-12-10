@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>吉祥物十個概念 · 知識遊牧工作室</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700;900&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #233363; --b3: #52618E; --b4: #6A9BB7; --text: #202220; --muted: #5a5a5a; --line: #dcdfe3; --paper: #F7F5F0; --font: Roboto, "Noto Sans TC", sans-serif; --mono: "DM Mono", monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.7 var(--font); color: var(--text); background: var(--paper); -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 24px 72px; }
+    .eyebrow { font: 500 12px var(--mono); letter-spacing: 2.5px; color: var(--b3); }
+    h1 { margin: 8px 0 0; font-size: 42px; font-weight: 900; color: var(--primary); line-height: 1.25; }
+    .lede { margin: 10px 0 0; color: var(--muted); font-size: 17px; max-width: 760px; }
+    .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 36px; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 12px 12px 16px; transition: transform .3s cubic-bezier(.2,0,0,1), box-shadow .3s cubic-bezier(.2,0,0,1); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(35,51,99,.1); }
+    .card .no { position: absolute; top: 12px; left: 14px; font: 500 13px var(--mono); color: var(--b4); }
+    .card svg { display: block; width: 100%; height: auto; }
+    .card h2 { margin: 6px 4px 0; font-size: 18px; font-weight: 900; color: var(--primary); }
+    .card p { margin: 4px 4px 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .card dl { margin: 10px 4px 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font-size: 13px; }
+    .card dt { color: var(--b4); font-weight: 700; } .card dd { margin: 0; color: var(--text); }
+    .note { margin-top: 28px; font-size: 14px; color: var(--muted); }
+    /* 會動的小地方：螺旋槳轉、眨眼、星光 */
+    .spin { transform-box: fill-box; transform-origin: center; animation: spin 0.5s linear infinite; }
+    @keyframes spin { 0% { transform: scaleX(1); } 50% { transform: scaleX(.15); } 100% { transform: scaleX(1); } }
+    .spinY { transform-box: fill-box; transform-origin: center; animation: spinY 0.5s linear infinite; }
+    @keyframes spinY { 0% { transform: scaleY(1); } 50% { transform: scaleY(.15); } 100% { transform: scaleY(1); } }
+    .blink { transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite; }
+    @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.08); } }
+    .tw { transform-box: fill-box; transform-origin: center; animation: tw 2.6s ease-in-out infinite; }
+    @keyframes tw { 50% { transform: scale(1.3) rotate(14deg); opacity: .7; } }
+    .bob { animation: bob 4.5s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-5px); } }
+    @media (prefers-reduced-motion: reduce) { .spin, .spinY, .blink, .tw, .bob { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="eyebrow">KNOWMAD MASCOT · 十個概念 · 2026-12-10</span>
+    <h1>吉祥物：十個不同的方向</h1>
+    <p class="lede">每個都是不同的生物或東西，各自用一種方式講「飛」和「學」。線稿、配色沿用公司人物的規範，所以挑哪一個都能接著發展。先挑 1–3 個喜歡的，告訴我號碼，我再往下做。</p>
+    <div class="grid" id="grid"></div>
+    <p class="note">每張只出正面的第一張圖；選定後再補表情、配件、三視角。</p>
+  </div>
+
+  <script type="module">
+    const INK = '#2A3C48', BLUE = '#4A9CBF', GREEN = '#30BA9A', LENS = '#EAF3F7', BLUSH = '#F6AF9E', CREAM = '#F7F3E8', NAVY = '#1F2E38';
+    const SHADOW = '<ellipse cx="132" cy="203" rx="66" ry="7" fill="#2A3C48" opacity="0.08"/>';
+    const S = (w) => `stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+    const star = (cx, cy, s, fill = GREEN) => `<path class="tw" d="M${cx} ${cy - s}Q${cx} ${cy} ${cx + s} ${cy}Q${cx} ${cy} ${cx} ${cy + s}Q${cx} ${cy} ${cx - s} ${cy}Q${cx} ${cy} ${cx} ${cy - s}Z" fill="${fill}"/>`;
+    const eye = (x, y, k = 1) => `<ellipse cx="${x}" cy="${y}" rx="${5.6 * k}" ry="${6.6 * k}" fill="${INK}"/><circle cx="${x + 2 * k}" cy="${y - 2.4 * k}" r="${2.2 * k}" fill="#fff"/><circle cx="${x - 1.8 * k}" cy="${y + 2.3 * k}" r="${k}" fill="#fff"/>`;
+    const eyes = (a, b, y, k = 1, y2 = y) => `<g class="blink">${eye(a, y, k)}${eye(b, y2, k)}</g>`;
+    const blush = (x, y, r = 7) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${BLUSH}" opacity="0.78"/>`;
+    const smile = (x, y, w = 9) => `<path d="M${x - w} ${y}Q${x} ${y + w * .9} ${x + w} ${y}" fill="none" ${S(3.5)}/>`;
+    const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="9.5" fill="#fff" ${S(4.5)}/><path d="M${x - 4.5} ${y - 2.5}Q${x - 1} ${y - 7} ${x + 3.5} ${y - 5.5}" fill="none" ${S(3)}/>`;
+    const book = (x, y) => `<g transform="translate(${x - 24} ${y - 14})"><path d="M0 6Q12 0 24 6V26Q12 20 0 26Z" fill="#fff" ${S(4)}/><path d="M24 6Q36 0 48 6V26Q36 20 24 26Z" fill="#fff" ${S(4)}/><g stroke="${BLUE}" stroke-width="2.2" stroke-linecap="round"><path d="M6 12L18 9.5"/><path d="M6 17L18 14.5"/><path d="M30 9.5L42 12"/><path d="M30 14.5L38 16"/></g></g>`;
+    const paperPlane = (x, y, k = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><path d="M-18 4L18 -10L2 14L-2 6Z" fill="#fff" ${S(3.5 / k)}/><path d="M-2 6L18 -10" ${S(2.5 / k)}/></g>`;
+    const prop = (x, y, w = 17) => `<path d="M${x} ${y + 16}V${y}" ${S(4)}/><g class="spin"><ellipse cx="${x - w}" cy="${y}" rx="${w}" ry="5" fill="#fff" ${S(4)}/><ellipse cx="${x + w}" cy="${y}" rx="${w}" ry="5" fill="${LENS}" ${S(4)}/></g><circle cx="${x}" cy="${y}" r="4.5" fill="${INK}"/>`;
+    const badge = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-9 0Q-22 -10 -36 -8Q-29 -4 -27 -1Q-33 1 -35 6Q-22 7 -9 4Z" fill="#fff" ${S(3.5 / k)}/><path d="M9 0Q22 -10 36 -8Q29 -4 27 -1Q33 1 35 6Q22 7 9 4Z" fill="#fff" ${S(3.5 / k)}/><circle r="9" fill="${BLUE}" ${S(3.5 / k)}/><path d="M-5.5 2.5L6 -4.5L1.5 5L-0.5 1.5Z" fill="#fff"/></g>`;
+    const goggles = (a, b, y, r = 14, band = 'M66 0') => `<circle cx="${a}" cy="${y}" r="${r}" fill="${LENS}" ${S(5)}/><circle cx="${b}" cy="${y}" r="${r}" fill="${LENS}" ${S(5)}/><path d="M${a + r} ${y}Q${(a + b) / 2} ${y - 4} ${b - r} ${y}" fill="none" ${S(4)}/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M${a + 2} ${y - r + 5}Q${a + 8} ${y - r + 6} ${a + 10} ${y - 3}"/><path d="M${b + 2} ${y - r + 5}Q${b + 8} ${y - r + 6} ${b + 10} ${y - 3}"/></g>`;
+    const glasses = (a, b, y, r = 13) => `<circle cx="${a}" cy="${y}" r="${r}" fill="${LENS}" ${S(4.5)}/><circle cx="${b}" cy="${y}" r="${r}" fill="${LENS}" ${S(4.5)}/><path d="M${a + r} ${y}Q${(a + b) / 2} ${y - 3.5} ${b - r} ${y}" fill="none" ${S(3.5)}/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M${a + 2} ${y - r + 4}Q${a + 7} ${y - r + 5} ${a + 9} ${y - 3}"/><path d="M${b + 2} ${y - r + 4}Q${b + 7} ${y - r + 5} ${b + 9} ${y - 3}"/></g>`;
+    const svg = (inner) => `<svg viewBox="0 0 260 212" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">${SHADOW}<g class="bob">${inner}</g></svg>`;
+
+    const C = [];
+
+    // 01 胖胖小飛機：身體就是一架飛機
+    C.push({ name: '胖胖小飛機', desc: '身體就是一架圓滾滾的螺旋槳飛機，機頭就是臉，駕駛艙戴著學士帽。', fly: '整隻就是飛機', learn: '學士帽、窗戶裡的書', svg: svg(`
+      <path d="M112 96L146 96L156 58Q152 51 145 55Z" fill="${LENS}" ${S(5)}/>
+      <path d="M56 112L18 104L22 130L58 128Z" fill="#fff" ${S(5)}/>
+      <path d="M62 96L46 50Q48 43 56 46L92 90Z" fill="${BLUE}" ${S(5)}/>
+      <g stroke="${INK}" stroke-width="4" stroke-linecap="round"><path d="M86 160L82 176"/><path d="M168 160L172 176"/></g>
+      <circle cx="80" cy="180" r="9" fill="${INK}"/><circle cx="80" cy="180" r="3.5" fill="#fff"/><circle cx="174" cy="180" r="9" fill="${INK}"/><circle cx="174" cy="180" r="3.5" fill="#fff"/>
+      <path d="M44 122Q44 76 110 74L176 76Q222 80 222 122Q222 164 176 166L110 168Q44 166 44 122Z" fill="#fff" ${S(6)}/>
+      <path d="M50 140Q130 156 218 138" fill="none" stroke="${BLUE}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M60 156Q100 166 150 166Q110 160 60 156Z" fill="${INK}" opacity="0.07"/>
+      <g fill="${LENS}" ${S(3.5)}><circle cx="78" cy="110" r="8"/><circle cx="104" cy="108" r="8"/><circle cx="130" cy="108" r="8"/></g>
+      <path d="M150 80Q160 60 184 62Q200 66 206 80Z" fill="${LENS}" ${S(4.5)}/>
+      <path d="M160 74Q166 66 178 66" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      <g transform="rotate(-12 180 56)"><path d="M166 58V50H194V58" fill="${INK}" ${S(3.5)}/><path d="M154 46L180 37L206 46L180 55Z" fill="${INK}" ${S(3.5)}/><circle cx="180" cy="46" r="2.6" fill="${BLUE}"/><path d="M180 46L204 47V60" stroke="${BLUE}" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>
+      <path d="M108 134L152 134L132 190Q126 197 118 192Z" fill="#fff" ${S(5.5)}/>
+      <path d="M116 150L142 150" stroke="${BLUE}" stroke-width="5" stroke-linecap="round"/>
+      ${eyes(178, 204, 110, 0.95, 112)}
+      ${blush(168, 127, 6.5)}${blush(212, 129, 6)}
+      <path d="M182 126Q192 134 202 127" fill="none" ${S(3.5)}/>
+      <circle cx="228" cy="122" r="7" fill="${BLUE}" ${S(4)}/>
+      <g class="spinY"><ellipse cx="234" cy="122" rx="5" ry="32" fill="${LENS}" opacity="0.9" ${S(3.5)}/></g>
+      ${star(30, 70, 7)}`) });
+
+    // 02 書本鳥：攤開的書就是翅膀
+    C.push({ name: '書本鳥', desc: '一本攤開的書，書頁就是翅膀；頭上翹著一根書籤羽毛。讀過的書會帶你飛。', fly: '書頁拍成翅膀', learn: '整隻就是一本書', svg: svg(`
+      <path d="M130 134Q88 112 32 120L28 164Q84 156 130 174Z" fill="${LENS}" ${S(5)}/>
+      <path d="M130 134Q172 112 228 120L232 164Q176 156 130 174Z" fill="${LENS}" ${S(5)}/>
+      <path d="M130 124Q90 98 34 106L28 152Q84 144 130 164Z" fill="#fff" ${S(5.5)}/>
+      <path d="M130 124Q170 98 226 106L232 152Q176 144 130 164Z" fill="#fff" ${S(5.5)}/>
+      <g stroke="${BLUE}" stroke-width="2.6" stroke-linecap="round" opacity="0.85"><path d="M46 118Q80 114 110 126"/><path d="M44 130Q78 126 108 138"/><path d="M44 142Q70 138 92 146"/><path d="M214 118Q180 114 150 126"/><path d="M216 130Q182 126 152 138"/><path d="M216 142Q190 138 168 146"/></g>
+      <path d="M126 164L122 192L130 185L138 192L134 164Z" fill="${BLUE}" ${S(3.5)}/>
+      <path d="M128 60Q130 38 148 30" fill="none" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M128 60Q130 38 148 30" fill="none" stroke="${BLUE}" stroke-width="5.5" stroke-linecap="round"/>
+      <circle cx="130" cy="98" r="40" fill="#fff" ${S(6)}/>
+      <path d="M100 76Q114 62 132 60" stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity="0.15"/>
+      ${eyes(116, 144, 96)}
+      <path d="M124 108L130 103L136 108L130 116Z" fill="${BLUE}" ${S(3)}/>
+      ${blush(104, 110, 6.5)}${blush(156, 110, 6.5)}
+      ${star(222, 64)}${star(40, 70, 5, BLUE)}`) });
+
+    // 03 貓頭鷹機長：戴飛行護目鏡的貓頭鷹
+    C.push({ name: '貓頭鷹機長', desc: '貓頭鷹是讀書的動物，這隻把大眼睛藏在飛行護目鏡後面，翅膀夾著一本書。', fly: '護目鏡、飛行員胸章', learn: '貓頭鷹＝智慧、夾著書', svg: svg(`
+      <path d="M80 82L70 40L108 68Z" fill="${LENS}" ${S(5)}/><path d="M180 82L190 40L152 68Z" fill="${LENS}" ${S(5)}/>
+      <ellipse cx="112" cy="192" rx="13" ry="7" fill="${BLUE}" ${S(4.5)}/><ellipse cx="148" cy="193" rx="13" ry="7" fill="${BLUE}" ${S(4.5)}/>
+      <ellipse cx="130" cy="128" rx="64" ry="66" fill="${LENS}" ${S(6)}/>
+      <ellipse cx="130" cy="152" rx="40" ry="36" fill="#fff" ${S(4)}/>
+      <g fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" opacity="0.35"><path d="M110 150Q114 154 118 150"/><path d="M126 150Q130 154 134 150"/><path d="M142 150Q146 154 150 150"/><path d="M118 162Q122 166 126 162"/><path d="M134 162Q138 166 142 162"/></g>
+      <path d="M68 104Q130 88 192 104" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="106" cy="104" r="25" fill="#fff" stroke="${BLUE}" stroke-width="7"/><circle cx="106" cy="104" r="25" fill="none" ${S(4)}/>
+      <circle cx="154" cy="104" r="25" fill="#fff" stroke="${BLUE}" stroke-width="7"/><circle cx="154" cy="104" r="25" fill="none" ${S(4)}/>
+      <g class="blink"><circle cx="108" cy="106" r="9.5" fill="${INK}"/><circle cx="111.5" cy="102" r="3.4" fill="#fff"/><circle cx="105" cy="110" r="1.5" fill="#fff"/><circle cx="152" cy="106" r="9.5" fill="${INK}"/><circle cx="155.5" cy="102" r="3.4" fill="#fff"/><circle cx="149" cy="110" r="1.5" fill="#fff"/></g>
+      <path d="M124 128L130 121L136 128L130 138Z" fill="${INK}"/>
+      ${blush(88, 132, 7)}${blush(172, 132, 7)}
+      <path d="M70 118Q50 146 72 176Q84 150 78 124Z" fill="${LENS}" ${S(5)}/>
+      ${badge(130, 178, 0.9)}
+      <path d="M188 124Q212 136 206 156" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M188 124Q212 136 206 156" fill="none" stroke="${LENS}" stroke-width="13" stroke-linecap="round"/>
+      ${book(214, 164)}
+      ${star(40, 58)}`) });
+
+    // 04 燈泡飛船：想通的那一刻會飛
+    C.push({ name: '燈泡飛船', desc: '一顆燈泡，想通的那一刻就長出翅膀、頭上的螺旋槳轉起來。學會一件事就亮一次。', fly: '紙翅膀、螺旋槳', learn: '燈泡＝想通、亮了', svg: svg(`
+      <path d="M86 104L20 86L78 132Z" fill="#fff" ${S(5.5)}/><path d="M78 132L20 86L42 146Z" fill="${LENS}" ${S(5)}/>
+      <path d="M174 104L240 86L182 132Z" fill="#fff" ${S(5.5)}/><path d="M182 132L240 86L218 146Z" fill="${LENS}" ${S(5)}/>
+      ${prop(130, 28)}
+      <path d="M106 140H154V170Q154 180 144 182H116Q106 180 106 170Z" fill="${BLUE}" ${S(5)}/>
+      <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.7"><path d="M110 152H150"/><path d="M110 163H150"/></g>
+      <path d="M120 182Q130 194 140 182" fill="${INK}" ${S(4)}/>
+      <path d="M104 142Q76 124 76 96Q76 46 130 44Q184 46 184 96Q184 124 156 142Z" fill="#fff" ${S(6)}/>
+      <path d="M92 100Q92 66 124 60" fill="none" stroke="${LENS}" stroke-width="9" stroke-linecap="round"/>
+      <path d="M118 140Q116 124 124 122Q130 132 136 122Q144 124 142 140" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+      ${eyes(114, 146, 94)}
+      ${blush(100, 108, 6.5)}${blush(160, 108, 6.5)}
+      ${smile(130, 108, 8)}
+      <g stroke="${GREEN}" stroke-width="4" stroke-linecap="round"><path d="M196 50L206 40"/><path d="M204 66L218 62"/><path d="M60 50L50 40"/><path d="M54 66L40 62"/></g>`) });
+
+    // 05 鉛筆飛機：會寫字的飛機
+    C.push({ name: '鉛筆飛機', desc: '一支鉛筆長了機翼，筆尖就是機頭，飛過的地方留下一行字。邊學邊寫，邊寫邊飛。', fly: '機翼、尾翼', learn: '鉛筆、寫下的軌跡', svg: svg(`
+      <path d="M112 102L142 102L150 64Q146 57 139 61Z" fill="${LENS}" ${S(5)}/>
+      <path d="M8 150Q20 136 30 148T52 146" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9"/>
+      <path d="M62 102L50 64Q52 57 60 60L86 102Z" fill="#fff" ${S(5)}/>
+      <rect x="22" y="100" width="22" height="44" rx="8" fill="#fff" ${S(5)}/>
+      <rect x="40" y="98" width="18" height="48" rx="3" fill="${LENS}" ${S(5)}/>
+      <g stroke="${INK}" stroke-width="2.5" opacity="0.35"><path d="M46 100V144"/><path d="M52 100V144"/></g>
+      <path d="M56 98H188V146H56Z" fill="${BLUE}" ${S(5.5)}/>
+      <g stroke="#fff" stroke-width="3" opacity="0.4"><path d="M58 114H186"/><path d="M58 130H186"/></g>
+      <path d="M188 98L236 122L188 146Z" fill="#fff" ${S(5.5)}/>
+      <path d="M220 114L236 122L220 130Z" fill="${INK}"/>
+      <g class="blink"><ellipse cx="146" cy="116" rx="9" ry="10" fill="#fff" ${S(3.5)}/><ellipse cx="172" cy="116" rx="9" ry="10" fill="#fff" ${S(3.5)}/>${eye(147, 117, 0.8)}${eye(173, 117, 0.8)}</g>
+      ${blush(136, 134, 6)}${blush(182, 134, 6)}
+      <path d="M152 132Q159 139 166 132" fill="none" ${S(3.5)}/>
+      <path d="M100 138L146 138L124 192Q118 198 110 193Z" fill="#fff" ${S(5.5)}/>
+      <path d="M110 154L136 154" stroke="${BLUE}" stroke-width="5" stroke-linecap="round"/>
+      ${star(224, 72)}${star(90, 52, 5, BLUE)}`) });
+
+    // 06 紙鶴：一步一步摺出來的
+    C.push({ name: '紙鶴', desc: '一隻紙摺的鶴，戴著圓框眼鏡。學東西像摺紙：一步一步摺，摺完就能飛。', fly: '摺出來的翅膀', learn: '一步一步摺、眼鏡', svg: svg(`
+      <path d="M130 112L54 34L102 128Z" fill="#fff" ${S(5.5)}/>
+      <path d="M130 112L212 44L160 128Z" fill="${LENS}" ${S(5.5)}/>
+      <path d="M102 128L30 96L108 146Z" fill="${LENS}" ${S(5)}/>
+      <path d="M160 128L214 78L208 70L230 68L220 86L168 146Z" fill="#fff" ${S(5)}/>
+      <path d="M92 132L130 92L172 132L130 168Z" fill="#fff" ${S(6)}/>
+      <path d="M130 92V168" stroke="${INK}" stroke-width="2.5" opacity="0.18"/><path d="M130 168L172 132L130 132Z" fill="${INK}" opacity="0.06"/>
+      <g stroke="${INK}" stroke-width="2.5" stroke-linecap="round" opacity="0.2"><path d="M130 112L80 62"/><path d="M130 112L186 66"/></g>
+      ${glasses(118, 142, 128, 10)}
+      ${eyes(118, 142, 129, 0.75)}
+      ${blush(108, 145, 5)}${blush(152, 145, 5)}
+      <path d="M125 146Q130 151 135 146" fill="none" ${S(3)}/>
+      <path d="M130 168V186" ${S(4)}/><path d="M122 186H138" ${S(4)}/>
+      ${star(224, 40)}${star(36, 140, 5, BLUE)}`) });
+
+    // 07 雲朵：住在天上的老師
+    C.push({ name: '雲朵', desc: '一朵軟軟的雲，戴著護目鏡、別著胸章。飛機都從它身邊經過，它負責指路。', fly: '雲、繞著飛的紙飛機', learn: '護目鏡、胸章', svg: (() => {
+      const cs = [[130, 128, 56], [82, 142, 34], [178, 142, 34], [98, 98, 32], [162, 98, 32], [130, 80, 36], [106, 168, 26], [154, 168, 26]];
+      return svg(`
+        <path d="M206 62Q232 70 236 98" fill="none" stroke="${BLUE}" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+        ${cs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}" stroke="${INK}" stroke-width="12"/>`).join('')}
+        ${cs.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('')}
+        <path d="M150 182Q178 176 196 156" fill="none" stroke="${INK}" stroke-width="3" opacity="0.08" stroke-linecap="round"/>
+        <path d="M76 94Q130 72 184 94" fill="none" stroke="${BLUE}" stroke-width="6" stroke-linecap="round"/>
+        ${goggles(112, 148, 82, 13)}
+        ${eyes(114, 146, 122)}
+        ${blush(96, 138, 7)}${blush(164, 138, 7)}
+        ${smile(130, 136, 9)}
+        ${badge(130, 172, 0.9)}
+        ${paperPlane(214, 52, 1.1, -18)}
+        ${star(40, 66)}`);
+    })() });
+
+    // 08 AI 機器人：會飛的 Agent
+    C.push({ name: 'AI 小飛手', desc: '一台圓角機器人，臉是一塊螢幕，天線是螺旋槳。講的就是「會自己動手的 AI」。', fly: '螺旋槳天線、紙翅膀', learn: '螢幕臉、手上的書', svg: svg(`
+      <path d="M66 112L14 98L62 140Z" fill="#fff" ${S(5)}/><path d="M194 112L246 98L198 140Z" fill="#fff" ${S(5)}/>
+      ${prop(130, 26)}
+      <circle cx="130" cy="42" r="6" fill="${BLUE}" ${S(4)}/>
+      <ellipse cx="108" cy="192" rx="15" ry="8" fill="#fff" ${S(5)}/><ellipse cx="152" cy="193" rx="15" ry="8" fill="#fff" ${S(5)}/>
+      <path d="M186 146Q200 156 208 156" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M186 146Q200 156 208 156" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+      <rect x="66" y="50" width="128" height="138" rx="44" fill="#fff" ${S(6)}/>
+      <circle cx="64" cy="118" r="8" fill="${BLUE}" ${S(4)}/><circle cx="196" cy="118" r="8" fill="${BLUE}" ${S(4)}/>
+      <rect x="82" y="72" width="96" height="70" rx="24" fill="${NAVY}" ${S(4.5)}/>
+      <g class="blink"><rect x="103" y="92" width="11" height="18" rx="5.5" fill="${LENS}"/><rect x="146" y="92" width="11" height="18" rx="5.5" fill="${LENS}"/></g>
+      <path d="M118 122Q130 131 142 122" fill="none" stroke="${LENS}" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="96" cy="124" r="6" fill="${BLUSH}" opacity="0.6"/><circle cx="164" cy="124" r="6" fill="${BLUSH}" opacity="0.6"/>
+      <path d="M90 80Q100 74 112 74" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0.35"/>
+      ${badge(130, 166, 0.9)}
+      ${book(222, 156)}${hand(208, 156)}
+      ${star(40, 56)}`) });
+
+    // 09 地球小旅人：繞著世界飛
+    C.push({ name: '地球小旅人', desc: '一顆小地球，戴著圓框眼鏡，一架紙飛機繞著它飛。遊牧＝帶著知識到處去。', fly: '繞行的紙飛機', learn: '眼鏡、世界就是教室', svg: svg(`
+      <g transform="rotate(-14 130 122)"><ellipse cx="130" cy="122" rx="106" ry="30" fill="none" stroke="${BLUE}" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/></g>
+      <ellipse cx="110" cy="192" rx="14" ry="7.5" fill="#fff" ${S(4.5)}/><ellipse cx="150" cy="193" rx="14" ry="7.5" fill="#fff" ${S(4.5)}/>
+      <circle cx="130" cy="122" r="66" fill="#fff" ${S(6)}/>
+      <g fill="${BLUE}" opacity="0.22"><path d="M80 92Q96 74 118 82Q124 98 106 106Q88 112 80 100Z"/><path d="M150 152Q172 140 186 154Q180 174 160 172Z"/><path d="M70 140Q84 130 94 144Q88 158 76 154Z"/><path d="M160 72Q178 70 184 86Q170 92 160 84Z"/></g>
+      <g fill="none" stroke="${INK}" stroke-width="2" opacity="0.13"><ellipse cx="130" cy="122" rx="66" ry="18"/><ellipse cx="130" cy="122" rx="28" ry="66"/></g>
+      <path d="M86 70Q100 46 140 48Q172 52 178 72Q130 60 86 70Z" fill="${INK}" ${S(4)}/>
+      <circle cx="132" cy="46" r="5" fill="${BLUE}" ${S(3)}/>
+      ${glasses(112, 150, 112, 14)}
+      ${eyes(112, 150, 113, 0.9)}
+      ${blush(94, 134, 7)}${blush(168, 134, 7)}
+      ${smile(131, 134, 9)}
+      <g transform="rotate(-14 130 122)"><path d="M58 146A106 30 0 0 0 236 132" fill="none" stroke="${BLUE}" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/></g>
+      ${paperPlane(214, 150, 1.15, -30)}
+      ${star(42, 52)}`) });
+
+    // 10 信鴿郵差：把知識送到你手上
+    C.push({ name: '信鴿郵差', desc: '一隻圓圓的信鴿，戴郵差帽、背郵差包，信封上貼著紙飛機郵票。把學到的東西送到你手上。', fly: '鴿子、紙飛機郵票', learn: '信＝送到手上的知識', svg: svg(`
+      <path d="M70 126Q30 112 22 84Q50 92 70 108Z" fill="#fff" ${S(5)}/>
+      <ellipse cx="112" cy="192" rx="13" ry="7" fill="${BLUE}" ${S(4.5)}/><ellipse cx="148" cy="193" rx="13" ry="7" fill="${BLUE}" ${S(4.5)}/>
+      <ellipse cx="130" cy="128" rx="64" ry="64" fill="#fff" ${S(6)}/>
+      <path d="M86 164Q130 196 174 164Q150 178 130 178Q110 178 86 164Z" fill="${INK}" opacity="0.06"/>
+      <path d="M88 82Q90 52 130 50Q172 52 174 82Z" fill="${BLUE}" ${S(5)}/>
+      <path d="M84 84Q130 100 178 84Q130 90 84 84Z" fill="${INK}" ${S(4.5)}/>
+      <rect x="120" y="60" width="20" height="13" rx="2" fill="#fff" ${S(3)}/><path d="M120 61L130 68L140 61" fill="none" ${S(2.5)}/>
+      ${eyes(112, 148, 112)}
+      <path d="M122 124L130 118L138 124L130 133Z" fill="${INK}"/>
+      ${blush(96, 128, 7)}${blush(164, 128, 7)}
+      <path d="M84 98L176 174" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M84 98L176 174" stroke="${BLUE}" stroke-width="6" stroke-linecap="round"/>
+      <rect x="150" y="150" width="52" height="38" rx="7" fill="${BLUE}" ${S(5)}/>
+      <path d="M150 156Q176 176 202 156" fill="none" ${S(4)}/>
+      <g transform="rotate(-10 196 138)"><rect x="174" y="122" width="44" height="30" rx="3" fill="#fff" ${S(4)}/><path d="M174 124L196 140L218 124" fill="none" ${S(3)}/><rect x="204" y="126" width="11" height="11" rx="1.5" fill="${LENS}" ${S(2)}/><path d="M206 134L213 129L210 135Z" fill="${BLUE}"/></g>
+      <path d="M190 112Q226 98 236 72Q212 82 194 100Z" fill="#fff" ${S(5)}/>
+      ${star(46, 52)}`) });
+
+    document.getElementById('grid').innerHTML = C.map((c, i) => `
+      <article class="card"><span class="no">${String(i + 1).padStart(2, '0')}</span>${c.svg}
+        <h2>${c.name}</h2><p>${c.desc}</p>
+        <dl><dt>飛</dt><dd>${c.fly}</dd><dt>學</dt><dd>${c.learn}</dd></dl></article>`).join('');
+  </script>
+</body>
+</html>

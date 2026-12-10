@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地球小旅人：二十五種造型 · 知識遊牧工作室</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700;900&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #233363; --b3: #52618E; --b4: #6A9BB7; --text: #202220; --muted: #5a5a5a; --line: #dcdfe3; --paper: #F7F5F0; --font: Roboto, "Noto Sans TC", sans-serif; --mono: "DM Mono", monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.7 var(--font); color: var(--text); background: var(--paper); -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 24px 72px; }
+    .eyebrow { font: 500 12px var(--mono); letter-spacing: 2.5px; color: var(--b3); }
+    h1 { margin: 8px 0 0; font-size: 42px; font-weight: 900; color: var(--primary); line-height: 1.25; }
+    .lede { margin: 10px 0 0; color: var(--muted); font-size: 17px; max-width: 760px; }
+    .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 20px; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 12px 12px 16px; transition: transform .3s cubic-bezier(.2,0,0,1), box-shadow .3s cubic-bezier(.2,0,0,1); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(35,51,99,.1); }
+    .card .no { position: absolute; top: 12px; left: 14px; font: 500 13px var(--mono); color: var(--b4); }
+    .card svg { display: block; width: 100%; height: auto; }
+    .card h2 { margin: 6px 4px 0; font-size: 18px; font-weight: 900; color: var(--primary); }
+    .card p { margin: 4px 4px 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .card dl { margin: 10px 4px 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font-size: 13px; }
+    .card dt { color: var(--b4); font-weight: 700; } .card dd { margin: 0; color: var(--text); }
+    .mode { margin-top: 28px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+    .mode span { color: var(--muted); margin-right: 4px; }
+    .mode button { font: inherit; font-weight: 700; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--text); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+    .mode button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .mode button:focus-visible { outline: 3px solid var(--b4); outline-offset: 2px; }
+    .note { margin-top: 28px; font-size: 14px; color: var(--muted); }
+  </style>
+  <link rel="stylesheet" href="../assets/mascot/globe.css">
+</head>
+<body>
+  <div class="wrap">
+    <span class="eyebrow">KNOWMAD MASCOT · 09 地球小旅人 · 二十五種造型 · 2026-12-10</span>
+    <h1>地球小旅人：二十五種知識遊牧的樣子</h1>
+    <p class="lede">同一顆戴圓框眼鏡的小地球，每一張講一件知識遊牧在乎的事：帶著走、到哪都能教、分享出去、留下東西。挑 1–3 個喜歡的號碼，我再往下做。</p>
+    <div class="mode" role="group" aria-label="地球的畫法"><span>地球畫法</span><button type="button" data-solid="0">線稿（白底淡大陸）</button><button type="button" data-solid="1">實心（藍海綠地）</button></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">每張先出一張圖；選定後補表情、配件、三視角。<a href="concepts.html">← 回十個概念</a>　<a href="globe-body.html">看人體感版本 →</a></p>
+  </div>
+
+  <script type="module">
+    // 造型都在 ../assets/mascot/globe.js（活動頁也用同一份），這頁只負責排版
+    import { variants } from '../assets/mascot/globe.js';
+    let SOLID = new URLSearchParams(location.search).get('solid') === '1';
+    const render = () => {
+      const V = variants(SOLID);
+      document.querySelectorAll('.mode button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.solid === '1') === SOLID)));
+      document.getElementById('grid').innerHTML = V.map((c, i) => `
+      <article class="card"><span class="no">${String(i + 1).padStart(2, '0')}</span>${c.svg}
+        <h2>${c.name}</h2><p>${c.desc}</p>
+        <dl><dt>精神</dt><dd>${c.spirit}</dd></dl></article>`).join('');
+    };
+    document.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => {
+      SOLID = b.dataset.solid === '1';
+      const u = new URL(location.href); SOLID ? u.searchParams.set('solid', '1') : u.searchParams.delete('solid'); history.replaceState(null, '', u);
+      render();
+    }));
+    render();
+  </script>
+</body>
+</html>
