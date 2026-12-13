@@ -673,7 +673,9 @@
       const st = ST[e.status] || ST.upcoming;
       const past = st.where === 'past';
       const link = safeLink(e.link);
-      const btn = link
+      /* 已結束、又沒開放報名的場次不放按鈕（表單已關，點進去只會被擋） */
+      const btn = past && !e.signupOpen ? ''
+        : link
         ? `<a href="${esc(link)}" class="btn${past ? ' btn--secondary' : ''}"${link.startsWith('https') ? ' target="_blank" rel="noopener"' : ''}>${esc(e.linkLabel || (past ? '查看' : '前往報名'))} ${ICON.arrow}</a>`
         : '<button class="btn is-disabled" type="button" disabled>敬請期待</button>';
       return `<article class="event-card${past ? ' event-card--ended' : e.status === 'upcoming' ? ' event-card--upcoming' : ''}">
