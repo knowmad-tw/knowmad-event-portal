@@ -893,9 +893,6 @@
     .cta { margin-top: 40px; } .btn-line svg { margin-left: 4px; transition: transform .3s var(--ease); } .btn-line:hover svg { transform: translateY(3px); }
 
     /* 吉祥物「地球小旅人」：導覽列 logo 旁＋各區塊右上角一張造型（assets/mascot/globe.js） */
-    .nav-nomi { flex: none; width: 54px; margin: -10px 0 -10px -4px; cursor: default; filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); transition: filter .4s; }
-    .nav.solid .nav-nomi { filter: none; }
-    @media (max-width: 520px) { .nav-nomi { width: 42px; margin: -8px -2px -8px -6px; } }
     .s .wrap { position: relative; }
     .gm-spot { position: absolute; top: -14px; right: 24px; width: clamp(180px, 20vw, 236px); pointer-events: none; }
     .gm-spot.gm-sm { top: -44px; width: clamp(150px, 15vw, 172px); }
@@ -908,8 +905,7 @@
 
   <header class="nav" id="nav">
     <div class="nav-in">
-      <a href="../" aria-label="知識遊牧工作室 活動報名中心"><img class="logo" src="../assets/logo/wordmark-full.svg" alt="知識遊牧工作室" width="172" height="28"></a>
-      <span class="nav-nomi gm-hover" id="navNomi" title="嗨，我是地球小旅人" aria-hidden="true"></span>
+      <a href="https://knowmad.tw/" aria-label="回知識遊牧工作室官網"><img class="logo" src="../assets/logo/wordmark-full.svg" alt="知識遊牧工作室" width="172" height="28"></a>
       <span class="tag">職場 AI AGENT 實戰課</span>
       <span class="sp"></span>
       <nav class="links" aria-label="頁面選單"><a href="#syllabus">課綱</a><a href="#takeaways">實作成品</a><a href="#tools">工具</a><a href="#teacher">講師</a><a href="#cost">費用</a><a class="hide-m" href="#how">報名流程</a></nav>
@@ -1313,8 +1309,7 @@
     <div class="fd-a"><a href="https://claude.com/pricing" target="_blank" rel="noopener">看官網方案 ↗</a><a href="#cost" id="feeGo">費用細節 ↓</a></div>
   </dialog>
   <script type="module">
-    import { globe, globeFace } from '../assets/mascot/globe.js';
-    document.getElementById('navNomi').innerHTML = globeFace({ decorative: true });
+    import { globe } from '../assets/mascot/globe.js';
     document.querySelectorAll('[data-gm]').forEach(el => { el.innerHTML = globe(+el.dataset.gm, { decorative: true }); });
     import { CAMP, getEvent } from '../assets/portal-core.js';
     const $ = (s, r = document) => r.querySelector(s);
