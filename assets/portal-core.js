@@ -56,11 +56,11 @@ export const DEFAULT_EVENTS = [{
   sort: 10,
 }];
 
-/* AI Agent 營隊・體驗班第一梯（2027/1/16）：只收名字＋Email，繳費走轉帳（後台記「已繳費」）
+/* 職場 AI Agent 實戰課第一梯（12-13 從「AI Agent 營隊・體驗班」改名）（2027/1/16）：只收名字＋Email，繳費走轉帳（後台記「已繳費」）
    capacity／fee／seatsTaken 存在活動文件上；seatsTaken 是後台算好寫回的「已錄取人數」，前台只看得到數字、看不到人 */
 export const CAMP = {
   id: 'ai-agent-camp-01',
-  title: 'AI Agent 營隊・體驗班（第一梯）',
+  title: '職場 AI Agent 實戰課（第一梯）',
   tag: '營隊',
   status: 'open',
   signupOpen: true,

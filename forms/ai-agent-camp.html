@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>報名：AI Agent 營隊・體驗班（第一梯） · 知識遊牧｜活動報名中心</title>
+  <title>報名：職場 AI Agent 實戰課（第一梯） · 知識遊牧｜活動報名中心</title>
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#1F1E1D">
@@ -133,7 +133,7 @@
     .done { text-align: center; }
     .done-art { position: relative; width: 210px; margin: 0 auto; }
     .done .done-art .gm { width: 100%; height: auto; }
-    .done .badge { width: 64px; height: 64px; position: absolute; right: -4px; bottom: 4px; }
+    .done .badge { width: 64px; height: 64px; position: absolute; left: -30px; bottom: 0; }
     .done .badge::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(127,209,166,.35), transparent 70%); animation: glow 2.4s ease-in-out infinite; }
     @keyframes glow { 50% { transform: scale(1.18); opacity: .6; } }
     .done .badge svg { position: relative; width: 64px; height: 64px; }
@@ -177,7 +177,7 @@
   <main>
     <aside class="sum">
       <span class="eyebrow"><span class="live"></span>小班陪跑・第一梯報名中</span>
-      <h1>報名<br><span class="shine">AI Agent</span> 營隊</h1>
+      <h1>報名<br>職場 <span class="shine">AI Agent</span><br>實戰課</h1>
       <div class="info">
         <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><div><small>日期</small><b id="sumDate">2027/1/16（六）</b></div></div>
         <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i><div><small>地點</small><b>台北・實體（場地待定）</b></div></div>
@@ -216,7 +216,7 @@
         </div>
         <div class="hp" aria-hidden="true"><label>網站 <input id="f-website" tabindex="-1" autocomplete="off"></label></div>
         <p class="privacy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2e7d4f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <span>只收名字和 Email，只用在這次營隊的聯絡，只有知識遊牧工作人員看得到，不會提供給第三方。想刪除資料，寫信到 <a href="https://knowmad.tw/contact-us/" target="_blank" rel="noopener">聯絡我們</a>。</span></p>
+          <span>只收名字和 Email，只用在這堂課的聯絡，只有知識遊牧工作人員看得到，不會提供給第三方。想刪除資料，寫信到 <a href="https://knowmad.tw/contact-us/" target="_blank" rel="noopener">聯絡我們</a>。</span></p>
         <button class="btn" id="submitBtn" type="submit"><span id="btnText">送出報名</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
         <div class="form-msg" id="formMsg" role="alert"></div>
       </form>
@@ -231,7 +231,7 @@
         <h2 id="doneTitle">報名收到了！</h2>
         <p id="doneText"></p>
         <ol class="next" id="next">
-          <li><span>1</span>幾天內會收到確認信，信裡有轉帳資訊</li>
+          <li><span>1</span>幾分鐘內會先收到一封「收到報名」通知；幾天內再寄確認信，信裡有轉帳資訊</li>
           <li><span>2</span>轉帳後回覆那封確認信告訴我，位子就幫你保留；要開公司發票，回信附上抬頭和統編</li>
           <li><span>3</span>上課前一週寄行前準備：Claude 帳號與安裝說明、地點、時間</li>
         </ol>
@@ -316,6 +316,14 @@
       })();
     }
 
+    /* 報名寫進資料庫後，請寄信後端寄「收到報名」通知（只送報名編號，收件人與內容由後端從資料庫決定）。
+       Render 免費方案會休眠，醒來要將近一分鐘，所以不等它、失敗也不影響報名本身。 */
+    const ACK_URL = 'https://knowmad-ai-brain.onrender.com/api/event-signup/ack';
+    function sendAck(id) {
+      fetch(ACK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }), keepalive: true })
+        .catch((err) => console.warn('通知信沒叫成（報名已經收到）', err));
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       $('#formMsg').textContent = '';
@@ -329,10 +337,11 @@
       if (bad.length) { $(`#f-${bad[0]}`).focus(); return; }
 
       const btn = $('#submitBtn'); btn.disabled = true; $('#btnText').innerHTML = '<span class="spin"></span>';
-      let result;
+      let result, sid;
       try {
         /* 只存名字、Email；「我了解」那格只在畫面上確認，不進資料庫 */
-        result = await saveSignup(await signupId(CAMP.id, email), { eventId: CAMP.id, name, email, origin: 'form' });
+        sid = await signupId(CAMP.id, email);
+        result = await saveSignup(sid, { eventId: CAMP.id, name, email, origin: 'form' });
       } catch (err) {
         console.error(err);
         btn.disabled = false; $('#btnText').textContent = '送出報名';
@@ -340,7 +349,8 @@
         return;
       }
       form.hidden = true; $('#done').hidden = false;
-      $('#doneGm').innerHTML = globe(5, { decorative: true });
+      if (result === 'ok') sendAck(sid);
+      $('#doneGm').innerHTML = globe(16, { decorative: true });
       const full = taken >= cap;
       if (result === 'exists') {
         $('#doneTitle').textContent = '這個 Email 已經報名過了';
@@ -351,7 +361,7 @@
         $('#doneText').textContent = `${name}，謝謝你！有人釋出名額時，會照報名順序寄信到 ${email}。`;
         $('#next').hidden = true;
       } else {
-        $('#doneText').textContent = `${name}，謝謝你！確認信會寄到 ${email}。`;
+        $('#doneText').textContent = `${name}，謝謝你！幾分鐘內會寄一封「收到報名」通知到 ${email}。`;
         $('#seatText').textContent = '轉帳後回信告訴我，位子就正式幫你保留';
         confetti();
       }
