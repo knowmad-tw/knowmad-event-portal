@@ -4,7 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>職場 AI Agent 實戰課（第一梯） · 知識遊牧｜活動報名中心</title>
-  <meta name="description" content="一天做出一個會自己動手的 AI Agent。2027/1/16（六）台北，小班制，名額有限。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="知識遊牧工作室">
+  <meta property="og:title" content="職場 AI Agent 實戰課（第一梯）｜知識遊牧">
+  <meta property="og:description" content="從看懂到做出來，一天帶走你的 AI Agent。2027/1/16（六）台北實體，小班制，名額有限。">
+  <meta property="og:url" content="https://knowmad.tw/knowmad-event-portal/events/ai-agent-camp.html">
+  <meta property="og:image" content="https://knowmad.tw/knowmad-event-portal/assets/og/camp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="從看懂到做出來，一天帶走你的 AI Agent。2027/1/16（六）台北實體，小班制，名額有限。">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#1F1E1D">
@@ -12,7 +21,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/mascot/globe.css">
   <style>
     /* L5：深色沉浸、會動的 Agent 網路。色票只用 logo 四色＋白；字級行銷頁那套（42／32／28／24／16，首屏主標例外放大） */
     :root {
@@ -892,11 +900,12 @@
     .tk p { font-size: 15px; }
     .cta { margin-top: 40px; } .btn-line svg { margin-left: 4px; transition: transform .3s var(--ease); } .btn-line:hover svg { transform: translateY(3px); }
 
-    /* 吉祥物「地球小旅人」：導覽列 logo 旁＋各區塊右上角一張造型（assets/mascot/globe.js） */
+    /* 各區塊右上角的彭其捷 Q 版貼圖（assets/img/peng/st/，取自影音中心 jack-motion、裁掉字卡；地球小旅人還不是最終版，先不用） */
+    a.tap { display: inline-block; padding: 8px 2px; margin: -8px 0; }
     .s .wrap { position: relative; }
-    .gm-spot { position: absolute; top: -14px; right: 24px; width: clamp(180px, 20vw, 236px); pointer-events: none; }
-    .gm-spot.gm-sm { top: -44px; width: clamp(150px, 15vw, 172px); }
-    @media (max-width: 960px) { .gm-spot, .gm-spot.gm-sm { position: static; float: right; width: 128px; margin: -18px -6px 0 8px; } }
+    .gm-spot { position: absolute; top: -14px; right: 24px; width: clamp(160px, 17vw, 210px); height: auto; pointer-events: none; }
+    .gm-spot.gm-sm { top: -44px; width: clamp(130px, 13vw, 156px); }
+    @media (max-width: 960px) { .gm-spot, .gm-spot.gm-sm { position: static; float: right; width: 112px; margin: -18px -6px 0 8px; } }
   </style>
 </head>
 <body>
@@ -972,7 +981,7 @@
 
     <section class="s" id="syllabus">
       <div class="wrap">
-        <div class="gm-spot" data-gm="11" aria-hidden="true"></div>
+        <img class="gm-spot" src="../assets/img/peng/st/point.webp" alt="" aria-hidden="true" loading="lazy" width="400" height="380">
         <p class="kicker rv">Syllabus</p>
         <h2 class="rv">課綱：一天上完 15 堂課</h2>
         <p class="desc rv">分四部，有<b class="ty t">技術</b>也有<b class="ty c">情境</b>：技術課學一個觀念，情境課拿真的工作來做。這是<b>入門班</b>：從 Claude Cowork 開始，再帶你走進終端機用 Claude Code，最後用 GitHub 存檔。開課前會依大家的程度微調。</p>
@@ -1109,7 +1118,7 @@
 
     <section class="s alt" id="takeaways">
       <div class="wrap">
-        <div class="gm-spot gm-sm" data-gm="19" aria-hidden="true"></div>
+        <img class="gm-spot gm-sm" src="../assets/img/peng/st/done.webp" alt="" aria-hidden="true" loading="lazy" width="400" height="380">
         <p class="kicker rv">Takeaways</p>
         <h2 class="rv">上課帶走的 6 個實作成品</h2>
         <p class="desc rv">每一樣都是你當天親手做出來的，存在你自己的電腦和帳號裡，課後直接拿來用。</p>
@@ -1126,7 +1135,7 @@
 
     <section class="s" id="tools">
       <div class="wrap">
-        <div class="gm-spot" data-gm="16" aria-hidden="true"></div>
+        <img class="gm-spot" src="../assets/img/peng/st/typing.webp" alt="" aria-hidden="true" loading="lazy" width="400" height="380">
         <p class="kicker rv">Tools</p>
         <h2 class="rv">實作工具：Claude Cowork → Claude Code</h2>
         <p class="desc rv">兩個都是 Anthropic 的 AI Agent 工具。上午用不用打指令的 Cowork 上手，下午走進終端機用 Claude Code，最後用 GitHub 存檔。</p>
@@ -1191,7 +1200,7 @@
             </div>
             <div class="t-photos"><img src="../assets/img/talk/talk-4.webp" alt="電腦教室實作課" loading="lazy"><img src="../assets/img/talk/talk-5.webp" alt="工作坊大合照" loading="lazy"><img src="../assets/img/talk/talk-6.webp" alt="社群講座" loading="lazy"></div>
             <div class="logos" aria-label="合作過的單位（節錄）"><img src="../assets/img/logos/mediatek.webp" alt="" loading="lazy"><img src="../assets/img/logos/cathay.webp" alt="" loading="lazy"><img src="../assets/img/logos/fubon.webp" alt="" loading="lazy"><img src="../assets/img/logos/yuantasec.webp" alt="" loading="lazy"><img src="../assets/img/logos/tabf.webp" alt="" loading="lazy"><img src="../assets/img/logos/itri.webp" alt="" loading="lazy"><img src="../assets/img/logos/iii.webp" alt="" loading="lazy"><img src="../assets/img/logos/taitra.webp" alt="" loading="lazy"><img src="../assets/img/logos/line.webp" alt="" loading="lazy"><img src="../assets/img/logos/104.webp" alt="" loading="lazy"><img src="../assets/img/logos/hahow.webp" alt="" loading="lazy"><img src="../assets/img/logos/tibame.webp" alt="" loading="lazy"><img src="../assets/img/logos/ntu.webp" alt="" loading="lazy"><img src="../assets/img/logos/nycu.webp" alt="" loading="lazy"><img src="../assets/img/logos/ccu.webp" alt="" loading="lazy"><img src="../assets/img/logos/nkust.webp" alt="" loading="lazy"></div>
-            <a class="more" href="https://www.visualization.tw/" target="_blank" rel="noopener">更多介紹：visualization.tw →</a>
+            <a class="more tap" href="https://www.visualization.tw/" target="_blank" rel="noopener">更多介紹：visualization.tw →</a>
           </div>
         </div>
       </div>
@@ -1224,13 +1233,13 @@
           <div class="cplan rec"><span class="pr">強烈建議</span><p class="pn">Max</p><p class="pp">US$100<small>／月</small></p><p class="pt">約 NT$3,000・Pro 的 5 倍用量</p><p class="pd">整天實作不用擔心額度，課後也能直接拿來做自己的工作。</p></div>
           <div class="cplan"><p class="pn">Free</p><p class="pp">US$0</p><p class="pt">不建議</p><p class="pd">不含 Claude Code，這堂課用不到。</p></div>
         </div>
-        <p class="plan-note rv">價格是 Anthropic 官網的美金月費，台幣為約略換算，實際以官網和刷卡金額為準。完整方案：<a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing →</a></p>
+        <p class="plan-note rv">價格是 Anthropic 官網的美金月費，台幣為約略換算，實際以官網和刷卡金額為準。完整方案：<a class="tap" href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing →</a></p>
       </div>
     </section>
 
     <section class="s" id="how">
       <div class="wrap">
-        <div class="gm-spot gm-sm" data-gm="25" aria-hidden="true"></div>
+        <img class="gm-spot gm-sm" src="../assets/img/peng/st/ok.webp" alt="" aria-hidden="true" loading="lazy" width="400" height="380">
         <p class="kicker rv">How</p>
         <h2 class="rv">報名流程</h2>
         <ol class="flow" id="flow">
@@ -1246,7 +1255,7 @@
 
     <section class="s alt">
       <div class="wrap">
-        <div class="gm-spot gm-sm" data-gm="1" aria-hidden="true"></div>
+        <img class="gm-spot gm-sm" src="../assets/img/peng/st/fighting.webp" alt="" aria-hidden="true" loading="lazy" width="400" height="380">
         <p class="kicker rv">Before You Go</p>
         <h2 class="rv">適合誰、要準備什麼</h2>
         <div class="fit">
@@ -1291,7 +1300,7 @@
   <footer>
     <div class="wrap">
       <div>© 2026 知識遊牧工作室 · 活動報名中心</div>
-      <div><a href="../">所有活動</a> · <a href="https://knowmad.tw/contact-us/" target="_blank" rel="noopener">聯絡我們</a></div>
+      <div><a class="tap" href="../">所有活動</a> · <a class="tap" href="https://knowmad.tw/contact-us/" target="_blank" rel="noopener">聯絡我們</a></div>
     </div>
   </footer>
 
@@ -1309,8 +1318,6 @@
     <div class="fd-a"><a href="https://claude.com/pricing" target="_blank" rel="noopener">看官網方案 ↗</a><a href="#cost" id="feeGo">費用細節 ↓</a></div>
   </dialog>
   <script type="module">
-    import { globe } from '../assets/mascot/globe.js';
-    document.querySelectorAll('[data-gm]').forEach(el => { el.innerHTML = globe(+el.dataset.gm, { decorative: true }); });
     import { CAMP, getEvent } from '../assets/portal-core.js';
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];

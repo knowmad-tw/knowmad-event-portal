@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>報名：職場 AI Agent 實戰課（第一梯） · 知識遊牧｜活動報名中心</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="知識遊牧工作室">
+  <meta property="og:title" content="報名：職場 AI Agent 實戰課（第一梯）｜知識遊牧">
+  <meta property="og:description" content="只要名字和 Email。2027/1/16（六）台北實體，NT$2,500，名額有限。">
+  <meta property="og:url" content="https://knowmad.tw/knowmad-event-portal/forms/ai-agent-camp.html">
+  <meta property="og:image" content="https://knowmad.tw/knowmad-event-portal/assets/og/camp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#1F1E1D">
@@ -11,7 +20,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/mascot/globe.css">
   <style>
     /* 跟活動介紹頁同一套：深色網路背景、玻璃卡；表單本身白底，好讀好填 */
     :root {
@@ -58,7 +66,10 @@
     .info small { display: block; font: 500 11px var(--mono); letter-spacing: 2px; color: rgba(255,255,255,.55); }
     .info b { font-weight: 500; }
     .seatbox { margin-top: 24px; }
-    @media (max-width: 900px) { .info { display: none; } .sum h1 { font-size: 34px; } .seatbox { margin-top: 16px; } }
+    /* 手機：資訊卡縮成 2×2 精簡版（不藏起來，從 IG 直接點進來的人才看得到日期、地點、費用） */
+    @media (max-width: 900px) { .info { margin-top: 16px; grid-template-columns: 1fr 1fr; gap: 8px; } .info > div { grid-template-columns: 1fr; gap: 0; padding: 9px 12px; }
+      .info > div:hover { transform: none; } .info i { display: none; } .info b { font-size: 14px; line-height: 1.45; } .info > div:nth-child(4) { grid-column: 1 / -1; }
+      .sum h1 { font-size: 34px; } .seatbox { margin-top: 16px; } }
     .seatbox small { font: 500 11px var(--mono); letter-spacing: 2px; color: rgba(255,255,255,.55); }
     .orbs { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
     .orbs i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.45); position: relative; transition: all .5s var(--ease); }
@@ -129,14 +140,16 @@
     @keyframes rot { to { transform: rotate(360deg); } }
     .form-msg { margin-top: 10px; font-size: 14px; color: var(--error); min-height: 1.5em; }
 
+    a.tap { display: inline-block; padding: 8px 2px; margin: -8px 0; }
+
     /* 成功 */
     .done { text-align: center; }
-    .done-art { position: relative; width: 210px; margin: 0 auto; }
-    .done .done-art .gm { width: 100%; height: auto; }
-    .done .badge { width: 64px; height: 64px; position: absolute; left: -30px; bottom: 0; }
+    .done-art { position: relative; width: 200px; margin: 0 auto; }
+    .done .done-art img { display: block; width: 100%; height: auto; }
+    .done .badge { width: 56px; height: 56px; position: absolute; left: -46px; bottom: 4px; }
     .done .badge::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, rgba(127,209,166,.35), transparent 70%); animation: glow 2.4s ease-in-out infinite; }
     @keyframes glow { 50% { transform: scale(1.18); opacity: .6; } }
-    .done .badge svg { position: relative; width: 64px; height: 64px; }
+    .done .badge svg { position: relative; width: 56px; height: 56px; }
     .done .c1 { stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 1s var(--ease) forwards; }
     .done .ck { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw .6s .7s var(--ease) forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
@@ -176,7 +189,7 @@
 
   <main>
     <aside class="sum">
-      <span class="eyebrow"><span class="live"></span>小班陪跑・第一梯報名中</span>
+      <span class="eyebrow"><span class="live"></span>實戰課・第一梯報名中</span>
       <h1>報名<br>職場 <span class="shine">AI Agent</span><br>實戰課</h1>
       <div class="info">
         <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><div><small>日期</small><b id="sumDate">2027/1/16（六）</b></div></div>
@@ -194,7 +207,7 @@
       <form id="form" novalidate>
         <div class="steps-dots" id="dots" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
         <h2>留下名字和 Email</h2>
-        <p class="intro">只要名字和 Email。送出後，我們會寄確認信和轉帳資訊給你。</p>
+        <p class="intro">只要名字和 Email。送出後馬上會收到一封「收到報名」通知，幾天內再寄確認信和轉帳資訊。</p>
         <p class="wait-note" id="waitNote">名額已經滿了。現在送出會列入<b>候補</b>，有人釋出名額時依順序通知。</p>
 
         <div class="field" data-f="name">
@@ -216,7 +229,7 @@
         </div>
         <div class="hp" aria-hidden="true"><label>網站 <input id="f-website" tabindex="-1" autocomplete="off"></label></div>
         <p class="privacy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2e7d4f" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          <span>只收名字和 Email，只用在這堂課的聯絡，只有知識遊牧工作人員看得到，不會提供給第三方。想刪除資料，寫信到 <a href="https://knowmad.tw/contact-us/" target="_blank" rel="noopener">聯絡我們</a>。</span></p>
+          <span>只收名字和 Email，只用在這堂課的聯絡，只有知識遊牧工作人員看得到，不會提供給第三方。想刪除資料，寫信到 <a class="tap" href="https://knowmad.tw/contact-us/" target="_blank" rel="noopener">聯絡我們</a>。</span></p>
         <button class="btn" id="submitBtn" type="submit"><span id="btnText">送出報名</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
         <div class="form-msg" id="formMsg" role="alert"></div>
       </form>
@@ -227,7 +240,7 @@
       </div>
 
       <div class="done" id="done" hidden aria-live="polite">
-        <div class="done-art"><span id="doneGm"></span><div class="badge"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="c1" cx="66" cy="66" r="46" fill="#233363" stroke="#7fd1a6" stroke-width="4"/><path class="ck" d="M46 67l14 14 27-30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="done-art"><img src="../assets/img/peng/st/highfive.webp" alt="" width="407" height="373"><div class="badge"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="c1" cx="66" cy="66" r="46" fill="#233363" stroke="#7fd1a6" stroke-width="4"/><path class="ck" d="M46 67l14 14 27-30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
         <h2 id="doneTitle">報名收到了！</h2>
         <p id="doneText"></p>
         <ol class="next" id="next">
@@ -241,7 +254,6 @@
 
   <script type="module">
     import { CAMP, getEvent, signupId, saveSignup } from '../assets/portal-core.js';
-    import { globe } from '../assets/mascot/globe.js';
     const $ = (s) => document.querySelector(s);
     const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const form = $('#form');
@@ -350,7 +362,6 @@
       }
       form.hidden = true; $('#done').hidden = false;
       if (result === 'ok') sendAck(sid);
-      $('#doneGm').innerHTML = globe(16, { decorative: true });
       const full = taken >= cap;
       if (result === 'exists') {
         $('#doneTitle').textContent = '這個 Email 已經報名過了';

@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>知識遊牧｜活動報名中心</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="知識遊牧工作室">
+  <meta property="og:title" content="知識遊牧｜活動報名中心">
+  <meta property="og:description" content="知識遊牧工作室的活動報名入口：工作坊、講座、社群聚會的最新場次都在這裡。">
+  <meta property="og:url" content="https://knowmad.tw/knowmad-event-portal/">
+  <meta property="og:image" content="https://knowmad.tw/knowmad-event-portal/assets/og/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="知識遊牧｜活動報名中心 — 工作坊、講座、社群聚會的最新場次與線上調查入口。">
 
   <!-- 反索引（雛形階段，正式上線可拿掉） -->
@@ -234,8 +243,8 @@
       /* 深底換白色版 */
       filter: brightness(0) invert(1) drop-shadow(0 12px 32px rgba(0, 0, 0, 0.35));
     }
-    /* 吉祥物「地球小旅人」14 環島（assets/mascot/globe.js） */
-    .hero-gm { width: clamp(170px, 24vw, 236px); margin: calc(-1 * var(--sp-4)) auto var(--sp-3); filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .3)); }
+    /* 主視覺：彭其捷 Q 版揮手（assets/img/peng/st/，地球小旅人還不是最終版，先不用） */
+    .hero-gm { display: block; height: auto; width: clamp(150px, 18vw, 200px); margin: calc(-1 * var(--sp-4)) auto var(--sp-3); filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .3)); }
     .hero-eyebrow {
       font-family: var(--font-mono);
       font-size: 12px;
@@ -467,7 +476,6 @@
     .footer-links a:hover { color: #fff; }
     footer a:focus-visible { outline-color: #fff; }
   </style>
-  <link rel="stylesheet" href="assets/mascot/globe.css">
 </head>
 <body>
 
@@ -484,7 +492,6 @@
         <a href="#past" class="nav-secondary">過去的活動</a>
         <a href="#about" class="nav-secondary">關於</a>
         <a href="https://knowmad.tw/" target="_blank" rel="noopener">官網 ↗</a>
-        <a href="admin/" class="nav-secondary" title="後台（公司帳號登入）">後台</a>
       </nav>
     </div>
   </header>
@@ -493,7 +500,7 @@
   <!-- ───────── Hero ───────── -->
   <div class="hero">
     <div class="container hero-inner">
-      <div class="hero-gm gm-hover" id="heroGm" aria-hidden="true"></div>
+      <img class="hero-gm" src="assets/img/peng/st/bye.webp" alt="" aria-hidden="true" width="405" height="381">
       <p class="hero-eyebrow">Events · Workshops · Community</p>
       <h1>把學習，帶上路。</h1>
       <p class="hero-sub">
@@ -524,28 +531,28 @@
 
       <div class="events-grid" id="upcomingGrid">
 
-        <!-- 2026-12-09 重新開放：改用自己的報名表（Firestore event_signups），不再嵌 Google 表單 -->
+        <!-- 資料庫讀不到時的備用卡（2026-12-14：實戰課在近期、意願調查移到過去） -->
         <article class="event-card">
           <div class="event-meta">
-            <span class="event-tag event-tag--survey">意願調查</span>
-            <span class="event-status is-open">收集意願中</span>
+            <span class="event-tag event-tag--workshop">工作坊</span>
+            <span class="event-status is-open">報名中</span>
           </div>
-          <h3>意願調查：Claude Code AI 陪跑課</h3>
+          <h3>職場 AI Agent 實戰課（第一梯）</h3>
           <p>
-            帶一小群人直接升級進入「高階 AI 工作流程」，全日實體手把手。先留下資料，開課時第一個通知你。
+            小班陪跑的入門班，一天做出你自己的 AI Agent。十五堂課從 Claude Cowork 開始，再進終端機用 Claude Code，最後用 GitHub 存檔；講師彭其捷整天在現場。
           </p>
           <ul class="event-info">
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              日期：依大家的回覆安排
+              日期：2027/1/16（六）
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              地點：台北（實體）
+              地點：台北（實體，場地待定）
             </li>
           </ul>
-          <a href="forms/audience-survey.html" class="btn">
-            留下資料
+          <a href="events/ai-agent-camp.html" class="btn">
+            看介紹、報名
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
         </article>
@@ -565,8 +572,27 @@
 
       <div class="events-grid" id="pastGrid">
 
-        <!-- 目前沒有已結束的活動（Claude Code 意願調查 2026-12-09 重新開放，移回近期活動） -->
-        <p class="section-desc">目前沒有已結束的活動。</p>
+        <!-- 2026-12-14 結束：填過的人已加進職場 AI Agent 實戰課名單 -->
+        <article class="event-card">
+          <div class="event-meta">
+            <span class="event-tag event-tag--survey">意願調查</span>
+            <span class="event-status">已結束</span>
+          </div>
+          <h3>意願調查：Claude Code AI 陪跑課</h3>
+          <p>
+            帶一小群人直接升級進入「高階 AI 工作流程」，全日實體手把手。先留下資料，開課時第一個通知你。
+          </p>
+          <ul class="event-info">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              日期：依大家的回覆安排
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              地點：台北（實體）
+            </li>
+          </ul>
+        </article>
 
       </div>
     </div>
@@ -631,8 +657,6 @@
 
   <!-- 活動卡片從資料庫讀（後台 admin/ 編輯）；讀不到時保留上面寫死的那份 -->
   <script type="module">
-    import { globe } from './assets/mascot/globe.js';
-    document.getElementById('heroGm').innerHTML = globe(14, { decorative: true });
     import { listEvents, EVENT_STATUS, safeLink } from './assets/portal-core.js';
     const ST = Object.fromEntries(EVENT_STATUS.map((s) => [s.k, s]));
     const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

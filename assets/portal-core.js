@@ -46,8 +46,8 @@ export const DEFAULT_EVENTS = [{
   id: 'claude-code-coaching',
   title: '意願調查：Claude Code AI 陪跑課',
   tag: '意願調查',
-  status: 'survey',
-  signupOpen: true,
+  status: 'ended',          // 2026-12-14 結束：填過的人已加進實戰課名單
+  signupOpen: false,
   summary: '帶一小群人直接升級進入「高階 AI 工作流程」，全日實體手把手。先留下資料，開課時第一個通知你。',
   dateText: '依大家的回覆安排',
   placeText: '台北（實體）',
@@ -61,7 +61,7 @@ export const DEFAULT_EVENTS = [{
 export const CAMP = {
   id: 'ai-agent-camp-01',
   title: '職場 AI Agent 實戰課（第一梯）',
-  tag: '營隊',
+  tag: '工作坊',
   status: 'open',
   signupOpen: true,
   summary: '小班陪跑的入門班，一天做出你自己的 AI Agent。十五堂課從 Claude Cowork 開始，再進終端機用 Claude Code，最後用 GitHub 存檔；講師彭其捷整天在現場。',
