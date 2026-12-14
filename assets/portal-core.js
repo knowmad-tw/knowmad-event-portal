@@ -65,7 +65,7 @@ export const CAMP = {
   status: 'open',
   signupOpen: true,
   summary: '小班陪跑的入門班，一天做出你自己的 AI Agent。十五堂課從 Claude Cowork 開始，再進終端機用 Claude Code，最後用 GitHub 存檔；講師彭其捷整天在現場。',
-  dateText: '2027/1/16（六）',
+  dateText: '預計 2027 年 1 月',  // 簡易版期間；正式頁上線、日期確定再改
   placeText: '台北（實體，場地待定）',
   link: 'events/ai-agent-camp-simple.html',  // 簡易版：正式頁上線改回 events/ai-agent-camp.html（資料庫 link 也要改）
   linkLabel: '看介紹、報名',
