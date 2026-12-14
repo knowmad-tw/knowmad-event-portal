@@ -10,13 +10,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="知識遊牧工作室">
   <meta property="og:title" content="職場 AI Agent 實戰課（第一梯）｜知識遊牧">
-  <meta property="og:description" content="一天帶走你的 AI Agent。2027/1/16（六）台北實體，小班制，名額有限。">
+  <meta property="og:description" content="一天帶走你的 AI Agent。2027/1/16（六）台北實體。先留下名字和 Email，正式開放報名時通知你。">
   <meta property="og:url" content="https://knowmad.tw/knowmad-event-portal/events/ai-agent-camp-simple.html">
   <meta property="og:image" content="https://knowmad.tw/knowmad-event-portal/assets/og/camp.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="一天帶走你的 AI Agent。2027/1/16（六）台北實體，小班制，名額有限。">
+  <meta name="description" content="一天帶走你的 AI Agent。2027/1/16（六）台北實體。先留下名字和 Email，正式開放報名時通知你。">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#233363">
@@ -44,6 +44,22 @@
     .go:hover { background: #c0613f; }
     .go:focus-visible, header a:focus-visible { outline: 3px solid #146C94; outline-offset: 3px; }
     .hint { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+    .fm { margin: 22px auto 0; width: min(420px, 100%); padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 20px; text-align: left; }
+    .fm h2 { margin: 0 0 4px; font-size: 20px; font-weight: 900; color: var(--ink); text-align: center; }
+    .fm .sub { margin: 0 0 14px; font-size: 14px; color: var(--muted); text-align: center; }
+    .fm label { display: block; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--ink); }
+    .fm input { display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; font: 16px var(--font); color: var(--text); background: #fff; }
+    .fm input:focus { outline: none; border-color: #146C94; box-shadow: 0 0 0 3px rgba(20,108,148,.15); }
+    .fm input[aria-invalid="true"] { border-color: #C63F31; }
+    .fm .go { width: 100%; margin-top: 18px; border: 0; cursor: pointer; font-family: var(--font); }
+    .fm .go:disabled { opacity: .6; cursor: default; }
+    .fm .msg { min-height: 20px; margin: 8px 0 0; font-size: 14px; color: #C63F31; text-align: center; }
+    .fm .priv { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+    .hp { position: absolute; left: -9999px; }
+    .done { text-align: center; }
+    .done img { width: 180px; height: auto; }
+    .done h2 { margin: 6px 0 6px; font-size: 22px; font-weight: 900; color: var(--ink); }
+    .done p { margin: 0; color: var(--muted); font-size: 15px; }
     footer { padding: 20px 24px 28px; text-align: center; font-size: 13px; color: var(--muted); }
     footer a { color: var(--muted); display: inline-block; padding: 8px 2px; }
   </style>
@@ -51,7 +67,7 @@
 <body>
   <header><a href="https://knowmad.tw/" aria-label="回知識遊牧工作室官網"><img src="../assets/logo/square-logo.png" alt="" width="28" height="28">知識遊牧工作室</a></header>
   <main>
-    <span class="k">第一梯報名中</span>
+    <span class="k">先留下資訊・還不用報名</span>
     <h1>職場 AI Agent 實戰課</h1>
     <p class="lead">一天從看懂到做出來，帶走一個替你做事的 AI Agent。</p>
     <ul class="facts">
@@ -60,14 +76,63 @@
       <li>小班制・名額有限</li>
     </ul>
     <div class="qr">
-      <img src="../assets/qr/camp-signup-qr.svg" alt="報名 QR code：掃描後打開報名表" width="370" height="370">
-      <b>掃描立即報名</b>
-      <small>只要名字和 Email，30 秒填完</small>
+      <img src="../assets/qr/camp-interest-qr.svg" alt="QR code：掃描後打開這一頁留下資訊" width="370" height="370">
+      <b>掃描留下資訊</b>
+      <small>不是報名、不用繳費，正式開放時通知你</small>
     </div>
-    <a class="go" href="../forms/ai-agent-camp.html">用這支手機報名
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-    <p class="hint">送出後會馬上收到「收到報名」通知信，幾天內再寄確認信。</p>
+    <p class="hint"><a href="../assets/qr/camp-interest-card.png" download="職場AIAgent實戰課-留下資訊QR.png" style="color:var(--muted);display:inline-block;padding:8px 2px">下載 QR 圖卡，傳給朋友</a></p>
+
+    <form class="fm" id="fm" novalidate>
+      <h2>有興趣？留下名字和 Email</h2>
+      <p class="sub">現在<b>還不用報名，也不用繳費</b>。課程細節確定、正式開放報名時，會第一個寫信通知你。</p>
+      <label for="f-name">名字</label>
+      <input id="f-name" maxlength="60" autocomplete="name" required>
+      <label for="f-email">Email</label>
+      <input id="f-email" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+      <div class="hp" aria-hidden="true"><label>網站 <input id="f-website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="go" id="btn" type="submit">送出，之後通知我</button>
+      <p class="msg" id="msg" role="alert"></p>
+      <p class="priv">只收名字和 Email，只有知識遊牧工作人員看得到，不會提供給第三方。</p>
+    </form>
+    <div class="fm done" id="done" hidden aria-live="polite">
+      <img src="../assets/img/peng/st/highfive.webp" alt="" width="407" height="373">
+      <h2 id="doneT">收到了，謝謝你！</h2>
+      <p id="doneP"></p>
+    </div>
   </main>
   <footer>© 2026 知識遊牧工作室 · <a href="https://knowmad.tw/contact-us/" target="_blank" rel="noopener">聯絡我們</a></footer>
+  <script type="module">
+    /* 留下資訊：寫進 event_signups（跟正式報名表同一個集合與 id 規則），再請後端寄「收到你的資料」通知。
+       活動的 signupMode=interest 時，後端寄的是「不用報名、不用繳費」版本（knowmad-backend event_signup_mail.py）。 */
+    import { CAMP, signupId, saveSignup } from '../assets/portal-core.js';
+    const $ = (s) => document.querySelector(s);
+    const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    const ACK_URL = 'https://knowmad-ai-brain.onrender.com/api/event-signup/ack';
+    $('#fm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('#msg').textContent = '';
+      if ($('#f-website').value) return;
+      const name = $('#f-name').value.trim(), email = $('#f-email').value.trim();
+      $('#f-name').setAttribute('aria-invalid', String(!name));
+      $('#f-email').setAttribute('aria-invalid', String(!EMAIL_RE.test(email)));
+      if (!name) { $('#msg').textContent = '請留一個名字，寄信時會這樣稱呼你。'; $('#f-name').focus(); return; }
+      if (!EMAIL_RE.test(email)) { $('#msg').textContent = 'Email 格式看起來不太對，再確認一下。'; $('#f-email').focus(); return; }
+      const btn = $('#btn'); btn.disabled = true; btn.textContent = '送出中…';
+      let r, sid;
+      try {
+        sid = await signupId(CAMP.id, email);
+        r = await saveSignup(sid, { eventId: CAMP.id, name, email, origin: 'form' });
+      } catch (err) {
+        console.error(err);
+        btn.disabled = false; btn.textContent = '送出，之後通知我';
+        $('#msg').textContent = '沒送出去，可能是網路不穩，等一下再按一次。';
+        return;
+      }
+      if (r === 'ok') fetch(ACK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: sid }), keepalive: true }).catch(() => {});
+      $('#fm').hidden = true; $('#done').hidden = false;
+      if (r === 'exists') { $('#doneT').textContent = '你已經留過資料了'; $('#doneP').textContent = '我們有收到，不用再填一次。正式開放報名時會寄信通知你。'; }
+      else $('#doneP').textContent = `${name}，正式開放報名時，會寄信到 ${email} 通知你。幾分鐘內也會先收到一封「收到你的資料」通知信。`;
+    });
+  </script>
 </body>
 </html>
