@@ -854,6 +854,14 @@
     .fd-a a:first-child { background: #D97757; color: #fff; }
     .fd-a a:last-child { background: #ECE5D9; color: var(--ink-2); }
     .fact .fee-btn { display: flex; width: max-content; margin-top: 8px; }
+    /* 報名 QR code 視窗（沿用 fee-dlg 外觀） */
+    .qr-dlg { width: min(440px, calc(100vw - 32px)); text-align: center; }
+    .qr-dlg img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1350; margin-top: 14px; border-radius: 14px; background: #233363; }
+    .qr-dlg .fd-a a, .qr-dlg .fd-a button { flex: 1; display: grid; place-items: center; height: 44px; border-radius: 9999px; font: 700 14px var(--font); text-decoration: none; border: 0; cursor: pointer; }
+    .qr-dlg .fd-a button { background: #ECE5D9; color: var(--ink-2); }
+    .btn-qr { width: 48px; padding: 0; }
+    .final .qr-open { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 4px; border: 0; background: none; color: rgba(255,255,255,.8); font: 500 14px var(--font); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+    .final .qr-open:hover { color: #fff; }
 
     /* ══ 首屏左欄：留白與層次 ══ */
     .title { margin-top: 26px; }
@@ -938,6 +946,7 @@
           <div class="cta">
             <a class="btn btn-glow mag" href="../forms/ai-agent-camp.html">報名第一梯
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            <button type="button" class="btn btn-line btn-qr mag" data-qr aria-label="打開報名 QR code" title="報名 QR code"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 18v3"/></svg></button>
             <a class="btn btn-line mag" href="#syllabus">看 15 堂課綱<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
           </div>
           <div class="meta">
@@ -1292,6 +1301,7 @@
         <p class="rv">小班制，講師全天陪跑，一天做出你的 Agent。第一梯是體驗班，上完會看大家的回饋，再決定第二梯什麼時候開。</p>
         <a class="btn btn-glow mag rv" href="../forms/ai-agent-camp.html">報名第一梯
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <div><button type="button" class="qr-open" data-qr><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M17 21h4v-4M14 18v3"/></svg>用手機掃 QR code 報名</button></div>
         <p class="privacy">報名只收名字和 Email，只有知識遊牧工作人員看得到，不會提供給第三方。</p>
       </div>
     </section>
@@ -1305,6 +1315,14 @@
   </footer>
 
 
+  <dialog class="fee-dlg qr-dlg" id="qrDlg" aria-labelledby="qrDlgT">
+    <button type="button" class="fd-x" id="qrX" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="fd-k">✻ 掃描就能報名</p>
+    <h3 id="qrDlgT">報名 QR code</h3>
+    <p class="fd-d">用手機相機掃一下，直接打開報名表。也可以下載下來，傳給想一起來的朋友。</p>
+    <img id="qrImg" alt="職場 AI Agent 實戰課報名 QR code：掃描後打開報名表" width="1080" height="1350">
+    <div class="fd-a"><a href="../assets/qr/camp-signup-card.png" download="職場AIAgent實戰課-報名QR.png">下載圖卡</a><button type="button" id="qrCopy">複製報名連結</button></div>
+  </dialog>
   <dialog class="fee-dlg" id="feeDlg" aria-labelledby="feeDlgT">
     <button type="button" class="fd-x" id="feeX" aria-label="關閉"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <p class="fd-k">✻ 上課要自備</p>
@@ -1606,6 +1624,18 @@
       };
       addEventListener('scroll', spy, { passive: true }); spy();
     }
+
+    /* 報名 QR code 視窗：打開時才載入圖卡 */
+    const qd = $('#qrDlg'), qi = $('#qrImg');
+    const FORM_URL = new URL('../forms/ai-agent-camp.html', location.href).href;
+    $$('[data-qr]').forEach((b) => b.addEventListener('click', () => { if (!qi.src) qi.src = '../assets/qr/camp-signup-card.png'; qd.showModal(); }));
+    $('#qrX').addEventListener('click', () => qd.close());
+    qd.addEventListener('click', (e) => { if (e.target === qd) qd.close(); });
+    $('#qrCopy').addEventListener('click', async (e) => {
+      try { await navigator.clipboard.writeText(FORM_URL); e.target.textContent = '已複製 ✓'; }
+      catch { e.target.textContent = FORM_URL; }
+      setTimeout(() => { e.target.textContent = '複製報名連結'; }, 2000);
+    });
 
     /* 訂閱說明視窗 */
     const fd = $('#feeDlg');
