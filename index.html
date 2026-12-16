@@ -137,9 +137,10 @@
     .feature h3 a:hover { color: var(--primary-link); }
     .feature p { margin: 0; color: var(--text-secondary); }
     .feature-side { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-4); background: var(--primary-soft); border-left: 1px solid var(--line); }
-    .feature-side img { position: absolute; top: var(--sp-3); right: var(--sp-3); width: 132px; height: auto; transition: transform .35s var(--ease); }
+    .feature-side img { align-self: center; width: 120px; height: auto; margin: 0 0 var(--sp-1); transition: transform .35s var(--ease); }
     .feature:hover .feature-side img { transform: translateY(-4px) rotate(-2deg); }
     .feature-side .btn { width: 100%; position: relative; }
+    .feature-side .btn--secondary { height: 44px; background: #fff; }
     .feature-note { position: relative; margin: 0; font-size: 13px; color: var(--text-secondary); text-align: center; }
     @media (max-width: 760px) {
       .feature { grid-template-columns: 1fr; }
@@ -246,6 +247,7 @@
           <div class="feature-side">
             <!-- 簡易版：正式頁上線改回 events/ai-agent-camp.html -->
             <a href="events/ai-agent-camp-simple.html" class="btn">留下資訊</a>
+            <a href="events/ai-agent-camp.html" class="btn btn--secondary">看完整課程介紹</a>
           </div>
         </article>
       </div>
@@ -334,7 +336,7 @@
     const seatText = (e) => Math.max(0, e.capacity - (e.seatsTaken || 0)) ? '名額有限，額滿為止' : '已額滿，可報名候補';
 
     function feature(e, i) {
-      const link = safeLink(e.link);
+      const link = safeLink(e.link), full = safeLink(e.fullLink);
       const ext = link.startsWith('https') ? ' target="_blank" rel="noopener"' : '';
       const info = [e.dateText && `<li>${ICON.date}${esc(e.dateText)}</li>`, e.placeText && `<li>${ICON.place}${esc(e.placeText)}</li>`].filter(Boolean).join('');
       const note = interest(e) ? '不是報名、不用繳費，正式開放時通知你' : e.capacity ? seatText(e) : '';
@@ -352,6 +354,7 @@
           <img src="assets/img/peng/st/${ART[i % ART.length]}.webp" alt="" aria-hidden="true" width="420" height="410" loading="lazy">
           ${btn}
           ${note ? `<p class="feature-note">${esc(note)}</p>` : ''}
+          ${full && full !== link ? `<a href="${esc(full)}" class="btn btn--secondary">${esc(e.fullLabel || '看完整課程介紹')}</a>` : ''}
         </div>
       </article>`;
     }
