@@ -29,457 +29,168 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 
   <style>
-    /* 色票、字級、元件規格一律照 AI 中心 public/design-guideline.md（行銷頁那一套） */
+    /* 色票、字級、元件規格一律照 AI 中心 public/design-guideline.md（行銷頁那一套）
+       2026-12-16 L4 改版：首屏縮成左文右圖、報名中的場次做主卡、過去的活動改清單、補載入／空／錯誤狀態 */
     :root {
-      /* 中性色 */
-      --text: #202220;
-      --text-secondary: #5a5a5a;
-      --bg: #ffffff;
-      --bg-alt: rgba(0, 0, 0, 0.05);
-      --fg-alt: #f6f6f6;
-      --line: #dcdfe3;
-      --gray-500: #6F7787;
-
-      /* 品牌藍（從 logo 取樣的四色） */
-      --primary: #233363;
-      --primary-dark: #1a274a;
-      --primary-soft: rgba(35, 51, 99, 0.08);
-      --primary-link: #146C94;
-      --primary-mid: #52618E;
-      --primary-light: #6A9BB7;
-
-      /* 狀態 */
-      --ok: #17705C;
-      --alert: #C63F31;
-
-      /* 字型：Roboto 在前，中文自動落到 Noto Sans TC */
+      --text: #202220; --text-secondary: #5a5a5a; --bg: #ffffff; --bg-alt: rgba(0, 0, 0, 0.05); --fg-alt: #f6f6f6;
+      --line: #dcdfe3; --gray-500: #6F7787;
+      --primary: #233363; --primary-dark: #1a274a; --primary-soft: rgba(35, 51, 99, 0.08);
+      --primary-link: #146C94; --primary-mid: #52618E; --primary-light: #6A9BB7;
+      --ok: #17705C; --ok-soft: rgba(23, 112, 92, .10); --watch: #8a6d1f; --watch-soft: rgba(138, 109, 31, .10); --alert: #C63F31;
       --font: Roboto, "Noto Sans TC", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-
-      /* 行銷頁字級 */
-      --fs-huge: 42px;
-      --fs-xl: 32px;
-      --fs-lg: 28px;
-      --fs-md: 24px;
-      --fs-normal: 16px;
-      --fs-small: 14px;
-
-      /* 間距 1–5 */
-      --sp-1: .25rem;
-      --sp-2: .5rem;
-      --sp-3: 1rem;
-      --sp-4: 1.5rem;
-      --sp-5: 3rem;
+      --fs-huge: 42px; --fs-xl: 32px; --fs-lg: 28px; --fs-md: 24px; --fs-normal: 16px; --fs-small: 14px;
+      --sp-1: .25rem; --sp-2: .5rem; --sp-3: 1rem; --sp-4: 1.5rem; --sp-5: 3rem;
       --sp-section: clamp(1.5rem, 4vw, 3rem);
-
-      /* 圓角只有兩個值 */
-      --radius-ctl: 6px;
-      --radius-card: 8px;
-      --radius-pill: 9999px;
-
-      --focus-ring: 0 0 0 3px rgba(20, 108, 148, .14);
+      --radius-ctl: 4px; --radius-card: 8px; --radius-pill: 9999px;
+      --focus-ring: 0 0 0 3px rgba(20, 108, 148, .18);
+      --ease: cubic-bezier(.2, 0, 0, 1);
     }
-
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-
-    body {
-      margin: 0;
-      font-family: var(--font);
-      font-size: var(--fs-normal);
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
+    body { margin: 0; font-family: var(--font); font-size: var(--fs-normal); color: var(--text); background: var(--bg); line-height: 1.7; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     a { color: var(--primary-link); }
     a:focus-visible { outline: 2px solid var(--primary-link); outline-offset: 2px; border-radius: 2px; }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 var(--sp-4);
-    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 var(--sp-4); }
     @media (max-width: 640px) { .container { padding: 0 var(--sp-3); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 
-    /* ───────── 頁首（行銷頁） ───────── */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      gap: var(--sp-3);
-      padding-block: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: var(--sp-3);
-      text-decoration: none;
-      min-height: 44px;
-    }
+    /* ── 頁首 ── */
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .nav-inner { display: flex; align-items: center; gap: var(--sp-3); padding-block: 12px; }
+    .brand { display: flex; align-items: center; gap: var(--sp-3); text-decoration: none; min-height: 44px; }
     .brand img { height: 30px; width: auto; display: block; }
-    .brand-label {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      padding-left: var(--sp-3);
-      border-left: 1px solid var(--line);
-      white-space: nowrap;
-    }
+    .brand-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary); padding-left: var(--sp-3); border-left: 1px solid var(--line); white-space: nowrap; }
     .nav-spacer { flex: 1; }
-    .nav-links { display: flex; gap: var(--sp-2); align-items: center; }
-    .nav-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 0 var(--sp-2);
-      color: var(--text);
-      font-size: var(--fs-small);
-      font-weight: 500;
-      text-decoration: none;
-      white-space: nowrap;
-      border-radius: var(--radius-ctl);
-      transition: color .12s, background .12s;
-    }
+    .nav-links { display: flex; gap: var(--sp-1); align-items: center; }
+    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-2); color: var(--text); font-size: var(--fs-small); font-weight: 500; text-decoration: none; white-space: nowrap; border-radius: var(--radius-ctl); transition: color .15s, background .15s; }
     .nav-links a:hover { color: var(--primary); background: var(--primary-soft); }
-    @media (max-width: 760px) {
-      .nav-links .nav-secondary { display: none; }
-    }
-    @media (max-width: 480px) {
-      .brand-label { display: none; }
-    }
+    @media (max-width: 760px) { .nav-links .nav-secondary { display: none; } }
+    @media (max-width: 480px) { .brand-label { display: none; } }
 
-    /* ───────── 按鈕（特大 48px） ───────── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--sp-2);
-      height: 48px;
-      padding: 0 24px;
-      font-family: var(--font);
-      font-size: 20px;
-      font-weight: 500;
-      line-height: 1;
-      color: #fff;
-      background: var(--primary);
-      border: 1px solid transparent;
-      border-radius: var(--radius-ctl);
-      cursor: pointer;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background .12s, border-color .12s, box-shadow .12s, color .12s;
-    }
+    /* ── 按鈕：48px、圓角 4px ── */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); height: 48px; padding: 0 24px; font: 500 var(--fs-normal)/1 var(--font); color: #fff; background: var(--primary); border: 1px solid transparent; border-radius: var(--radius-ctl); cursor: pointer; text-decoration: none; white-space: nowrap; transition: background .15s, border-color .15s, box-shadow .15s, color .15s; }
+    .btn svg { transition: transform .25s var(--ease); }
     .btn:hover { background: var(--primary-dark); }
+    .btn:hover svg { transform: translateX(3px); }
     .btn:focus-visible { outline: 0; border-color: var(--primary-link); box-shadow: var(--focus-ring); }
-    .btn--secondary {
-      background: #fff;
-      color: var(--primary);
-      border-color: var(--line);
-    }
+    .btn--secondary { background: #fff; color: var(--primary); border-color: var(--line); }
     .btn--secondary:hover { background: var(--primary-soft); border-color: var(--primary); }
-    .btn:disabled, .btn.is-disabled {
-      background: var(--fg-alt);
-      color: var(--gray-500);
-      border-color: var(--line);
-      cursor: not-allowed;
-    }
-    /* 深色區塊上的兩種 */
     .btn--on-dark { background: #fff; color: var(--primary); }
     .btn--on-dark:hover { background: var(--fg-alt); color: var(--primary-dark); }
-    .btn--ghost-dark {
-      background: transparent;
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.4);
-    }
-    .btn--ghost-dark:hover { background: rgba(255, 255, 255, 0.1); }
-    .hero .btn:focus-visible { border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
+    .btn--on-dark svg { transform: rotate(90deg); }
+    .btn--on-dark:hover svg { transform: rotate(90deg) translateX(3px); }
+    .btn:disabled, .btn.is-disabled { background: var(--fg-alt); color: var(--gray-500); border-color: var(--line); cursor: not-allowed; }
+    .link-on-dark { color: rgba(246, 246, 246, .82); font-size: var(--fs-small); text-underline-offset: 4px; padding: 12px 4px; }
+    .link-on-dark:hover { color: #fff; }
 
-    /* ───────── Hero（深色強調區塊） ───────── */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      color: #fff;
-      padding-block: clamp(3rem, 8vw, 6rem);
-      background:
-        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(106, 155, 183, 0.35) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 40% at 50% 100%, rgba(82, 97, 142, 0.28) 0%, transparent 70%),
-        linear-gradient(180deg, #1a274a 0%, #233363 55%, #2a3d76 100%);
+    /* ── 首屏：深色、左文右圖，桌機約 320px 高 ── */
+    .hero { position: relative; overflow: hidden; color: #fff;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(106, 155, 183, .35) 0%, transparent 65%), radial-gradient(ellipse 50% 40% at 50% 100%, rgba(82, 97, 142, .28) 0%, transparent 70%), linear-gradient(180deg, #1a274a 0%, #233363 55%, #2a3d76 100%); }
+    .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px); background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%); mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%); }
+    .hero-inner { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--sp-4); padding-top: clamp(1.5rem, 4vw, 3rem); }
+    .hero-text { padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+    .hero-eyebrow { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(246, 246, 246, .6); margin: 0 0 var(--sp-2); }
+    .hero h1 { font-size: var(--fs-huge); font-weight: 600; line-height: 1.25; margin: 0 0 var(--sp-2); letter-spacing: -.5px; }
+    .hero-sub { font-size: var(--fs-normal); color: rgba(246, 246, 246, .82); margin: 0 0 var(--sp-4); max-width: 34em; }
+    .hero-actions { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+    .hero-live { display: inline-flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-3); padding: 4px 12px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); font-size: var(--fs-small); color: rgba(246, 246, 246, .9); }
+    .hero-live i { width: 8px; height: 8px; border-radius: 50%; background: #7fd1a6; box-shadow: 0 0 0 0 rgba(127, 209, 166, .6); animation: ping 2s infinite; }
+    @keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(127, 209, 166, 0); } 100% { box-shadow: 0 0 0 0 rgba(127, 209, 166, 0); } }
+    .hero-gm { display: block; width: 210px; height: auto; filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .3)); }
+    @media (max-width: 760px) {
+      .hero h1 { font-size: var(--fs-xl); }
+      .hero-gm { width: 120px; }
+      .hero-inner { gap: var(--sp-2); }
     }
-    .hero::before {
-      content: "";
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-      background-size: 48px 48px;
-      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
-              mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
-      pointer-events: none;
-    }
-    .hero-inner {
-      position: relative;
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .hero-logo {
-      display: block;
-      width: 72px; height: 72px;
-      margin: 0 auto var(--sp-4);
-      /* 深底換白色版 */
-      filter: brightness(0) invert(1) drop-shadow(0 12px 32px rgba(0, 0, 0, 0.35));
-    }
-    /* 主視覺：彭其捷＋AI 小夥伴一起揮手（assets/img/peng/st/，地球小旅人還不是最終版，先不用） */
-    .hero-gm { display: block; height: auto; width: clamp(170px, 20vw, 230px); margin: calc(-1 * var(--sp-4)) auto var(--sp-3); filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .3)); }
-    .hero-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(246, 246, 246, 0.6);
-      margin: 0 0 var(--sp-3);
-    }
-    .hero h1 {
-      font-size: clamp(32px, 4.5vw, 42px);
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.1;
-      letter-spacing: -0.5px;
-      margin: 0 0 var(--sp-4);
-    }
-    .hero-sub {
-      font-size: clamp(15px, 1.6vw, 17px);
-      color: rgba(246, 246, 246, 0.82);
-      line-height: 1.6;
-      max-width: 640px;
-      margin: 0 auto var(--sp-5);
-    }
-    .hero-actions {
-      display: flex; gap: var(--sp-3);
-      justify-content: center; flex-wrap: wrap;
-    }
-    .hero-chips {
-      display: flex; gap: var(--sp-2); justify-content: center; flex-wrap: wrap;
-      margin-top: var(--sp-5);
-    }
-    .chip {
-      display: inline-flex; align-items: center;
-      padding: 6px 14px;
-      font-size: var(--fs-small);
-      color: rgba(246, 246, 246, 0.82);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-pill);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-    }
+    @media (max-width: 480px) { .hero-inner { grid-template-columns: 1fr; } .hero-gm { display: none; } }
 
-    /* ───────── Section：白與淺灰交替 ───────── */
+    /* ── Section ── */
     section { padding-block: var(--sp-section); }
-    section + section { padding-top: var(--sp-section); }
     .section-alt { background: var(--bg-alt); }
-    .section-head {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto var(--sp-5);
-    }
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--primary-link);
-      margin: 0 0 var(--sp-2);
-    }
-    .section-title {
-      font-size: var(--fs-xl);
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--text);
-      margin: 0 0 var(--sp-3);
-    }
-    .section-desc {
-      font-size: var(--fs-normal);
-      color: var(--text-secondary);
-      margin: 0;
-    }
-    @media (max-width: 640px) {
-      .section-title { font-size: var(--fs-lg); }
-      .section-desc { text-align: left; }
-    }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; margin: 0 0 var(--sp-4); }
+    .section-eyebrow { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--primary-link); margin: 0 0 var(--sp-1); }
+    .section-title { font-size: var(--fs-lg); font-weight: 600; line-height: 1.4; margin: 0; }
+    .section-desc { font-size: var(--fs-small); color: var(--text-secondary); margin: 0; max-width: 32em; }
 
-    /* ───────── 活動卡片 ───────── */
-    .events-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 360px));
-      justify-content: center;
-      gap: var(--sp-4);
-    }
-    .event-card {
-      display: flex;
-      flex-direction: column;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-card);
-      padding: var(--sp-4);
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-    }
-    .event-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 32px rgba(35, 51, 99, 0.14);
-      border-color: var(--primary);
-    }
-    .event-meta {
-      display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
-      margin-bottom: var(--sp-3);
-    }
-    .event-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 10px;
-      font-size: var(--fs-small);
-      font-weight: 500;
-      border-radius: var(--radius-pill);
-      background: var(--bg-alt);
-      color: var(--text-secondary);
-    }
+    /* ── 標籤與狀態 ── */
+    .event-tag { display: inline-flex; align-items: center; padding: 2px 10px; font-size: var(--fs-small); font-weight: 500; border-radius: var(--radius-pill); background: rgba(35, 51, 99, .10); color: var(--primary); white-space: nowrap; }
     .event-tag--survey { background: rgba(20, 108, 148, .12); color: var(--primary-link); }
-    .event-tag--workshop { background: rgba(35, 51, 99, .10); color: var(--primary); }
-    .event-status {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      color: var(--ok);
-    }
-    .event-status::before {
-      content: "●";
-      margin-right: 6px;
-    }
-    .event-status.is-pending { color: var(--text-secondary); }
-    .event-status.is-pending::before { color: var(--gray-500); }
-    .event-status.is-open { color: #2e7d4f; }
-    .event-status.is-open::before { color: #2e9e62; }
-    .event-status.is-ended { color: var(--text-secondary); }
-    .event-status.is-ended::before { color: var(--gray-500); }
-    .event-card h3 {
-      font-size: var(--fs-md);
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--text);
-      margin: 0 0 var(--sp-2);
-    }
-    .event-card p {
-      font-size: var(--fs-normal);
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin: 0 0 var(--sp-4);
-      flex: 1;
-    }
-    .event-info {
-      display: grid; gap: var(--sp-1);
-      margin: 0 0 var(--sp-4);
-      padding: 0;
-      list-style: none;
-      font-size: var(--fs-small);
-      color: var(--text-secondary);
-    }
-    .event-info li { display: flex; align-items: flex-start; gap: var(--sp-2); line-height: 1.6; }
-    .event-info svg { flex-shrink: 0; color: var(--primary-link); margin-top: 3px; }
-    .event-card .btn { width: 100%; }
+    .event-status { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; background: var(--ok-soft); color: var(--ok); white-space: nowrap; }
+    .event-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .event-status.is-pending { background: var(--watch-soft); color: var(--watch); }
+    .event-status.is-ended { background: var(--bg-alt); color: var(--text-secondary); }
+    .event-info { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-secondary); }
+    .event-info li { display: flex; align-items: center; gap: var(--sp-2); }
+    .event-info svg { flex-shrink: 0; color: var(--primary-link); }
 
-    /* 預告卡 */
-    .event-card--upcoming { border-style: dashed; }
-    .event-card--upcoming:hover { transform: none; box-shadow: none; border-color: var(--line); }
-
-    /* 已結束的卡 */
-    .event-card--ended { background: #fff; }
-    .event-card--ended h3 { color: var(--text-secondary); }
-    .event-card--ended:hover { transform: none; box-shadow: none; border-color: var(--line); }
-    .event-note {
-      font-size: var(--fs-small);
-      color: var(--text-secondary);
-      margin: calc(-1 * var(--sp-3)) 0 var(--sp-4);
+    /* ── 主卡：報名中的場次。標題區（白）＋行動區（淡藍）分開 ── */
+    .feature { display: grid; grid-template-columns: 1fr 300px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; transition: box-shadow .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease); }
+    .feature:hover { box-shadow: 0 16px 40px rgba(35, 51, 99, .12); border-color: var(--primary-light); transform: translateY(-2px); }
+    .feature + .feature { margin-top: var(--sp-4); }
+    .feature-body { padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-3); }
+    .feature-meta { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+    .feature h3 { font-size: var(--fs-md); font-weight: 600; line-height: 1.5; margin: 0; }
+    .feature h3 a { color: inherit; text-decoration: none; }
+    .feature h3 a:hover { color: var(--primary-link); }
+    .feature p { margin: 0; color: var(--text-secondary); }
+    .feature-side { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-4); background: var(--primary-soft); border-left: 1px solid var(--line); }
+    .feature-side img { position: absolute; top: var(--sp-3); right: var(--sp-3); width: 132px; height: auto; transition: transform .35s var(--ease); }
+    .feature:hover .feature-side img { transform: translateY(-4px) rotate(-2deg); }
+    .feature-side .btn { width: 100%; position: relative; }
+    .feature-note { position: relative; margin: 0; font-size: 13px; color: var(--text-secondary); text-align: center; }
+    @media (max-width: 760px) {
+      .feature { grid-template-columns: 1fr; }
+      .feature-side { border-left: 0; border-top: 1px solid var(--line); padding-top: var(--sp-3); }
+      .feature-side img { display: none; }
     }
 
-    /* ───────── About ───────── */
-    .about-diff {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--sp-4);
-      padding: var(--sp-4);
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-card);
-      max-width: 880px;
-      margin: 0 auto;
-    }
-    @media (max-width: 640px) { .about-diff { grid-template-columns: 1fr; } }
-    .diff-cell h3 {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin: 0 0 var(--sp-2);
-    }
-    .diff-cell ul {
-      list-style: none; padding: 0; margin: 0;
-      font-size: var(--fs-small);
-      color: var(--text);
-    }
-    .diff-cell li { padding: var(--sp-1) 0; line-height: 1.6; }
-    .diff-cell li::before { content: "· "; color: var(--text-secondary); }
-    .diff-cell--portal h3 { color: var(--primary-link); }
-    .diff-cell--portal { padding-left: var(--sp-3); border-left: 2px solid var(--primary-link); }
+    /* ── 過去的活動：清單列 ── */
+    .past-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-card); }
+    .past-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); }
+    .past-row + .past-row { border-top: 1px solid var(--line); }
+    .past-row h3 { margin: 0; font-size: var(--fs-normal); font-weight: 500; line-height: 1.5; }
+    .past-row small { display: block; font-size: 13px; color: var(--text-secondary); }
+    .past-row .btn { height: 40px; padding: 0 16px; font-size: var(--fs-small); }
+    @media (max-width: 640px) { .past-row { grid-template-columns: 1fr; gap: var(--sp-1); padding: var(--sp-3); } .past-row .event-tag { justify-self: start; } }
 
-    /* ───────── 頁尾 ───────── */
-    footer {
-      background: var(--primary);
-      color: rgba(246, 246, 246, 0.82);
-      padding-block: var(--sp-5);
-      font-size: var(--fs-small);
-    }
-    .footer-inner {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: var(--sp-3) var(--sp-4);
-    }
+    /* ── 載入中、空、錯誤 ── */
+    .skeleton { height: 220px; border-radius: var(--radius-card); border: 1px solid var(--line); background: linear-gradient(90deg, #f3f4f6 25%, #e9ebef 37%, #f3f4f6 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; }
+    .skeleton--row { height: 64px; }
+    @keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+    .empty { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4); background: #fff; border: 1px dashed var(--line); border-radius: var(--radius-card); color: var(--text-secondary); }
+    .empty b { display: block; color: var(--text); font-weight: 500; }
+    .empty svg { flex-shrink: 0; color: var(--primary-light); }
+    .notice { margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-ctl); background: var(--watch-soft); color: var(--watch); font-size: var(--fs-small); }
+
+    /* ── 關於：兩欄對照 ── */
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+    @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
+    .about-cell { padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--radius-card); background: #fff; }
+    .about-cell--portal { border-color: var(--primary-link); box-shadow: inset 4px 0 0 var(--primary-link); }
+    .about-cell h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-normal); font-weight: 600; }
+    .about-cell .k { font-family: var(--font-mono); font-size: 12px; letter-spacing: 2px; color: var(--text-secondary); }
+    .about-cell--portal .k { color: var(--primary-link); }
+    .about-cell ul { list-style: none; margin: var(--sp-2) 0 0; padding: 0; font-size: var(--fs-small); }
+    .about-cell li { display: flex; gap: var(--sp-2); padding: var(--sp-1) 0; }
+    .about-cell li::before { content: "✓"; color: var(--primary-light); font-weight: 700; }
+    .about-cell--portal li::before { color: var(--primary-link); }
+
+    /* ── 頁尾 ── */
+    footer { background: var(--primary); color: rgba(246, 246, 246, .82); padding-block: var(--sp-5); font-size: var(--fs-small); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); }
     .footer-brand { display: flex; flex-direction: column; gap: var(--sp-1); }
-    .footer-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: rgba(246, 246, 246, 0.6);
-    }
+    .footer-meta { font-family: var(--font-mono); font-size: 12px; color: rgba(246, 246, 246, .6); }
     .footer-links { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); }
-    .footer-links a {
-      display: inline-flex; align-items: center; min-height: 44px;
-      color: rgba(246, 246, 246, 0.78);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
+    .footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(246, 246, 246, .78); text-decoration: underline; text-underline-offset: 3px; }
     .footer-links a:hover { color: #fff; }
     footer a:focus-visible { outline-color: #fff; }
   </style>
 </head>
 <body>
 
-  <!-- ───────── 頁首 ───────── -->
   <header class="nav">
     <div class="container nav-inner">
       <a href="./" class="brand" aria-label="知識遊牧工作室 活動報名中心 首頁">
@@ -497,145 +208,92 @@
   </header>
 
   <main>
-  <!-- ───────── Hero ───────── -->
   <div class="hero">
     <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="hero-live" id="heroLive"><i aria-hidden="true"></i><span>活動資料讀取中…</span></p>
+        <p class="hero-eyebrow">Knowmad Events</p>
+        <h1>把學習，帶上路。</h1>
+        <p class="hero-sub">知識遊牧工作室的工作坊、講座與社群聚會，報名都從這裡開始。</p>
+        <div class="hero-actions">
+          <a href="#events" class="btn btn--on-dark">看近期活動
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+          <a href="#about" class="link-on-dark">這一站是做什麼的？</a>
+        </div>
+      </div>
       <img class="hero-gm" src="assets/img/peng/st/ai-hello.webp" alt="" aria-hidden="true" width="420" height="396">
-      <p class="hero-eyebrow">Events · Workshops · Community</p>
-      <h1>把學習，帶上路。</h1>
-      <p class="hero-sub">
-        知識遊牧工作室的活動報名入口 —
-        從問卷、工作坊到社群聚會，所有最新場次都在這裡。
-      </p>
-      <div class="hero-actions">
-        <a href="#events" class="btn btn--on-dark">看看近期活動</a>
-        <a href="#about" class="btn btn--ghost-dark">關於這一站</a>
-      </div>
-      <div class="hero-chips" aria-label="活動類型">
-        <span class="chip">問卷調查</span>
-        <span class="chip">線上 / 實體工作坊</span>
-        <span class="chip">講座</span>
-        <span class="chip">社群聚會</span>
-      </div>
     </div>
   </div>
 
-  <!-- ───────── 近期活動 ───────── -->
   <section id="events">
     <div class="container">
       <div class="section-head">
-        <p class="section-eyebrow">Upcoming</p>
-        <h2 class="section-title">近期活動</h2>
-        <p class="section-desc">點選卡片即可前往該活動的報名表單，每場活動的截止時間請以表單內公告為準。</p>
+        <div>
+          <p class="section-eyebrow">Upcoming</p>
+          <h2 class="section-title">近期活動</h2>
+        </div>
+        <p class="section-desc">每場的截止時間以活動頁公告為準。</p>
       </div>
-
-      <div class="events-grid" id="upcomingGrid">
-
-        <!-- 資料庫讀不到時的備用卡（2026-12-14：實戰課在近期、意願調查移到過去） -->
-        <article class="event-card">
-          <div class="event-meta">
-            <span class="event-tag event-tag--workshop">工作坊</span>
-            <span class="event-status is-open">報名中</span>
+      <div id="upcomingGrid">
+        <!-- 資料庫讀不到時的備用卡 -->
+        <article class="feature">
+          <div class="feature-body">
+            <div class="feature-meta"><span class="event-tag">工作坊</span><span class="event-status is-pending">先留下資訊</span></div>
+            <h3><a href="events/ai-agent-camp-simple.html">職場 AI Agent 實戰課（第一梯）</a></h3>
+            <p>小班陪跑的入門班，一天做出你自己的 AI Agent。十五堂課從 Claude Cowork 開始，再進終端機用 Claude Code，最後用 GitHub 存檔；講師彭其捷整天在現場。</p>
+            <ul class="event-info"><li>日期：預計 2027 年 1 月</li><li>地點：台北（實體，場地待定）</li></ul>
           </div>
-          <h3>職場 AI Agent 實戰課（第一梯）</h3>
-          <p>
-            小班陪跑的入門班，一天做出你自己的 AI Agent。十五堂課從 Claude Cowork 開始，再進終端機用 Claude Code，最後用 GitHub 存檔；講師彭其捷整天在現場。
-          </p>
-          <ul class="event-info">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              日期：預計 2027 年 1 月
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              地點：台北（實體，場地待定）
-            </li>
-          </ul>
-          <a href="events/ai-agent-camp-simple.html" class="btn"><!-- 簡易版：正式頁上線改回 events/ai-agent-camp.html -->
-            看介紹、報名
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
+          <div class="feature-side">
+            <!-- 簡易版：正式頁上線改回 events/ai-agent-camp.html -->
+            <a href="events/ai-agent-camp-simple.html" class="btn">留下資訊</a>
+          </div>
         </article>
-
       </div>
     </div>
   </section>
 
-  <!-- ───────── 過去的活動 ───────── -->
   <section id="past" class="section-alt">
     <div class="container">
       <div class="section-head">
-        <p class="section-eyebrow">Past</p>
-        <h2 class="section-title">過去的活動</h2>
+        <div>
+          <p class="section-eyebrow">Past</p>
+          <h2 class="section-title">過去的活動</h2>
+        </div>
         <p class="section-desc">已經結束的活動與調查留在這裡備查。</p>
       </div>
-
-      <div class="events-grid" id="pastGrid">
-
-        <!-- 2026-12-14 結束：填過的人已加進職場 AI Agent 實戰課名單 -->
-        <article class="event-card">
-          <div class="event-meta">
-            <span class="event-tag event-tag--survey">意願調查</span>
-            <span class="event-status">已結束</span>
-          </div>
-          <h3>意願調查：Claude Code AI 陪跑課</h3>
-          <p>
-            帶一小群人直接升級進入「高階 AI 工作流程」，全日實體手把手。先留下資料，開課時第一個通知你。
-          </p>
-          <ul class="event-info">
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              日期：依大家的回覆安排
-            </li>
-            <li>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              地點：台北（實體）
-            </li>
-          </ul>
-        </article>
-
+      <div id="pastGrid">
+        <ul class="past-list">
+          <li class="past-row"><span class="event-tag event-tag--survey">意願調查</span><div><h3>意願調查：Claude Code AI 陪跑課</h3><small>依大家的回覆安排 · 台北（實體）</small></div><span class="event-status is-ended">已結束</span></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ───────── About ───────── -->
   <section id="about">
     <div class="container">
       <div class="section-head">
-        <p class="section-eyebrow">About</p>
-        <h2 class="section-title">為什麼有「活動報名中心」這一站？</h2>
-        <p class="section-desc">
-          這裡專門收齊知識遊牧工作室的活動與調查，與
-          <a href="https://knowmad.tw/" target="_blank" rel="noopener">官網</a>
-          分工，讓你不用在課程目錄裡找報名表。
-        </p>
-      </div>
-
-      <div class="about-diff">
-        <div class="diff-cell">
-          <h3>官網 / knowmad.tw</h3>
-          <ul>
-            <li>線上課程目錄</li>
-            <li>出版書籍與部落格</li>
-            <li>團隊介紹與聯絡資訊</li>
-            <li>長期內容與品牌主視覺</li>
-          </ul>
+        <div>
+          <p class="section-eyebrow">About</p>
+          <h2 class="section-title">這一站跟官網的分工</h2>
         </div>
-        <div class="diff-cell diff-cell--portal">
-          <h3>活動報名中心 / 本站</h3>
-          <ul>
-            <li>工作坊、講座場次報名</li>
-            <li>社群聚會與線下活動</li>
-            <li>問卷調查與意見徵集</li>
-            <li>限時 / 即時性的活動入口</li>
-          </ul>
+        <p class="section-desc">課程目錄、書與文章在 <a href="https://knowmad.tw/" target="_blank" rel="noopener">官網</a>；有日期、要報名的活動放這裡。</p>
+      </div>
+      <div class="about">
+        <div class="about-cell">
+          <span class="k">KNOWMAD.TW</span>
+          <h3>官網</h3>
+          <ul><li>線上課程目錄</li><li>出版書籍與部落格</li><li>團隊介紹與聯絡資訊</li></ul>
+        </div>
+        <div class="about-cell about-cell--portal">
+          <span class="k">本站</span>
+          <h3>活動報名中心</h3>
+          <ul><li>工作坊、講座的場次與報名</li><li>社群聚會與線下活動</li><li>問卷調查與意願徵集</li></ul>
         </div>
       </div>
     </div>
   </section>
   </main>
 
-  <!-- ───────── 頁尾 ───────── -->
   <footer>
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -652,58 +310,84 @@
     </div>
   </footer>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
-  <!-- 活動卡片從資料庫讀（後台 admin/ 編輯）；讀不到時保留上面寫死的那份 -->
+  <!-- 活動卡片從資料庫讀（後台 admin/ 編輯）；讀不到時保留上面寫死的那份，並顯示提示 -->
   <script type="module">
     import { listEvents, EVENT_STATUS, safeLink } from './assets/portal-core.js';
     const ST = Object.fromEntries(EVENT_STATUS.map((s) => [s.k, s]));
+    const $ = (s) => document.getElementById(s);
     const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const ICON = {
-      date: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+      date: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
       place: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+      seat: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
       arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
+      cal: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15h6"/></svg>',
     };
-    ICON.seat = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
-    /* 不顯示人數與剩幾位，只分「名額有限」和「已額滿」 */
-    const seatText = (e) => { const left = Math.max(0, e.capacity - (e.seatsTaken || 0)); return left ? '名額有限，額滿為止' : '已額滿，可報名候補'; };
-    const statusClass = { upcoming: 'is-pending', ended: 'is-ended', full: 'is-ended' };
-    function card(e) {
-      const st = ST[e.status] || ST.upcoming;
-      const past = st.where === 'past';
+    /* 主卡右側的插圖：依序輪流（彭其捷＋AI 小夥伴搭檔圖） */
+    const ART = ['ai-teach', 'ai-build', 'ai-show'];
+    const interest = (e) => e.signupMode === 'interest';
+    const label = (e) => interest(e) ? '先留下資訊' : (ST[e.status] || ST.upcoming).label;
+    const tone = (e) => interest(e) || e.status === 'upcoming' || e.status === 'survey' ? 'is-pending' : e.status === 'ended' || e.status === 'full' ? 'is-ended' : '';
+    const tagCls = (e) => e.tag === '意願調查' ? ' event-tag--survey' : '';
+    const seatText = (e) => Math.max(0, e.capacity - (e.seatsTaken || 0)) ? '名額有限，額滿為止' : '已額滿，可報名候補';
+
+    function feature(e, i) {
       const link = safeLink(e.link);
-      /* 已結束、又沒開放報名的場次不放按鈕（表單已關，點進去只會被擋） */
-      const btn = past && !e.signupOpen ? ''
-        : link
-        ? `<a href="${esc(link)}" class="btn${past ? ' btn--secondary' : ''}"${link.startsWith('https') ? ' target="_blank" rel="noopener"' : ''}>${esc(e.linkLabel || (past ? '查看' : '前往報名'))} ${ICON.arrow}</a>`
+      const ext = link.startsWith('https') ? ' target="_blank" rel="noopener"' : '';
+      const info = [e.dateText && `<li>${ICON.date}${esc(e.dateText)}</li>`, e.placeText && `<li>${ICON.place}${esc(e.placeText)}</li>`].filter(Boolean).join('');
+      const note = interest(e) ? '不是報名、不用繳費，正式開放時通知你' : e.capacity ? seatText(e) : '';
+      const title = link ? `<a href="${esc(link)}"${ext}>${esc(e.title)}</a>` : esc(e.title);
+      const btn = link ? `<a href="${esc(link)}" class="btn"${ext}>${esc(e.linkLabel || '前往報名')} ${ICON.arrow}</a>`
         : '<button class="btn is-disabled" type="button" disabled>敬請期待</button>';
-      return `<article class="event-card${past ? ' event-card--ended' : e.status === 'upcoming' ? ' event-card--upcoming' : ''}">
-        <div class="event-meta">
-          <span class="event-tag ${e.tag === '意願調查' ? 'event-tag--survey' : 'event-tag--workshop'}">${esc(e.tag || '活動')}</span>
-          <span class="event-status ${statusClass[e.status] || 'is-open'}">${esc(st.label)}</span>
+      return `<article class="feature">
+        <div class="feature-body">
+          <div class="feature-meta"><span class="event-tag${tagCls(e)}">${esc(e.tag || '活動')}</span><span class="event-status ${tone(e)}">${esc(label(e))}</span></div>
+          <h3>${title}</h3>
+          ${e.summary ? `<p>${esc(e.summary)}</p>` : ''}
+          ${info ? `<ul class="event-info">${info}</ul>` : ''}
         </div>
-        <h3>${esc(e.title)}</h3>
-        <p>${esc(e.summary || '')}</p>
-        <ul class="event-info">
-          ${e.dateText ? `<li>${ICON.date}日期：${esc(e.dateText)}</li>` : ''}
-          ${e.placeText ? `<li>${ICON.place}地點：${esc(e.placeText)}</li>` : ''}
-          ${e.capacity && !past ? `<li>${ICON.seat}${seatText(e)}</li>` : ''}
-        </ul>
-        ${btn}
+        <div class="feature-side">
+          <img src="assets/img/peng/st/${ART[i % ART.length]}.webp" alt="" aria-hidden="true" width="420" height="410" loading="lazy">
+          ${btn}
+          ${note ? `<p class="feature-note">${esc(note)}</p>` : ''}
+        </div>
       </article>`;
     }
+    function pastRow(e) {
+      const link = safeLink(e.link);
+      const meta = [e.dateText, e.placeText].filter(Boolean).map(esc).join(' · ');
+      /* 已結束、又沒開放報名的場次不放按鈕（表單已關，點進去只會被擋） */
+      const btn = link && e.signupOpen ? `<a href="${esc(link)}" class="btn btn--secondary">${esc(e.linkLabel || '查看')}</a>` : `<span class="event-status ${tone(e)}">${esc(label(e))}</span>`;
+      return `<li class="past-row"><span class="event-tag${tagCls(e)}">${esc(e.tag || '活動')}</span><div><h3>${esc(e.title)}</h3>${meta ? `<small>${meta}</small>` : ''}</div>${btn}</li>`;
+    }
+    const empty = (t, d) => `<div class="empty">${ICON.cal}<div><b>${t}</b>${d}</div></div>`;
+    function live(n) {
+      $('heroLive').querySelector('span').textContent = n ? `現在有 ${n} 場活動開放中` : '新場次準備中';
+      $('heroLive').querySelector('i').style.display = n ? '' : 'none';
+    }
+
+    /* 資料回來前先放骨架（備用卡留在 DOM 外，失敗時放回去） */
+    const fallback = { up: $('upcomingGrid').innerHTML, past: $('pastGrid').innerHTML };
+    $('upcomingGrid').innerHTML = '<div class="skeleton" aria-hidden="true"></div>';
+    $('pastGrid').innerHTML = '<div class="skeleton skeleton--row" aria-hidden="true"></div>';
+
     listEvents().then((list) => {
       const shown = list.filter((e) => !e.hidden);
-      if (!shown.length) return;
       const up = shown.filter((e) => (ST[e.status] || ST.upcoming).where !== 'past');
       const past = shown.filter((e) => (ST[e.status] || ST.upcoming).where === 'past');
-      document.getElementById('upcomingGrid').innerHTML = up.length ? up.map(card).join('')
-        : '<p class="section-desc">目前沒有開放中的活動，新場次會第一時間放上來。</p>';
-      document.getElementById('pastGrid').innerHTML = past.length ? past.map(card).join('')
-        : '<p class="section-desc">目前沒有已結束的活動。</p>';
-    }).catch((e) => console.warn('讀不到活動資料，顯示預設內容', e));
+      live(up.filter((e) => e.signupOpen).length);
+      $('upcomingGrid').innerHTML = up.length ? up.map(feature).join('')
+        : empty('目前沒有開放中的活動', '新場次確定後會第一時間放上來。');
+      $('pastGrid').innerHTML = past.length ? `<ul class="past-list">${past.map(pastRow).join('')}</ul>`
+        : empty('還沒有結束的活動', '');
+    }).catch((err) => {
+      console.warn('讀不到活動資料，顯示備用內容', err);
+      $('upcomingGrid').innerHTML = '<p class="notice">活動資料暫時讀不到，下面是最近一次的內容；可以晚點再重新整理。</p>' + fallback.up;
+      $('pastGrid').innerHTML = fallback.past;
+      live(1);
+    });
   </script>
 
 </body>
